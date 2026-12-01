@@ -1,0 +1,19 @@
+{
+  "excel_file": "",
+  "images_dir": "",
+  "output_dir": "",
+  "prev_output": "",
+  "mode": "both",
+  "cover_title": "کاتالوگ محصولات",
+  "cover_subtitle": "کیفیت بی نظیر",
+  "make_html": true,
+  "mapping": {
+    "code": "کد کالا",
+    "name": "شرح کالا",
+    "category": "گروه کالایی",
+    "part_type": null,
+    "car": "خودروی ذکرشده در شرح",
+    "price": "قیمت فروش"
+  },
+  "active_theme": "catalog-industrial"
+}

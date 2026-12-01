@@ -1,0 +1,4 @@
+{% set cloud_on = values.get('decor.cloud', true) %}
+{% set corner_on = values.get('decor.corner_lines', true) %}
+{% if cloud_on %}<div class="cloud cloud-1"></div><div class="cloud cloud-2"></div><div class="cloud cloud-3"></div>{% endif %}
+{% if corner_on %}<div class="corner tl"></div><div class="corner br"></div>{% endif %}

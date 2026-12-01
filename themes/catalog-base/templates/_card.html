@@ -1,0 +1,19 @@
+{% set show_car = values.get('card.show_car', true) %}
+<div class="card">
+  <div class="img"><img src="{{ item.image }}"></div>
+  {% if values.get('card.price_position', 'bottom') == 'top' %}
+    {% if item.price_raw %}<div class="price">{{ item.price }}</div>
+    {% else %}<div class="price call">{{ values.get('texts.contact_call', 'تماس بگیرید') }}</div>{% endif %}
+    <div class="mid">{% if values.get('card.show_code', true) %}<span class="chip">{{ item.code }}</span>{% endif %}
+      {% if item.price_changed %}<span class="badge">{{ values.get('texts.new_price_badge', 'قیمت جدید') }}</span>{% endif %}</div>
+    {% if values.get('card.show_desc', true) and item.name %}<div class="desc">{{ item.name }}</div>{% endif %}
+    {% if show_car and item.cars %}<div class="cars">{{ item.cars | join('، ') }}</div>{% endif %}
+  {% else %}
+    <div class="mid">{% if values.get('card.show_code', true) %}<span class="chip">{{ item.code }}</span>{% endif %}
+      {% if item.price_changed %}<span class="badge">{{ values.get('texts.new_price_badge', 'قیمت جدید') }}</span>{% endif %}</div>
+    {% if values.get('card.show_desc', true) and item.name %}<div class="desc">{{ item.name }}</div>{% endif %}
+    {% if show_car and item.cars %}<div class="cars">{{ item.cars | join('، ') }}</div>{% endif %}
+    {% if item.price_raw %}<div class="price">{{ item.price }}</div>
+    {% else %}<div class="price call">{{ values.get('texts.contact_call', 'تماس بگیرید') }}</div>{% endif %}
+  {% endif %}
+</div>

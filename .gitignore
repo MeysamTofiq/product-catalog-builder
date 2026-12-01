@@ -1,0 +1,23 @@
+# خروجی‌های ساخت کاتالوگ
+_tmp_out/
+output*/
+*.pdf
+Catalog_*.html
+
+# داده و اکسل حاوی اطلاعات واقعی
+*.xlsx
+!theme.xlsx
+!theme-new.xlsx
+!theme_industrial.xlsx
+
+# پایتون
+__pycache__/
+*.pyc
+values/
+
+# لاگ‌ها
+*.log
+crash.log
+
+# سیستم
+Thumbs.db

@@ -1,0 +1,57 @@
+{# هندسه‌ی SVG (مثلث آسمان، نوار برش‌خورده، خط مشکی) در موتور از مقادیر تم محاسبه می‌شود #}
+{% set s = svg %}
+<div class="page" id="{{ page.intro_id }}">
+{% include "_decor.html" %}
+  {% if s.sky_image %}<img class="si-sky-img" src="{{ s.sky_image }}">{% endif %}
+  <svg class="si-svg" viewBox="0 0 {{ s.pw }} {{ s.ph }}" preserveAspectRatio="none">
+    <defs>
+      <clipPath id="tri-{{ s.uid }}"><polygon points="{{ s.tri }}"/></clipPath>
+      {% if not s.sky_image %}
+      <linearGradient id="sky-{{ s.uid }}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="{{ values.get('secintro.sky_gradient_start', '#14B2EC') }}"/>
+        <stop offset="1" stop-color="{{ values.get('secintro.sky_gradient_end', '#FFFFFF') }}"/>
+      </linearGradient>
+      {% endif %}
+      <linearGradient id="bar-{{ s.uid }}" x1="0" y1="0.5" x2="{{ s.gx2 }}" y2="{{ s.gy2 }}">
+        <stop offset="0" stop-color="{{ values.get('secintro.bar_gradient_start', '#0498BB') }}"/>
+        <stop offset="1" stop-color="{{ values.get('secintro.bar_gradient_end', '#1AA5BE') }}"/>
+      </linearGradient>
+    </defs>
+    {% if not s.sky_image %}
+    <g clip-path="url(#tri-{{ s.uid }})">
+      <rect x="0" y="0" width="{{ s.pw }}" height="{{ s.ph }}" fill="url(#sky-{{ s.uid }})"
+            opacity="{{ values.get('secintro.tri_opacity', 1.0) }}"/>
+    </g>
+    {% endif %}
+    <polygon points="{{ s.inner }}" fill="none"
+             stroke="{{ values.get('secintro.inner_line_color', '#FFFFFF') }}"
+             stroke-width="{{ values.get('secintro.inner_line_width', 0.5) }}"/>
+    <rect x="{{ s.rule_x }}" y="{{ s.ph - s.bar_h - s.rule_t }}" width="{{ s.pw - s.rule_x }}"
+          height="{{ s.rule_t }}" fill="{{ values.get('secintro.rule_color', '#000000') }}"/>
+    <polygon points="{{ s.bar }}" fill="url(#bar-{{ s.uid }})"/>
+  </svg>
+  <div class="si-col logo">
+    {% if s.logo %}
+      <img class="si-logo" src="{{ s.logo }}">
+    {% else %}
+      <div class="si-fallback">TE<span class="s">S</span>KA</div>
+    {% endif %}
+  </div>
+  <div class="si-col text">
+    <div class="si-label">{{ label }}</div>
+    <div class="si-title">{{ title }}</div>
+    <div class="si-meta">{{ meta }}</div>
+    {% if chips %}
+    <div class="si-chips">
+      {% for c in chips %}<a href="{{ c.href }}">{{ c.text }} ({{ fa_digits(c.count) }})</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% if values.get('secintro.slogan_enabled', true) and values.get('secintro.slogan', '') %}
+  <div class="si-slogan" style="bottom:calc(var(--secintro-bar-height) + var(--secintro-rule-thickness) + 2mm);">{{ values.get('secintro.slogan', '') }}</div>
+  {% endif %}
+  {% if values.get('secintro.back_link_enabled', true) %}
+  <a class="si-back" href="#toc"
+     style="bottom:calc((var(--secintro-bar-height) - 7mm) / 2);">{{ values.get('secintro.back_link_text', 'بازگشت به فهرست') }}</a>
+  {% endif %}
+</div>

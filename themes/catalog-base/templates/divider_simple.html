@@ -1,0 +1,15 @@
+<div class="page" id="{{ page.intro_id }}">
+{% include "_decor.html" %}
+  <div class="decorated">
+    <div class="intro-inner">
+      <div style="font-size:var(--fs-m);color:var(--colors-primary);margin-bottom:3mm;">{{ label }}</div>
+      <div class="intro-title" style="color:var(--colors-secondary);">{{ title }}</div>
+      <div class="intro-sub">{{ meta }}</div>
+      {% if chips %}
+      <div class="intro-chips">
+        {% for c in chips %}<a href="{{ c.href }}">{{ c.text }} ({{ fa_digits(c.count) }})</a>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

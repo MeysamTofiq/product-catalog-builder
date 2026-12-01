@@ -1,0 +1,55 @@
+/* ============================================================
+   catalog — قالب صنعتی (catalog-industrial) — override.css
+   فقط ظاهر قالب ردیف جدولی؛ مقادیر از متغیرهای تم.
+   ============================================================ */
+
+.page.tpl-industrial .nav{background-image:var(--bars-hatch-tile),var(--bars-layers);
+  background-size:var(--bars-hatch-spacing) var(--bars-hatch-spacing),auto,auto;
+  color:#fff;margin:-1mm -1mm 1mm;
+  padding:0 3mm 0 calc(var(--bars-cut) + 3mm);border-radius:1px;
+  clip-path:polygon(var(--bars-cut) 0,100% 0,100% 100%,0 100%);}
+.page.tpl-industrial .nav .crumb{color:rgba(255,255,255,.85);}
+.page.tpl-industrial .nav .nav-links a{color:var(--colors-accent);}
+.page.tpl-industrial .grid{display:flex;flex-direction:column;gap:0;}
+
+.ir-titlebar{flex:0 0 auto;height:var(--bars-bar-height);color:#fff;font-weight:800;
+  font-size:var(--fs-m);display:flex;align-items:center;justify-content:space-between;
+  background-image:var(--bars-hatch-tile),var(--bars-layers);
+  background-size:var(--bars-hatch-spacing) var(--bars-hatch-spacing),auto,auto;
+  clip-path:polygon(var(--bars-cut) 0,100% 0,100% 100%,0 100%);
+  padding:0 1mm 0 0;margin-bottom:1mm;}
+.ir-titlebar .count{align-self:stretch;display:flex;align-items:center;
+  color:var(--bars-tag-text-color);font-weight:700;font-size:var(--fs-s);
+  background:var(--bars-tag-grad);white-space:nowrap;
+  padding:0 5mm 0 calc(var(--bars-cut) + 3mm);
+  clip-path:polygon(var(--bars-cut) 0,100% 0,calc(100% - var(--bars-cut)) 100%,0 100%);}
+
+.ir-thead{flex:0 0 auto;height:var(--bars-thead-height);display:grid;
+  grid-template-columns:var(--bars-cols);gap:3mm;align-items:center;
+  background-image:var(--bars-thead-tile),var(--bars-thead-grad);
+  background-size:var(--bars-hatch-spacing) var(--bars-hatch-spacing),auto,auto;
+  color:var(--bars-thead-text-color);font-size:7.5pt;font-weight:600;padding:0 2mm;}
+.ir-thead span:last-child{height:100%;display:flex;align-items:center;justify-content:center;
+  clip-path:polygon(var(--bars-thead-height) 0,100% 0,100% 100%,0 100%);}
+.ir-thead span:first-child{text-align:center;}
+
+.ir-rows{flex:0 0 auto;display:flex;flex-direction:column;min-height:0;}
+.ir-row{flex:0 0 auto;height:var(--ir-row-h);display:grid;grid-template-columns:var(--bars-cols);
+  gap:3mm;align-items:center;min-height:0;padding:0 2mm;
+  border-bottom:0.25mm solid var(--bars-grid-line-color);}
+.ir-row.zebra{background:var(--bars-zebra-color);}
+.ir-row .ir-img{height:calc(100% - 2mm);display:flex;align-items:center;justify-content:center;}
+.ir-row .ir-img img{width:100%;height:100%;object-fit:fill;}
+.ir-row .ir-desc{font-size:var(--font-size-text);line-height:1.5;color:var(--colors-text);
+  min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.ir-row .ir-cars{font-size:7pt;color:var(--colors-text-muted);margin-top:0.5mm;}
+.ir-row .ir-code{height:8mm;display:flex;align-items:center;justify-content:center;}
+.ir-row .ir-code span{display:flex;align-items:center;justify-content:center;height:100%;
+  min-width:100%;background:var(--bars-tag-grad);color:var(--bars-tag-text-color);
+  font-weight:700;font-size:var(--font-size-code);direction:ltr;padding:0 5mm;
+  clip-path:polygon(var(--bars-tag-skew) 0,100% 0,calc(100% - var(--bars-tag-skew)) 100%,0 100%);}
+.ir-row .ir-price{font-weight:800;color:var(--colors-price);font-size:var(--font-size-price);
+  text-align:center;}
+.ir-row .ir-price.call{color:var(--colors-text-muted);font-weight:700;font-size:var(--fs-s);}
+.ir-hatch{flex:0 0 auto;height:var(--bars-bottom-hatch-height);
+  background-image:var(--bars-bottom-hatch-strip);background-size:4px 4px;margin-top:auto;}

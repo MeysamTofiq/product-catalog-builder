@@ -1,0 +1,2006 @@
+{
+ "groups": [
+  {
+   "id": "colors",
+   "fa_name": "رنگ‌ها",
+   "keys": [
+    {
+     "id": "colors.primary",
+     "fa_name": "رنگ اصلی (فیلی فیروزه‌ای)",
+     "type": "color",
+     "desc": "رنگ اصلی برند؛ پس‌زمینه چیپ‌های مهم، دکمه فهرست و کارت‌های انتخاب خودرو. مثال: #1AA5BE",
+     "default": "#1AA5BE"
+    },
+    {
+     "id": "colors.secondary",
+     "fa_name": "رنگ ثانویه (سرمه‌ای)",
+     "type": "color",
+     "desc": "سرمه‌ای تیره برند؛ زمینه هدر، متن عنوان و گوشه‌های مورب دکوراسیون. مثال: #212A3A",
+     "default": "#212A3A"
+    },
+    {
+     "id": "colors.accent",
+     "fa_name": "رنگ تأکیدی (آکوا)",
+     "type": "color",
+     "desc": "خط جداکننده و تأکیدهای روشن. مثال: #22F0E0",
+     "default": "#22F0E0"
+    },
+    {
+     "id": "colors.light",
+     "fa_name": "رنگ روشن (آبی روشن)",
+     "type": "color",
+     "desc": "آبی روشن برای عناوین فرعی و جداکننده‌ها. مثال: #4DB6D2",
+     "default": "#4DB6D2"
+    },
+    {
+     "id": "colors.page_bg",
+     "fa_name": "رنگ پس‌زمینه صفحه",
+     "type": "color",
+     "desc": "زمینه صفحه‌های محصول (معمولاً سفید). مثال: #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "colors.text",
+     "fa_name": "رنگ متن اصلی",
+     "type": "color",
+     "desc": "متن کارت‌ها و شرح کالا. مثال: #212A3A",
+     "default": "#212A3A"
+    },
+    {
+     "id": "colors.text_muted",
+     "fa_name": "رنگ متن کم‌رنگ",
+     "type": "color",
+     "desc": "فوتر، breadcrumb و توضیحات فرعی. مثال: #6B7686",
+     "default": "#6B7686"
+    },
+    {
+     "id": "colors.price",
+     "fa_name": "رنگ قیمت",
+     "type": "color",
+     "desc": "رنگ عدد قیمت روی کارت. مثال: #147D93",
+     "default": "#147D93"
+    },
+    {
+     "id": "colors.code_chip_bg",
+     "fa_name": "زمین چیپ کد کالا",
+     "type": "color",
+     "desc": "پس‌زمینه چیپ کد کالا روی کارت. مثال: #EAF6F9",
+     "default": "#EAF6F9"
+    },
+    {
+     "id": "colors.code_chip_text",
+     "fa_name": "متن چیپ کد کالا",
+     "type": "color",
+     "desc": "رنگ متن کد کالا. مثال: #147D93",
+     "default": "#147D93"
+    },
+    {
+     "id": "colors.new_price_bg",
+     "fa_name": "زمین نشان «قیمت جدید»",
+     "type": "color",
+     "desc": "پس‌زمینه نشان قیمت جدید. مثال: #E6FBF7",
+     "default": "#E6FBF7"
+    },
+    {
+     "id": "colors.new_price_text",
+     "fa_name": "متن نشان «قیمت جدید»",
+     "type": "color",
+     "desc": "رنگ متن و حاشیه نشان قیمت جدید. مثال: #0FA37F",
+     "default": "#0FA37F"
+    },
+    {
+     "id": "colors.line",
+     "fa_name": "رنگ خطوط",
+     "type": "color",
+     "desc": "خطوط جداساز کارت‌ها و حاشیه‌ها. مثال: #D8E1E8",
+     "default": "#D8E1E8"
+    }
+   ]
+  },
+  {
+   "id": "layout",
+   "fa_name": "صفحه و چیدمان",
+   "keys": [
+    {
+     "id": "layout.template",
+     "fa_name": "قالب نمایش کالا",
+     "type": "enum",
+     "desc": "قالب صفحه‌های محصول: کارت‌های شبکه‌ای (قبلی)، ردیف صنعتی (نوار + جدول با هاشور) یا کارت نرم (سایه نرم و کادر فرورفته). همه با همین تم کار می‌کنند.",
+     "default": "grid_cards",
+     "options": [
+      {
+       "value": "grid_cards",
+       "label": "کارت‌های شبکه‌ای"
+      },
+      {
+       "value": "industrial_rows",
+       "label": "ردیف صنعتی (جدولی)"
+      },
+      {
+       "value": "soft_cards",
+       "label": "کارت نرم"
+      }
+     ],
+     "css": false
+    },
+    {
+     "id": "layout.page_size",
+     "fa_name": "اندازه صفحه",
+     "type": "enum",
+     "desc": "اندازه کاغذ PDF. فقط A4 کاملاً تست شده؛ A5 و Letter برای چاپ کوچک.",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "A5",
+       "label": "A5"
+      },
+      {
+       "value": "Letter",
+       "label": "Letter"
+      }
+     ]
+    },
+    {
+     "id": "layout.margin_top",
+     "fa_name": "حاشیه بالا",
+     "type": "number",
+     "desc": "فاصله محتوا از لبه بالای صفحه. محدوده: 0 تا 40 میلی‌متر.",
+     "default": 12,
+     "min": 0,
+     "max": 40,
+     "unit": "mm"
+    },
+    {
+     "id": "layout.margin_bottom",
+     "fa_name": "حاشیه پایین",
+     "type": "number",
+     "desc": "فاصله محتوا از لبه پایین صفحه. محدوده: 0 تا 40 میلی‌متر.",
+     "default": 12,
+     "min": 0,
+     "max": 40,
+     "unit": "mm"
+    },
+    {
+     "id": "layout.margin_left",
+     "fa_name": "حاشیه چپ",
+     "type": "number",
+     "desc": "فاصله محتوا از لبه چپ صفحه. محدوده: 0 تا 40 میلی‌متر.",
+     "default": 12,
+     "min": 0,
+     "max": 40,
+     "unit": "mm"
+    },
+    {
+     "id": "layout.margin_right",
+     "fa_name": "حاشیه راست",
+     "type": "number",
+     "desc": "فاصله محتوا از لبه راست صفحه. محدوده: 0 تا 40 میلی‌متر.",
+     "default": 12,
+     "min": 0,
+     "max": 40,
+     "unit": "mm"
+    },
+    {
+     "id": "layout.rows_per_page",
+     "fa_name": "تعداد سطر کالا در هر صفحه",
+     "type": "int",
+     "desc": "سطرهای شبکه کارت محصول. محدوده: 1 تا 8. پریست فشرده: 4، درشت: 2.",
+     "default": 3,
+     "min": 1,
+     "max": 8,
+     "unit": "سطر"
+    },
+    {
+     "id": "layout.cols_per_page",
+     "fa_name": "تعداد ستون کالا در هر صفحه",
+     "type": "int",
+     "desc": "ستون‌های شبکه کارت محصول. محدوده: 1 تا 6. پریست فشرده: 3، درشت: 3.",
+     "default": 4,
+     "min": 1,
+     "max": 6,
+     "unit": "ستون"
+    },
+    {
+     "id": "layout.card_gap_x",
+     "fa_name": "فاصله افقی کارت‌ها",
+     "type": "number",
+     "desc": "فاصله بین کارت‌ها در یک ردیف. محدوده: 0 تا 15 میلی‌متر.",
+     "default": 4,
+     "min": 0,
+     "max": 15,
+     "unit": "mm"
+    },
+    {
+     "id": "layout.card_gap_y",
+     "fa_name": "فاصله عمودی کارت‌ها",
+     "type": "number",
+     "desc": "فاصله بین ردیف‌های کارت. محدوده: 0 تا 15 میلی‌متر.",
+     "default": 4,
+     "min": 0,
+     "max": 15,
+     "unit": "mm"
+    },
+    {
+     "id": "layout.header_height",
+     "fa_name": "ارتفاع هدر جلد/بخش‌ها",
+     "type": "number",
+     "desc": "ارتفاع نوار بالای صفحات دکوره (جلد و شروع بخش). محدوده: 0 تا 60.",
+     "default": 18,
+     "min": 0,
+     "max": 60,
+     "unit": "mm"
+    },
+    {
+     "id": "layout.footer_height",
+     "fa_name": "ارتفاع فوتر",
+     "type": "number",
+     "desc": "ارتفاع نوار پایین هر صفحه (شماره صفحه و تماس). محدوده: 0 تا 40.",
+     "default": 12,
+     "min": 0,
+     "max": 40,
+     "unit": "mm"
+    },
+    {
+     "id": "layout.nav_height",
+     "fa_name": "ارتفاع نوار ناوبری صفحات محصول",
+     "type": "number",
+     "desc": "نوار بالای صفحات محصول: فهرست، مسیر، بخش قبلی/بعدی. محدوده: 0 تا 30.",
+     "default": 11,
+     "min": 0,
+     "max": 30,
+     "unit": "mm"
+    }
+   ]
+  },
+  {
+   "id": "bars",
+   "fa_name": "نوارها و الگو",
+   "keys": [
+    {
+     "id": "bars.title_bg",
+     "fa_name": "رنگ زمینه‌ی نوار عنوان",
+     "type": "color",
+     "desc": "رنگ اصلی نوار عنوان بلوک و هدر صفحه در قالب «ردیف صنعتی». مثل #0F141D",
+     "default": "#0F141D"
+    },
+    {
+     "id": "bars.title_gloss_opacity",
+     "fa_name": "براقی بالای نوار",
+     "type": "number",
+     "desc": "لایه‌ی روشن بالای نوار (gloss). صفر = خاموش.",
+     "default": 0.1,
+     "min": 0,
+     "max": 0.6,
+     "unit": "0 تا 0.6",
+     "slider": true
+    },
+    {
+     "id": "bars.title_shade_opacity",
+     "fa_name": "سایه‌ی پایین نوار",
+     "type": "number",
+     "desc": "لایه‌ی تیره پایین نوار برای حجم دادن. صفر = خاموش.",
+     "default": 0.28,
+     "min": 0,
+     "max": 0.7,
+     "unit": "0 تا 0.7",
+     "slider": true
+    },
+    {
+     "id": "bars.hatch_enabled",
+     "fa_name": "الگوی هاشور مورب",
+     "type": "bool",
+     "desc": "خطوط هاشور ۴۵ درجه روی نوار عنوان. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "bars.hatch_light_color",
+     "fa_name": "رنگ خط روشن هاشور",
+     "type": "color",
+     "desc": "رنگ خط‌های روشن الگوی هاشور. مثل #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "bars.hatch_light_opacity",
+     "fa_name": "شفافیت خط روشن هاشور",
+     "type": "number",
+     "desc": "شفافیت خط‌های روشن هاشور روی نوار.",
+     "default": 0.07,
+     "min": 0,
+     "max": 0.5,
+     "unit": "0 تا 0.5",
+     "slider": true
+    },
+    {
+     "id": "bars.hatch_dark_color",
+     "fa_name": "رنگ خط سایه‌ای هاشور",
+     "type": "color",
+     "desc": "رنگ خط‌های تیره الگوی هاشور. مثل #000000",
+     "default": "#000000"
+    },
+    {
+     "id": "bars.hatch_dark_opacity",
+     "fa_name": "شفافیت خط سایه‌ای هاشور",
+     "type": "number",
+     "desc": "شفافیت خط‌های تیره هاشور روی نوار.",
+     "default": 0.3,
+     "min": 0,
+     "max": 0.7,
+     "unit": "0 تا 0.7",
+     "slider": true
+    },
+    {
+     "id": "bars.hatch_spacing",
+     "fa_name": "فاصله‌ی هاشورها",
+     "type": "int",
+     "desc": "فاصله بین تکرار خطوط هاشور. محدوده: 2 تا 20 پیکسل.",
+     "default": 6,
+     "min": 2,
+     "max": 20,
+     "unit": "px"
+    },
+    {
+     "id": "bars.bar_height",
+     "fa_name": "ارتفاع نوار عنوان",
+     "type": "number",
+     "desc": "ارتفاع نوار عنوان هر بلوک. محدوده: 6 تا 25 میلی‌متر.",
+     "default": 12,
+     "min": 6,
+     "max": 25,
+     "unit": "mm"
+    },
+    {
+     "id": "bars.cut_mode",
+     "fa_name": "برش ۴۵ درجه سر نوار",
+     "type": "enum",
+     "desc": "«خودکار» اندازه برش را برابر ارتفاع نوار می‌گذارد تا زاویه ۴۵ درجه بماند؛ «دستی» از کلید بعدی استفاده می‌کند.",
+     "default": "auto45",
+     "options": [
+      {
+       "value": "auto45",
+       "label": "خودکار ۴۵ درجه"
+      },
+      {
+       "value": "manual",
+       "label": "دستی (mm)"
+      }
+     ]
+    },
+    {
+     "id": "bars.cut_width",
+     "fa_name": "عرض برش (حالت دستی)",
+     "type": "number",
+     "desc": "اندازه برش مورب سر نوار در حالت دستی. محدوده: 0 تا 30 میلی‌متر.",
+     "default": 12,
+     "min": 0,
+     "max": 30,
+     "unit": "mm"
+    },
+    {
+     "id": "bars.tag_gradient_start",
+     "fa_name": "شیپ انتهایی - شروع گرادیان",
+     "type": "color",
+     "desc": "رنگ شروع گرادیان برچسب کد کالا (متوازی‌الاضلاع سر نوار). مثل #1AA5BE",
+     "default": "#1AA5BE",
+     "gradient_pair": "bars.tag_gradient_end",
+     "gradient_angle_key": "bars.tag_gradient_angle"
+    },
+    {
+     "id": "bars.tag_gradient_end",
+     "fa_name": "شیپ انتهایی - پایان گرادیان",
+     "type": "color",
+     "desc": "رنگ پایان گرادیان برچسب کد کالا. مثل #22F0E0",
+     "default": "#22F0E0"
+    },
+    {
+     "id": "bars.tag_gradient_angle",
+     "fa_name": "زاویه گرادیان برچسب",
+     "type": "int",
+     "desc": "زاویه گرادیان برچسب کد. محدوده: 0 تا 360 درجه.",
+     "default": 100,
+     "min": 0,
+     "max": 360,
+     "unit": "درجه"
+    },
+    {
+     "id": "bars.tag_text_color",
+     "fa_name": "رنگ متن برچسب کد",
+     "type": "color",
+     "desc": "رنگ متن روی برچسب گرادیانی. مثل #0F141D",
+     "default": "#0F141D"
+    },
+    {
+     "id": "bars.tag_skew",
+     "fa_name": "مورب بودن برچسب (شیب پاراللوگرام)",
+     "type": "number",
+     "desc": "مقدار برش دو سر برچسب کد. محدوده: 0 تا 8 میلی‌متر.",
+     "default": 3,
+     "min": 0,
+     "max": 8,
+     "unit": "mm"
+    },
+    {
+     "id": "bars.thead_height",
+     "fa_name": "ارتفاع سرجدول",
+     "type": "number",
+     "desc": "ارتفاع ردیف عنوان ستون‌ها (شرح/کد/خودرو/قیمت). محدوده: 5 تا 15.",
+     "default": 8,
+     "min": 5,
+     "max": 15,
+     "unit": "mm"
+    },
+    {
+     "id": "bars.thead_gradient_start",
+     "fa_name": "سرجدول - شروع گرادیان",
+     "type": "color",
+     "desc": "رنگ شروع گرادیان سرجدول. مثل #4DB6D2",
+     "default": "#4DB6D2",
+     "gradient_pair": "bars.thead_gradient_end",
+     "gradient_angle_key": "bars.thead_gradient_angle"
+    },
+    {
+     "id": "bars.thead_gradient_end",
+     "fa_name": "سرجدول - پایان گرادیان",
+     "type": "color",
+     "desc": "رنگ پایان گرادیان سرجدول. مثل #1AA5BE",
+     "default": "#1AA5BE"
+    },
+    {
+     "id": "bars.thead_gradient_angle",
+     "fa_name": "زاویه گرادیان سرجدول",
+     "type": "int",
+     "desc": "زاویه گرادیان سرجدول. محدوده: 0 تا 360 درجه.",
+     "default": 90,
+     "min": 0,
+     "max": 360,
+     "unit": "درجه"
+    },
+    {
+     "id": "bars.thead_hatch_opacity",
+     "fa_name": "هاشور ملایم سرجدول",
+     "type": "number",
+     "desc": "شدت هاشور سفید روی سرجدول. صفر = خاموش.",
+     "default": 0.16,
+     "min": 0,
+     "max": 0.5,
+     "unit": "0 تا 0.5",
+     "slider": true
+    },
+    {
+     "id": "bars.thead_text_color",
+     "fa_name": "رنگ متن سرجدول",
+     "type": "color",
+     "desc": "رنگ عنوان ستون‌ها. مثل #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "bars.thead_img_label",
+     "fa_name": "عنوان ستون تصویر",
+     "type": "text",
+     "desc": "متن سرستون تصویر در قالب ردیف صنعتی.",
+     "default": "تصویر",
+     "css": false
+    },
+    {
+     "id": "bars.thead_desc_label",
+     "fa_name": "عنوان ستون شرح",
+     "type": "text",
+     "desc": "متن سرستون شرح کالا.",
+     "default": "شرح کالا",
+     "css": false
+    },
+    {
+     "id": "bars.thead_code_label",
+     "fa_name": "عنوان ستون کد",
+     "type": "text",
+     "desc": "متن سرستون کد کالا.",
+     "default": "کد کالا",
+     "css": false
+    },
+    {
+     "id": "bars.thead_price_label",
+     "fa_name": "عنوان ستون قیمت",
+     "type": "text",
+     "desc": "متن سرستون قیمت.",
+     "default": "قیمت (تومان)",
+     "css": false
+    },
+    {
+     "id": "bars.col_img_width",
+     "fa_name": "عرض ستون تصویر",
+     "type": "number",
+     "desc": "عرض ستون تصویر در قالب ردیف صنعتی. محدوده: 15 تا 45.",
+     "default": 26,
+     "min": 15,
+     "max": 45,
+     "unit": "mm"
+    },
+    {
+     "id": "bars.col_code_width",
+     "fa_name": "عرض ستون کد",
+     "type": "number",
+     "desc": "عرض ستون برچسب کد. محدوده: 20 تا 50.",
+     "default": 30,
+     "min": 20,
+     "max": 50,
+     "unit": "mm"
+    },
+    {
+     "id": "bars.col_price_width",
+     "fa_name": "عرض ستون قیمت",
+     "type": "number",
+     "desc": "عرض ستون قیمت. محدوده: 18 تا 45.",
+     "default": 28,
+     "min": 18,
+     "max": 45,
+     "unit": "mm"
+    },
+    {
+     "id": "bars.zebra_enabled",
+     "fa_name": "ردیف‌های زبرا",
+     "type": "bool",
+     "desc": "زمینه‌ی یک‌درمیان ردیف‌های جدول. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "bars.zebra_color",
+     "fa_name": "رنگ ردیف زبرا",
+     "type": "color",
+     "desc": "رنگ زمینه ردیف‌های یک‌درمیان. مثل #F3F7FA",
+     "default": "#F3F7FA"
+    },
+    {
+     "id": "bars.grid_line_color",
+     "fa_name": "رنگ خطوط جدول",
+     "type": "color",
+     "desc": "رنگ خطوط بین ردیف‌ها و ستون‌ها. مثل #D5DCE5",
+     "default": "#D5DCE5"
+    },
+    {
+     "id": "bars.bottom_hatch_enabled",
+     "fa_name": "نوار هاشور پایین بلوک",
+     "type": "bool",
+     "desc": "نوار هاشور تزیینی زیر هر بلوک. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "bars.bottom_hatch_color",
+     "fa_name": "رنگ نوار هاشور پایین",
+     "type": "color",
+     "desc": "رنگ خطوط نوار هاشور پایین بلوک. مثل #1AA5BE",
+     "default": "#1AA5BE"
+    },
+    {
+     "id": "bars.bottom_hatch_height",
+     "fa_name": "ضخامت نوار هاشور پایین",
+     "type": "number",
+     "desc": "ارتفاع نوار هاشور پایین بلوک. محدوده: 1 تا 6.",
+     "default": 2,
+     "min": 1,
+     "max": 6,
+     "unit": "mm"
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "fa_name": "تصاویر محصول",
+   "keys": [
+    {
+     "id": "images.fit_mode",
+     "fa_name": "قرارگیری تصویر در کادر",
+     "type": "enum",
+     "desc": "contain = کل کالا دیده شود؛ cover = کادر پر شود. برای عکس‌های JPG با پس‌زمینه سفید فقط contain اعمال می‌شود.",
+     "default": "contain",
+     "options": [
+      {
+       "value": "contain",
+       "label": "کامل داخل کادر (contain)"
+      },
+      {
+       "value": "cover",
+       "label": "پرکردن کادر (cover)"
+      }
+     ],
+     "css": false
+    },
+    {
+     "id": "images.padding",
+     "fa_name": "پدینگ کادر تصویر",
+     "type": "int",
+     "desc": "فاصله کالا از لبه کادر به درصد بزرگ‌ترین ضلع کادر. محدوده: 0 تا 15.",
+     "default": 5,
+     "min": 0,
+     "max": 15,
+     "unit": "درصد",
+     "slider": true,
+     "css": false
+    },
+    {
+     "id": "images.fill_ratio",
+     "fa_name": "نسبت پرشدگی کادر",
+     "type": "number",
+     "desc": "بزرگ‌ترین ضلع کالا چه کسری از کادر باشد. 0.9 = کمی فاصله از لبه.",
+     "default": 0.9,
+     "min": 0.5,
+     "max": 1,
+     "unit": "0.5 تا 1",
+     "slider": true,
+     "css": false
+    },
+    {
+     "id": "images.max_upscale",
+     "fa_name": "حداکثر بزرگ‌نمایی",
+     "type": "number",
+     "desc": "تصاویر کوچک بیشتر از این ضریب بزرگ نشوند تا تار نشوند. محدوده: 1 تا 3.",
+     "default": 1.5,
+     "min": 1,
+     "max": 3,
+     "unit": "برابر",
+     "css": false
+    },
+    {
+     "id": "images.normalize",
+     "fa_name": "یکسان‌سازی اندازه بصری",
+     "type": "bool",
+     "desc": "روشن = همه کالاها با ارتفاع یا عرض بصری یکسان در کادر می‌نشینند. خاموش = اندازه نسبی فایل اصلی حفظ شود.",
+     "default": true,
+     "css": false
+    },
+    {
+     "id": "images.box_bg_mode",
+     "fa_name": "زمینه‌ی کادر تصویر",
+     "type": "enum",
+     "desc": "پس‌زمینه پشت کالا. «از تم کارت» رنگ card.image_bg را استفاده می‌کند.",
+     "default": "theme",
+     "options": [
+      {
+       "value": "theme",
+       "label": "رنگ کادر از تم کارت"
+      },
+      {
+       "value": "transparent",
+       "label": "شفاف"
+      },
+      {
+       "value": "solid",
+       "label": "رنگ ساده"
+      },
+      {
+       "value": "gradient",
+       "label": "گرادیان"
+      }
+     ],
+     "css": false
+    },
+    {
+     "id": "images.box_color",
+     "fa_name": "رنگ زمینه ساده کادر",
+     "type": "color",
+     "desc": "در حالت «رنگ ساده». مثل #F7FAFC",
+     "default": "#F7FAFC",
+     "css": false
+    },
+    {
+     "id": "images.box_gradient_start",
+     "fa_name": "زمینه کادر - شروع گرادیان",
+     "type": "color",
+     "desc": "رنگ شروع گرادیان زمینه کادر. مثل #FFFFFF",
+     "default": "#FFFFFF",
+     "gradient_pair": "images.box_gradient_end",
+     "gradient_angle_key": "images.box_gradient_angle",
+     "css": false
+    },
+    {
+     "id": "images.box_gradient_end",
+     "fa_name": "زمینه کادر - پایان گرادیان",
+     "type": "color",
+     "desc": "رنگ پایان گرادیان زمینه کادر. مثل #DCE7EE",
+     "default": "#DCE7EE",
+     "css": false
+    },
+    {
+     "id": "images.box_gradient_angle",
+     "fa_name": "زاویه گرادیان زمینه کادر",
+     "type": "int",
+     "desc": "زاویه گرادیان زمینه کادر (180 = بالا به پایین). محدوده: 0 تا 360.",
+     "default": 180,
+     "min": 0,
+     "max": 360,
+     "unit": "درجه",
+     "css": false
+    },
+    {
+     "id": "images.shadow_enabled",
+     "fa_name": "سایه زیر کالا",
+     "type": "bool",
+     "desc": "سایه نرم زیر کالا که داخل خود تصویر پخته می‌شود (سریع و مطمئن در PDF). بله/خیر.",
+     "default": false,
+     "css": false
+    },
+    {
+     "id": "images.shadow_color",
+     "fa_name": "رنگ سایه",
+     "type": "color",
+     "desc": "رنگ سایه‌ی زیر کالا. مثل #212A3A",
+     "default": "#212A3A",
+     "css": false
+    },
+    {
+     "id": "images.shadow_strength",
+     "fa_name": "شدت سایه",
+     "type": "number",
+     "desc": "شفافیت و تاری سایه. محدوده: 0 تا 0.8.",
+     "default": 0.28,
+     "min": 0,
+     "max": 0.8,
+     "unit": "0 تا 0.8",
+     "slider": true,
+     "css": false
+    },
+    {
+     "id": "images.shadow_offset",
+     "fa_name": "فاصله سایه از کالا",
+     "type": "int",
+     "desc": "فاصله عمودی سایه زیر کالا به پیکسل. محدوده: 0 تا 20.",
+     "default": 6,
+     "min": 0,
+     "max": 20,
+     "unit": "px",
+     "slider": true,
+     "css": false
+    },
+    {
+     "id": "images.quality",
+     "fa_name": "کیفیت تصویر (حجم PDF)",
+     "type": "enum",
+     "desc": "«سبک» = حداکثر 400 پیکسل، «متوسط» = 520، «چاپ» = 800. برای حجم کم کاتالوگ «سبک» را انتخاب کنید.",
+     "default": "light",
+     "options": [
+      {
+       "value": "print",
+       "label": "چاپ (سنگین)"
+      },
+      {
+       "value": "medium",
+       "label": "متوسط"
+      },
+      {
+       "value": "light",
+       "label": "سبک (پیشنهادی)"
+      }
+     ],
+     "css": false
+    },
+    {
+     "id": "images.output_format",
+     "fa_name": "قالب ذخیره تصاویر",
+     "type": "enum",
+     "desc": "WebP حجم PDF را بسیار کم می‌کند و شفافیت PNG را نگه می‌دارد؛ پیشنهاد می‌شود.",
+     "default": "webp",
+     "options": [
+      {
+       "value": "webp",
+       "label": "WebP (کم‌حجم، آلفا دارد)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (بی‌کیفیت‌افت)"
+      },
+      {
+       "value": "jpeg",
+       "label": "JPEG (بدون شفافیت)"
+      }
+     ],
+     "css": false
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "fa_name": "کارت محصول",
+   "keys": [
+    {
+     "id": "card.bg",
+     "fa_name": "رنگ زمینه کارت",
+     "type": "color",
+     "desc": "زمینه کارت محصول. مثال: #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "card.border_width",
+     "fa_name": "ضخامت حاشیه کارت",
+     "type": "number",
+     "desc": "ضخامت خط دور کارت؛ 0 یعنی بدون حاشیه. محدوده: 0 تا 3.",
+     "default": 0.3,
+     "min": 0,
+     "max": 3,
+     "unit": "mm"
+    },
+    {
+     "id": "card.border_color",
+     "fa_name": "رنگ حاشیه کارت",
+     "type": "color",
+     "desc": "رنگ خط دور کارت. مثال: #D8E1E8",
+     "default": "#D8E1E8"
+    },
+    {
+     "id": "card.border_style",
+     "fa_name": "نوع خط حاشیه",
+     "type": "enum",
+     "desc": "شکل خط دور کارت. اگر «ندارد» باشد ضخامت هم بی‌اثر می‌شود.",
+     "default": "solid",
+     "options": [
+      {
+       "value": "solid",
+       "label": "ممتد"
+      },
+      {
+       "value": "dashed",
+       "label": "خط‌چین"
+      },
+      {
+       "value": "dotted",
+       "label": "نقطه‌چین"
+      },
+      {
+       "value": "none",
+       "label": "ندارد"
+      }
+     ]
+    },
+    {
+     "id": "card.corner_radius",
+     "fa_name": "گردی گوشه‌ها",
+     "type": "number",
+     "desc": "شعاع گردی گوشه کارت. محدوده: 0 تا 10.",
+     "default": 3,
+     "min": 0,
+     "max": 10,
+     "unit": "mm"
+    },
+    {
+     "id": "card.shadow",
+     "fa_name": "سایه کارت",
+     "type": "bool",
+     "desc": "نمایش سایه ملایم زیر کارت. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "card.shadow_strength",
+     "fa_name": "شدت سایه",
+     "type": "number",
+     "desc": "شفافیت سایه؛ عدد بزرگ‌تر = سایه پررنگ‌تر. محدوده: 0 تا 0.5.",
+     "default": 0.15,
+     "min": 0,
+     "max": 0.5,
+     "unit": "0 تا 0.5"
+    },
+    {
+     "id": "card.padding",
+     "fa_name": "پدینگ داخلی کارت",
+     "type": "number",
+     "desc": "فاصله محتوای کارت از لبه آن. محدوده: 0 تا 8.",
+     "default": 2,
+     "min": 0,
+     "max": 8,
+     "unit": "mm"
+    },
+    {
+     "id": "card.image_height",
+     "fa_name": "ارتفاع ناحیه تصویر",
+     "type": "number",
+     "desc": "ارتفاع کادر عکس محصول. محدوده: 10 تا 80. پریست فشرده: 26، درشت: 52.",
+     "default": 34,
+     "min": 10,
+     "max": 80,
+     "unit": "mm"
+    },
+    {
+     "id": "card.image_fit",
+     "fa_name": "قرارگیری تصویر",
+     "type": "enum",
+     "desc": "contain = کل عکس دیده شود؛ cover = کادر پر شود و قسمتی از عکس بریده شود.",
+     "default": "contain",
+     "options": [
+      {
+       "value": "contain",
+       "label": "کامل داخل کادر (contain)"
+      },
+      {
+       "value": "cover",
+       "label": "پرکردن کادر (cover)"
+      }
+     ]
+    },
+    {
+     "id": "card.image_bg",
+     "fa_name": "زمین ناحیه تصویر",
+     "type": "color",
+     "desc": "زمینه پشت عکس محصول. مثال: #F7FAFC",
+     "default": "#F7FAFC"
+    },
+    {
+     "id": "card.image_border",
+     "fa_name": "حاشیه تصویر",
+     "type": "number",
+     "desc": "ضخامت خط دور کادر عکس؛ 0 یعنی بدون خط. محدوده: 0 تا 3.",
+     "default": 0,
+     "min": 0,
+     "max": 3,
+     "unit": "mm"
+    },
+    {
+     "id": "card.image_border_color",
+     "fa_name": "رنگ حاشیه تصویر",
+     "type": "color",
+     "desc": "رنگ خط دور کادر عکس. مثال: #E5EDF2",
+     "default": "#E5EDF2"
+    },
+    {
+     "id": "card.show_code",
+     "fa_name": "نمایش کد کالا",
+     "type": "bool",
+     "desc": "نمایش چیپ کد کالا روی کارت. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "card.show_desc",
+     "fa_name": "نمایش شرح کالا",
+     "type": "bool",
+     "desc": "نمایش شرح کالا زیر کد. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "card.show_car",
+     "fa_name": "نمایش نام خودرو",
+     "type": "bool",
+     "desc": "نمایش نام خودرو(ها) روی کارت؛ در بخش «بر اساس دسته» توصیه می‌شود بله باشد. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "card.desc_max_lines",
+     "fa_name": "حداکثر خط شرح",
+     "type": "int",
+     "desc": "شرح بلندتر با سه‌نقطه بریده می‌شود (line-clamp). محدوده: 1 تا 5.",
+     "default": 2,
+     "min": 1,
+     "max": 5,
+     "unit": "خط"
+    },
+    {
+     "id": "card.price_position",
+     "fa_name": "جای قیمت",
+     "type": "enum",
+     "desc": "محل نمایش قیمت روی کارت.",
+     "default": "bottom",
+     "options": [
+      {
+       "value": "bottom",
+       "label": "پایین کارت"
+      },
+      {
+       "value": "top",
+       "label": "بالای کارت (کنار کد)"
+      }
+     ]
+    },
+    {
+     "id": "card.soft_bg",
+     "fa_name": "زمین کارت نرم",
+     "type": "color",
+     "desc": "رنگ زمینه کارت در قالب «کارت نرم». مثل #EEF2F7",
+     "default": "#EEF2F7"
+    }
+   ]
+  },
+  {
+   "id": "header_footer",
+   "fa_name": "هدر و فوتر",
+   "keys": [
+    {
+     "id": "header.enabled",
+     "fa_name": "نمایش هدر صفحات دکوره",
+     "type": "bool",
+     "desc": "نوار رنگی بالای جلد و صفحه شروع بخش‌ها. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "header.bg",
+     "fa_name": "زمین هدر",
+     "type": "color",
+     "desc": "رنگ زمینه نوار هدر. مثال: #212A3A (سرمه‌ای برند)",
+     "default": "#212A3A"
+    },
+    {
+     "id": "header.text",
+     "fa_name": "متن هدر",
+     "type": "color",
+     "desc": "رنگ متن روی هدر. مثال: #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "header.line_width",
+     "fa_name": "ضخامت خط جداکننده هدر",
+     "type": "number",
+     "desc": "خط رنگی زیر هدر؛ 0 یعنی بدون خط. محدوده: 0 تا 3.",
+     "default": 0.6,
+     "min": 0,
+     "max": 3,
+     "unit": "mm"
+    },
+    {
+     "id": "header.line_color",
+     "fa_name": "رنگ خط جداکننده هدر",
+     "type": "color",
+     "desc": "رنگ خط زیر هدر. مثال: #22F0E0",
+     "default": "#22F0E0"
+    },
+    {
+     "id": "footer.enabled",
+     "fa_name": "نمایش فوتر",
+     "type": "bool",
+     "desc": "نوار پایین همه صفحه‌ها (شماره صفحه و اطلاعات تماس). بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "footer.text_color",
+     "fa_name": "رنگ متن فوتر",
+     "type": "color",
+     "desc": "رنگ متن فوتر و شماره صفحه. مثال: #6B7686",
+     "default": "#6B7686"
+    },
+    {
+     "id": "footer.phone",
+     "fa_name": "تلفن فوتر",
+     "type": "text",
+     "desc": "متن تماس در فوتر هر صفحه. هرچه بنویسید همان نمایش داده می‌شود.",
+     "default": "تلفن: 021-0000000",
+     "css": false
+    },
+    {
+     "id": "footer.address",
+     "fa_name": "آدرس فوتر",
+     "type": "text",
+     "desc": "متن نشانی در فوتر هر صفحه.",
+     "default": "نشانی: تهران، ...",
+     "css": false
+    },
+    {
+     "id": "footer.show_page_num",
+     "fa_name": "نمایش شماره صفحه",
+     "type": "bool",
+     "desc": "شماره صفحه با ارقام فارسی در فوتر. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "footer.show_breadcrumb",
+     "fa_name": "نمایش مسیر (breadcrumb)",
+     "type": "bool",
+     "desc": "نمایش مسیر فعلی (خودرو › دسته) در ناوبری صفحات. بله/خیر.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "nav",
+   "fa_name": "ناوبری و کارت‌های فهرست",
+   "keys": [
+    {
+     "id": "nav.toc_button_bg",
+     "fa_name": "زمین دکمه «فهرست»",
+     "type": "color",
+     "desc": "رنگ دکمه فهرست در نوار بالای صفحات. مثال: #1AA5BE",
+     "default": "#1AA5BE"
+    },
+    {
+     "id": "nav.toc_button_text",
+     "fa_name": "متن دکمه «فهرست»",
+     "type": "color",
+     "desc": "رنگ متن دکمه فهرست. مثال: #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "nav.toc_button_radius",
+     "fa_name": "گردی دکمه «فهرست»",
+     "type": "number",
+     "desc": "گردی گوشه دکمه فهرست. محدوده: 0 تا 8.",
+     "default": 2,
+     "min": 0,
+     "max": 8,
+     "unit": "mm"
+    },
+    {
+     "id": "nav.link_color",
+     "fa_name": "رنگ لینک‌های قبلی/بعدی",
+     "type": "color",
+     "desc": "رنگ دکمه‌های «بخش قبلی» و «بخش بعدی». مثال: #1AA5BE",
+     "default": "#1AA5BE"
+    },
+    {
+     "id": "nav.card_bg",
+     "fa_name": "زمین کارت‌های فهرست",
+     "type": "color",
+     "desc": "زمینه کارت‌های صفحات «انتخاب خودرو» و «انتخاب دسته». مثال: #F2FAFC",
+     "default": "#F2FAFC"
+    },
+    {
+     "id": "nav.card_text",
+     "fa_name": "متن کارت‌های فهرست",
+     "type": "color",
+     "desc": "رنگ نام خودرو/دسته در کارت‌های فهرست. مثال: #212A3A",
+     "default": "#212A3A"
+    },
+    {
+     "id": "nav.card_radius",
+     "fa_name": "گردی کارت‌های فهرست",
+     "type": "number",
+     "desc": "گردی گوشه کارت‌های فهرست. محدوده: 0 تا 10.",
+     "default": 4,
+     "min": 0,
+     "max": 10,
+     "unit": "mm"
+    },
+    {
+     "id": "nav.card_border_width",
+     "fa_name": "حاشیه کارت‌های فهرست",
+     "type": "number",
+     "desc": "ضخامت خط دور کارت‌های فهرست؛ 0 = بدون خط. محدوده: 0 تا 3.",
+     "default": 0.4,
+     "min": 0,
+     "max": 3,
+     "unit": "mm"
+    },
+    {
+     "id": "nav.card_border_color",
+     "fa_name": "رنگ حاشیه کارت‌های فهرست",
+     "type": "color",
+     "desc": "رنگ خط دور کارت‌های فهرست. مثال: #1AA5BE",
+     "default": "#1AA5BE"
+    },
+    {
+     "id": "nav.car_cols",
+     "fa_name": "تعداد ستون کارت‌های «انتخاب خودرو»",
+     "type": "int",
+     "desc": "شبکه کارت خودرو در صفحه انتخاب خودرو. محدوده: 1 تا 6.",
+     "default": 3,
+     "min": 1,
+     "max": 6,
+     "unit": "ستون"
+    },
+    {
+     "id": "nav.cat_cols",
+     "fa_name": "تعداد ستون کارت‌های «انتخاب دسته»",
+     "type": "int",
+     "desc": "شبکه کارت دسته‌بندی در صفحه انتخاب دسته. محدوده: 1 تا 6.",
+     "default": 4,
+     "min": 1,
+     "max": 6,
+     "unit": "ستون"
+    }
+   ]
+  },
+  {
+   "id": "font",
+   "fa_name": "فونت‌ها",
+   "keys": [
+    {
+     "id": "font.family",
+     "fa_name": "نام فونت",
+     "type": "text",
+     "desc": "نام خانواده فونت (برای fallback مرورگر). اگر فایل فونت داده نشود از فونت‌های نصب‌شده ویندوز استفاده می‌شود.",
+     "default": "Vazirmatn",
+     "css": false
+    },
+    {
+     "id": "font.file",
+     "fa_name": "مسیر فایل فونت (اختیاری)",
+     "type": "font_file",
+     "desc": "مسیر فایل ttf/otf فونت فارسی مثل Vazirmatn-Regular.ttf. خالی = استفاده از فونت نصب‌شده سیستم.",
+     "default": "",
+     "css": false
+    },
+    {
+     "id": "font.size_title",
+     "fa_name": "اندازه عنوان",
+     "type": "number",
+     "desc": "اندازه عنوان جلد و شروع بخش‌ها. محدوده: 8 تا 32.",
+     "default": 15,
+     "min": 8,
+     "max": 32,
+     "unit": "pt"
+    },
+    {
+     "id": "font.size_text",
+     "fa_name": "اندازه متن",
+     "type": "number",
+     "desc": "اندازه شرح و متن‌های معمولی کارت. محدوده: 6 تا 14.",
+     "default": 8.5,
+     "min": 6,
+     "max": 14,
+     "unit": "pt"
+    },
+    {
+     "id": "font.size_code",
+     "fa_name": "اندازه کد کالا",
+     "type": "number",
+     "desc": "اندازه متن چیپ کد کالا. محدوده: 5 تا 12.",
+     "default": 7.5,
+     "min": 5,
+     "max": 12,
+     "unit": "pt"
+    },
+    {
+     "id": "font.size_price",
+     "fa_name": "اندازه قیمت",
+     "type": "number",
+     "desc": "اندازه عدد قیمت روی کارت. محدوده: 7 تا 18.",
+     "default": 10,
+     "min": 7,
+     "max": 18,
+     "unit": "pt"
+    },
+    {
+     "id": "font.digits",
+     "fa_name": "سبک ارقام",
+     "type": "enum",
+     "desc": "نوع ارقام قیمت‌ها، شماره صفحه و تاریخ. کد کالا همیشه لاتین می‌ماند تا با Ctrl+F پیدا شود.",
+     "default": "persian",
+     "options": [
+      {
+       "value": "persian",
+       "label": "فارسی (۱۲۳)"
+      },
+      {
+       "value": "latin",
+       "label": "لاتین (123)"
+      }
+     ],
+     "css": false
+    }
+   ]
+  },
+  {
+   "id": "logo",
+   "fa_name": "لوگو و تصاویر",
+   "keys": [
+    {
+     "id": "logo.path",
+     "fa_name": "مسیر لوگو (اختیاری)",
+     "type": "file",
+     "desc": "فایل لوگو برند (png/jpg). خالی = فقط نام catalog به صورت متن.",
+     "default": "",
+     "css": false
+    },
+    {
+     "id": "logo.height",
+     "fa_name": "ارتفاع لوگو",
+     "type": "number",
+     "desc": "ارتفاع لوگو در جلد و هدر. محدوده: 5 تا 30.",
+     "default": 12,
+     "min": 5,
+     "max": 30,
+     "unit": "mm"
+    },
+    {
+     "id": "logo.cover_bg_image",
+     "fa_name": "تصویر پس‌زمینه جلد (اختیاری)",
+     "type": "file",
+     "desc": "عکس بزرگ پشت جلد؛ روی آن لایه رنگی سرمه‌ای کشیده می‌شود.",
+     "default": "",
+     "css": false
+    },
+    {
+     "id": "logo.header_bg_image",
+     "fa_name": "تصویر سربرگ صفحات دکوره (اختیاری)",
+     "type": "file",
+     "desc": "عکس نوار بالای صفحات شروع بخش؛ اختیاری.",
+     "default": "",
+     "css": false
+    },
+    {
+     "id": "logo.car_logo_dir",
+     "fa_name": "پوشه لوگوی خودروها (اختیاری)",
+     "type": "dir",
+     "desc": "پوشه‌ای که لوگوی هر خودرو با «نام خودرو.jpg/png» در آن باشد و روی کارت‌های انتخاب خودرو نشان داده شود.",
+     "default": "",
+     "css": false
+    }
+   ]
+  },
+  {
+   "id": "decor",
+   "fa_name": "دکوراسیون (الهام از سربرگ برند)",
+   "keys": [
+    {
+     "id": "decor.cloud",
+     "fa_name": "لکه‌ی ابر",
+     "type": "bool",
+     "desc": "لکه‌های محو (الهام از سربرگ برند) روی جلد و صفحات شروع بخش. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "decor.cloud_color",
+     "fa_name": "رنگ لکه‌ی ابر",
+     "type": "color",
+     "desc": "رنگ لکه‌های ابر (بهتر است خیلی روشن باشد). مثال: #EAF6F9",
+     "default": "#EAF6F9"
+    },
+    {
+     "id": "decor.corner_lines",
+     "fa_name": "گوشه‌های مورب",
+     "type": "bool",
+     "desc": "گوشه‌های مورب سرمه‌ای (الهام از سربرگ برند) در جلد و شروع بخش. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "decor.corner_color",
+     "fa_name": "رنگ گوشه‌های مورب",
+     "type": "color",
+     "desc": "رنگ مثلث‌های مورب گوشه صفحه. مثال: #212A3A",
+     "default": "#212A3A"
+    }
+   ]
+  },
+  {
+   "id": "secintro",
+   "fa_name": "صفحه‌ی ورودی بخش‌ها",
+   "keys": [
+    {
+     "id": "secintro.style",
+     "fa_name": "سبک صفحه ورودی بخش‌ها",
+     "type": "enum",
+     "desc": "«جلد برند» صفحه‌ی مثلث آسمان با نوار فیروزه‌ای است؛ «ساده» صفحه سفید با عنوان و چیپ‌ها.",
+     "default": "brand",
+     "options": [
+      {
+       "value": "brand",
+       "label": "جلد برند (مثل جلد)"
+      },
+      {
+       "value": "simple",
+       "label": "ساده"
+      }
+     ],
+     "css": false
+    },
+    {
+     "id": "secintro.page_bg",
+     "fa_name": "زمینه صفحه",
+     "type": "color",
+     "desc": "رنگ پس‌زمینه صفحه ورودی. مثل #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "secintro.title_top",
+     "fa_name": "محل عمودی ستون متن",
+     "type": "number",
+     "desc": "شروع ستون متن از بالا به نسبت ارتفاع صفحه. مثل 0.36",
+     "default": 0.36,
+     "min": 0.1,
+     "max": 0.8,
+     "unit": "0 تا 1 ارتفاع",
+     "slider": true
+    },
+    {
+     "id": "secintro.logo_top",
+     "fa_name": "محل عمودی لوگو",
+     "type": "number",
+     "desc": "شروع لوگو از بالا به نسبت ارتفاع صفحه. مثل 0.08",
+     "default": 0.08,
+     "min": 0.02,
+     "max": 0.4,
+     "unit": "0 تا 1 ارتفاع",
+     "slider": true
+    },
+    {
+     "id": "secintro.column_width",
+     "fa_name": "عرض ستون متن/لوگو",
+     "type": "number",
+     "desc": "عرض ستون راست (لوگو و متن بخش). محدوده: 50 تا 120.",
+     "default": 80,
+     "min": 50,
+     "max": 120,
+     "unit": "mm"
+    },
+    {
+     "id": "secintro.bar_start_x",
+     "fa_name": "شروع نوار فیروزه‌ای از چپ",
+     "type": "number",
+     "desc": "نسبت افقی که نوار پایین از آنجا شروع می‌شود. مثل 0.37",
+     "default": 0.37,
+     "min": 0,
+     "max": 0.8,
+     "unit": "0 تا 1 عرض",
+     "slider": true
+    },
+    {
+     "id": "secintro.lines_enabled",
+     "fa_name": "خطوط افقی ظریف",
+     "type": "bool",
+     "desc": "خطوط افقی خاکستری روی پس‌زمینه (مثل سربرگ). بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "secintro.lines_color",
+     "fa_name": "رنگ خطوط افقی",
+     "type": "color",
+     "desc": "رنگ خطوط افقی ظریف. مثل #E8EBEF",
+     "default": "#E8EBEF"
+    },
+    {
+     "id": "secintro.lines_thickness",
+     "fa_name": "ضخامت خطوط افقی",
+     "type": "number",
+     "desc": "ضخامت هر خط افقی. محدوده: 0.1 تا 2 میلی‌متر.",
+     "default": 0.5,
+     "min": 0.1,
+     "max": 2,
+     "unit": "mm"
+    },
+    {
+     "id": "secintro.lines_spacing",
+     "fa_name": "فاصله خطوط افقی",
+     "type": "number",
+     "desc": "فاصله بین خطوط افقی. محدوده: 3 تا 20 میلی‌متر.",
+     "default": 7,
+     "min": 3,
+     "max": 20,
+     "unit": "mm"
+    },
+    {
+     "id": "secintro.sky_image",
+     "fa_name": "مسیر عکس آسمان",
+     "type": "file",
+     "desc": "فایل عکس آسمان (مثل SKY.jpg در پوشه برنامه) داخل مثلث. اگر نبود از گرادیان پایین‌تر استفاده و هشدار داده می‌شود.",
+     "default": "SKY.jpg",
+     "css": false
+    },
+    {
+     "id": "secintro.sky_gradient_start",
+     "fa_name": "گرادیان جایگزین آسمان - شروع",
+     "type": "color",
+     "desc": "اگر عکس آسمان نبود، رنگ بالای گرادیان مثلث. مثل #14B2EC",
+     "default": "#14B2EC"
+    },
+    {
+     "id": "secintro.sky_gradient_end",
+     "fa_name": "گرادیان جایگزین آسمان - پایان",
+     "type": "color",
+     "desc": "رنگ پایین گرادیان جایگزین آسمان. مثل #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "secintro.tri_opacity",
+     "fa_name": "شفافیت عکس آسمان",
+     "type": "number",
+     "desc": "شفافیت کل مثلث آسمان. محدوده: 0.2 تا 1.",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 1,
+     "unit": "0.2 تا 1",
+     "slider": true
+    },
+    {
+     "id": "secintro.tri_apex_x",
+     "fa_name": "موقعیت نوک مثلث (افقی)",
+     "type": "number",
+     "desc": "فاصله نوک مثلث از چپ به نسبت عرض صفحه. مثل 0.58",
+     "default": 0.58,
+     "min": 0.2,
+     "max": 0.95,
+     "unit": "0 تا 1 عرض",
+     "slider": true
+    },
+    {
+     "id": "secintro.tri_apex_y",
+     "fa_name": "موقعیت نوک مثلث (عمودی)",
+     "type": "number",
+     "desc": "فاصله نوک مثلث از بالا به نسبت ارتفاع صفحه. مثل 0.57",
+     "default": 0.57,
+     "min": 0.2,
+     "max": 0.9,
+     "unit": "0 تا 1 ارتفاع",
+     "slider": true
+    },
+    {
+     "id": "secintro.tri_top",
+     "fa_name": "ارتفاع شروع مثلث از بالا",
+     "type": "number",
+     "desc": "نقطه شروع لبه بالایی مثلث روی لبه چپ. مثل 0.13",
+     "default": 0.13,
+     "min": 0,
+     "max": 0.6,
+     "unit": "0 تا 1 ارتفاع",
+     "slider": true
+    },
+    {
+     "id": "secintro.inner_line_color",
+     "fa_name": "رنگ خط داخلی مثلث",
+     "type": "color",
+     "desc": "خط سفید نازک موازی لبه‌های مثلث. مثل #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "secintro.inner_line_width",
+     "fa_name": "ضخامت خط داخلی",
+     "type": "number",
+     "desc": "ضخامت خط سفید داخل مثلث. محدوده: 0.1 تا 2.",
+     "default": 0.5,
+     "min": 0.1,
+     "max": 2,
+     "unit": "mm"
+    },
+    {
+     "id": "secintro.inner_line_offset",
+     "fa_name": "فاصله خط داخلی از لبه",
+     "type": "number",
+     "desc": "فاصله خط سفید از لبه‌های مثلث. محدوده: 1 تا 15.",
+     "default": 7,
+     "min": 1,
+     "max": 15,
+     "unit": "mm"
+    },
+    {
+     "id": "secintro.logo_path",
+     "fa_name": "مسیر لوگوی صفحه ورودی",
+     "type": "file",
+     "desc": "فایل لوگو (مثل catalog.png در پوشه برنامه) بالای ستون راست. ارتفاع از کلید «ارتفاع لوگو» در گروه لوگو گرفته می‌شود.",
+     "default": "catalog.png",
+     "css": false
+    },
+    {
+     "id": "secintro.title_color",
+     "fa_name": "رنگ نام بخش",
+     "type": "color",
+     "desc": "رنگ نام خودرو/دسته (متن درشت). مثل #0B0B0B",
+     "default": "#0B0B0B"
+    },
+    {
+     "id": "secintro.title_size",
+     "fa_name": "اندازه نام بخش",
+     "type": "number",
+     "desc": "اندازه فونت نام خودرو/دسته. محدوده: 14 تا 48.",
+     "default": 26,
+     "min": 14,
+     "max": 48,
+     "unit": "pt"
+    },
+    {
+     "id": "secintro.label_color",
+     "fa_name": "رنگ برچسب بخش",
+     "type": "color",
+     "desc": "رنگ متن «بخش الف: بر اساس خودرو». مثل #1AA5BE",
+     "default": "#1AA5BE"
+    },
+    {
+     "id": "secintro.subtitle_color",
+     "fa_name": "رنگ توضیح زیر عنوان",
+     "type": "color",
+     "desc": "رنگ خط «قطعات … — صفحه …». مثل #6B7686",
+     "default": "#6B7686"
+    },
+    {
+     "id": "secintro.label_a",
+     "fa_name": "متن برچسب بخش الف",
+     "type": "text",
+     "desc": "برچسب بالای نام بخش در بخش الف.",
+     "default": "بخش الف: بر اساس خودرو",
+     "css": false
+    },
+    {
+     "id": "secintro.label_b",
+     "fa_name": "متن برچسب بخش ب",
+     "type": "text",
+     "desc": "برچسب بالای نام بخش در بخش ب.",
+     "default": "بخش ب: بر اساس دسته",
+     "css": false
+    },
+    {
+     "id": "secintro.meta_format",
+     "fa_name": "قالب متن توضیح",
+     "type": "text",
+     "desc": "با متغیرهای {name} و {count} و {p1} و {p2} پر می‌شود.",
+     "default": "قطعات {name} — {count} کالا — صفحه {p1} تا {p2}",
+     "css": false
+    },
+    {
+     "id": "secintro.chips_enabled",
+     "fa_name": "نمایش چیپ‌های دسته‌بندی",
+     "type": "bool",
+     "desc": "چیپ‌های لینک به دسته‌ها/خودروها با شمارنده کالا. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "secintro.chip_bg",
+     "fa_name": "زمین چیپ‌ها",
+     "type": "color",
+     "desc": "رنگ زمینه چیپ‌ها. مثل #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "secintro.chip_text",
+     "fa_name": "متن چیپ‌ها",
+     "type": "color",
+     "desc": "رنگ متن چیپ‌ها. مثل #212A3A",
+     "default": "#212A3A"
+    },
+    {
+     "id": "secintro.chip_border_color",
+     "fa_name": "حاشیه چیپ‌ها",
+     "type": "color",
+     "desc": "رنگ خط دور چیپ‌ها. مثل #1AA5BE",
+     "default": "#1AA5BE"
+    },
+    {
+     "id": "secintro.chip_radius",
+     "fa_name": "گردی چیپ‌ها",
+     "type": "number",
+     "desc": "گردی گوشه چیپ‌ها. محدوده: 0 تا 10.",
+     "default": 5,
+     "min": 0,
+     "max": 10,
+     "unit": "mm"
+    },
+    {
+     "id": "secintro.slogan",
+     "fa_name": "شعار پایین صفحه",
+     "type": "text",
+     "desc": "متن شعار لاتین پایین صفحه ورودی. خالی = حذف.",
+     "default": "Manufacturer, distributor & importer of auto spare parts",
+     "css": false
+    },
+    {
+     "id": "secintro.slogan_enabled",
+     "fa_name": "نمایش شعار",
+     "type": "bool",
+     "desc": "نمایش متن شعار پایین صفحه. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "secintro.rule_color",
+     "fa_name": "رنگ خط مشکی پایین",
+     "type": "color",
+     "desc": "خط افقی تیره بالای نوار فیروزه‌ای. مثل #000000",
+     "default": "#000000"
+    },
+    {
+     "id": "secintro.rule_thickness",
+     "fa_name": "ضخامت خط مشکی",
+     "type": "number",
+     "desc": "ضخامت خط تیره پایین صفحه. محدوده: 0.5 تا 6.",
+     "default": 2,
+     "min": 0.5,
+     "max": 6,
+     "unit": "mm"
+    },
+    {
+     "id": "secintro.rule_start_x",
+     "fa_name": "شروع خط مشکی از چپ",
+     "type": "number",
+     "desc": "نسبت افقی که خط مشکی از آنجا شروع می‌شود. مثل 0.4",
+     "default": 0.4,
+     "min": 0,
+     "max": 0.8,
+     "unit": "0 تا 1 عرض",
+     "slider": true
+    },
+    {
+     "id": "secintro.bar_enabled",
+     "fa_name": "نوار فیروزه‌ای پایین",
+     "type": "bool",
+     "desc": "نوار گرادیانی با برش ۴۵ درجه در پایین صفحه. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "secintro.bar_gradient_start",
+     "fa_name": "نوار پایین - شروع گرادیان",
+     "type": "color",
+     "desc": "رنگ شروع گرادیان نوار پایین. مثل #0498BB",
+     "default": "#0498BB",
+     "gradient_pair": "secintro.bar_gradient_end",
+     "gradient_angle_key": "secintro.bar_gradient_angle"
+    },
+    {
+     "id": "secintro.bar_gradient_end",
+     "fa_name": "نوار پایین - پایان گرادیان",
+     "type": "color",
+     "desc": "رنگ پایان گرادیان نوار پایین. مثل #1AA5BE",
+     "default": "#1AA5BE"
+    },
+    {
+     "id": "secintro.bar_gradient_angle",
+     "fa_name": "زاویه گرادیان نوار",
+     "type": "int",
+     "desc": "زاویه گرادیان نوار فیروزه‌ای. محدوده: 0 تا 360 درجه.",
+     "default": 0,
+     "min": 0,
+     "max": 360,
+     "unit": "درجه"
+    },
+    {
+     "id": "secintro.bar_height",
+     "fa_name": "ارتفاع نوار فیروزه‌ای",
+     "type": "number",
+     "desc": "ارتفاع نوار پایین صفحه. محدوده: 10 تا 40.",
+     "default": 22,
+     "min": 10,
+     "max": 40,
+     "unit": "mm"
+    },
+    {
+     "id": "secintro.back_link_enabled",
+     "fa_name": "دکمه «بازگشت به فهرست»",
+     "type": "bool",
+     "desc": "دکمه لینک‌دار داخل نوار پایین برای پرش به فهرست. بله/خیر.",
+     "default": true
+    },
+    {
+     "id": "secintro.back_link_text",
+     "fa_name": "متن دکمه بازگشت",
+     "type": "text",
+     "desc": "متن روی دکمه بازگشت به فهرست.",
+     "default": "بازگشت به فهرست",
+     "css": false
+    },
+    {
+     "id": "secintro.back_bg",
+     "fa_name": "زمین دکمه بازگشت",
+     "type": "color",
+     "desc": "رنگ زمینه دکمه بازگشت. مثل #FFFFFF",
+     "default": "#FFFFFF"
+    },
+    {
+     "id": "secintro.back_text",
+     "fa_name": "متن دکمه بازگشت",
+     "type": "color",
+     "desc": "رنگ متن دکمه بازگشت. مثل #0F141D",
+     "default": "#0F141D"
+    }
+   ]
+  },
+  {
+   "id": "texts",
+   "fa_name": "متن‌ها",
+   "keys": [
+    {
+     "id": "texts.cover_title",
+     "fa_name": "عنوان جلد",
+     "type": "text",
+     "desc": "عنوان بزرگ روی جلد.",
+     "default": "کاتالوگ قیمت قطعات یدکی",
+     "css": false
+    },
+    {
+     "id": "texts.cover_subtitle",
+     "fa_name": "زیرعنوان جلد",
+     "type": "text",
+     "desc": "زیرعنوان/شعار روی جلد.",
+     "default": "catalog | Touch the Blue Sky",
+     "css": false
+    },
+    {
+     "id": "texts.new_price_badge",
+     "fa_name": "متن نشان «قیمت جدید»",
+     "type": "text",
+     "desc": "متن روی نشان قیمت‌هایی که نسبت به خروجی قبلی تغییر کرده‌اند.",
+     "default": "قیمت جدید",
+     "css": false
+    },
+    {
+     "id": "texts.contact_call",
+     "fa_name": "متن «تماس بگیرید»",
+     "type": "text",
+     "desc": "متن جایگزین قیمت برای کالاهایی که قیمت ندارند.",
+     "default": "تماس بگیرید",
+     "css": false
+    },
+    {
+     "id": "texts.price_unit",
+     "fa_name": "واحد قیمت",
+     "type": "text",
+     "desc": "واحد پول کنار قیمت‌ها؛ مثلاً تومان یا ریال.",
+     "default": "تومان",
+     "css": false
+    }
+   ]
+  },
+  {
+   "id": "meta",
+   "fa_name": "متادیتای تم",
+   "keys": []
+  }
+ ],
+ "defaults": {
+  "colors.primary": "#1AA5BE",
+  "colors.secondary": "#212A3A",
+  "colors.accent": "#22F0E0",
+  "colors.light": "#4DB6D2",
+  "colors.page_bg": "#FFFFFF",
+  "colors.text": "#212A3A",
+  "colors.text_muted": "#6B7686",
+  "colors.price": "#147D93",
+  "colors.code_chip_bg": "#EAF6F9",
+  "colors.code_chip_text": "#147D93",
+  "colors.new_price_bg": "#E6FBF7",
+  "colors.new_price_text": "#0FA37F",
+  "colors.line": "#D8E1E8",
+  "layout.template": "grid_cards",
+  "layout.page_size": "A4",
+  "layout.margin_top": 12,
+  "layout.margin_bottom": 12,
+  "layout.margin_left": 12,
+  "layout.margin_right": 12,
+  "layout.rows_per_page": 3,
+  "layout.cols_per_page": 4,
+  "layout.card_gap_x": 4,
+  "layout.card_gap_y": 4,
+  "layout.header_height": 18,
+  "layout.footer_height": 12,
+  "layout.nav_height": 11,
+  "card.bg": "#FFFFFF",
+  "card.border_width": 0.3,
+  "card.border_color": "#D8E1E8",
+  "card.border_style": "solid",
+  "card.corner_radius": 3,
+  "card.shadow": true,
+  "card.shadow_strength": 0.15,
+  "card.padding": 2,
+  "card.image_height": 34,
+  "card.image_fit": "contain",
+  "card.image_bg": "#F7FAFC",
+  "card.image_border": 0,
+  "card.image_border_color": "#E5EDF2",
+  "card.show_code": true,
+  "card.show_desc": true,
+  "card.show_car": true,
+  "card.desc_max_lines": 2,
+  "card.price_position": "bottom",
+  "card.soft_bg": "#EEF2F7",
+  "header.enabled": true,
+  "header.bg": "#212A3A",
+  "header.text": "#FFFFFF",
+  "header.line_width": 0.6,
+  "header.line_color": "#22F0E0",
+  "footer.enabled": true,
+  "footer.text_color": "#6B7686",
+  "footer.phone": "تلفن: 021-0000000",
+  "footer.address": "نشانی: تهران، ...",
+  "footer.show_page_num": true,
+  "footer.show_breadcrumb": true,
+  "nav.toc_button_bg": "#1AA5BE",
+  "nav.toc_button_text": "#FFFFFF",
+  "nav.toc_button_radius": 2,
+  "nav.link_color": "#1AA5BE",
+  "nav.card_bg": "#F2FAFC",
+  "nav.card_text": "#212A3A",
+  "nav.card_radius": 4,
+  "nav.card_border_width": 0.4,
+  "nav.card_border_color": "#1AA5BE",
+  "nav.car_cols": 3,
+  "nav.cat_cols": 4,
+  "font.family": "Vazirmatn",
+  "font.file": "",
+  "font.size_title": 15,
+  "font.size_text": 8.5,
+  "font.size_code": 7.5,
+  "font.size_price": 10,
+  "font.digits": "persian",
+  "logo.path": "",
+  "logo.height": 12,
+  "logo.cover_bg_image": "",
+  "logo.header_bg_image": "",
+  "logo.car_logo_dir": "",
+  "decor.cloud": true,
+  "decor.cloud_color": "#EAF6F9",
+  "decor.corner_lines": true,
+  "decor.corner_color": "#212A3A",
+  "bars.title_bg": "#0F141D",
+  "bars.title_gloss_opacity": 0.1,
+  "bars.title_shade_opacity": 0.28,
+  "bars.hatch_enabled": true,
+  "bars.hatch_light_color": "#FFFFFF",
+  "bars.hatch_light_opacity": 0.07,
+  "bars.hatch_dark_color": "#000000",
+  "bars.hatch_dark_opacity": 0.3,
+  "bars.hatch_spacing": 6,
+  "bars.bar_height": 12,
+  "bars.cut_mode": "auto45",
+  "bars.cut_width": 12,
+  "bars.tag_gradient_start": "#1AA5BE",
+  "bars.tag_gradient_end": "#22F0E0",
+  "bars.tag_gradient_angle": 100,
+  "bars.tag_text_color": "#0F141D",
+  "bars.tag_skew": 3,
+  "bars.thead_height": 8,
+  "bars.thead_gradient_start": "#4DB6D2",
+  "bars.thead_gradient_end": "#1AA5BE",
+  "bars.thead_gradient_angle": 90,
+  "bars.thead_hatch_opacity": 0.16,
+  "bars.thead_text_color": "#FFFFFF",
+  "bars.thead_img_label": "تصویر",
+  "bars.thead_desc_label": "شرح کالا",
+  "bars.thead_code_label": "کد کالا",
+  "bars.thead_price_label": "قیمت (تومان)",
+  "bars.col_img_width": 26,
+  "bars.col_code_width": 30,
+  "bars.col_price_width": 28,
+  "bars.zebra_enabled": true,
+  "bars.zebra_color": "#F3F7FA",
+  "bars.grid_line_color": "#D5DCE5",
+  "bars.bottom_hatch_enabled": true,
+  "bars.bottom_hatch_color": "#1AA5BE",
+  "bars.bottom_hatch_height": 2,
+  "images.fit_mode": "contain",
+  "images.padding": 5,
+  "images.fill_ratio": 0.9,
+  "images.max_upscale": 1.5,
+  "images.normalize": true,
+  "images.box_bg_mode": "theme",
+  "images.box_color": "#F7FAFC",
+  "images.box_gradient_start": "#FFFFFF",
+  "images.box_gradient_end": "#DCE7EE",
+  "images.box_gradient_angle": 180,
+  "images.shadow_enabled": false,
+  "images.shadow_color": "#212A3A",
+  "images.shadow_strength": 0.28,
+  "images.shadow_offset": 6,
+  "images.quality": "light",
+  "images.output_format": "webp",
+  "secintro.style": "brand",
+  "secintro.page_bg": "#FFFFFF",
+  "secintro.title_top": 0.36,
+  "secintro.logo_top": 0.08,
+  "secintro.column_width": 80,
+  "secintro.bar_start_x": 0.37,
+  "secintro.lines_enabled": true,
+  "secintro.lines_color": "#E8EBEF",
+  "secintro.lines_thickness": 0.5,
+  "secintro.lines_spacing": 7,
+  "secintro.sky_image": "SKY.jpg",
+  "secintro.sky_gradient_start": "#14B2EC",
+  "secintro.sky_gradient_end": "#FFFFFF",
+  "secintro.tri_opacity": 1.0,
+  "secintro.tri_apex_x": 0.58,
+  "secintro.tri_apex_y": 0.57,
+  "secintro.tri_top": 0.13,
+  "secintro.inner_line_color": "#FFFFFF",
+  "secintro.inner_line_width": 0.5,
+  "secintro.inner_line_offset": 7,
+  "secintro.logo_path": "catalog.png",
+  "secintro.title_color": "#0B0B0B",
+  "secintro.title_size": 26,
+  "secintro.label_color": "#1AA5BE",
+  "secintro.subtitle_color": "#6B7686",
+  "secintro.label_a": "بخش الف: بر اساس خودرو",
+  "secintro.label_b": "بخش ب: بر اساس دسته",
+  "secintro.meta_format": "قطعات {name} — {count} کالا — صفحه {p1} تا {p2}",
+  "secintro.chips_enabled": true,
+  "secintro.chip_bg": "#FFFFFF",
+  "secintro.chip_text": "#212A3A",
+  "secintro.chip_border_color": "#1AA5BE",
+  "secintro.chip_radius": 5,
+  "secintro.slogan": "Manufacturer, distributor & importer of auto spare parts",
+  "secintro.slogan_enabled": true,
+  "secintro.rule_color": "#000000",
+  "secintro.rule_thickness": 2,
+  "secintro.rule_start_x": 0.4,
+  "secintro.bar_enabled": true,
+  "secintro.bar_gradient_start": "#0498BB",
+  "secintro.bar_gradient_end": "#1AA5BE",
+  "secintro.bar_gradient_angle": 0,
+  "secintro.bar_height": 22,
+  "secintro.back_link_enabled": true,
+  "secintro.back_link_text": "بازگشت به فهرست",
+  "secintro.back_bg": "#FFFFFF",
+  "secintro.back_text": "#0F141D",
+  "texts.cover_title": "کاتالوگ قیمت قطعات یدکی",
+  "texts.cover_subtitle": "catalog | Touch the Blue Sky",
+  "texts.new_price_badge": "قیمت جدید",
+  "texts.contact_call": "تماس بگیرید",
+  "texts.price_unit": "تومان"
+ }
+}

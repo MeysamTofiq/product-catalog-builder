@@ -1,0 +1,10 @@
+{
+  "pages": [
+    { "kind": "cover" },
+    { "kind": "toc_cars" },
+    { "kind": "toc_cats", "optional": true },
+    { "kind": "intro" },
+    { "kind": "products" },
+    { "kind": "styleguide", "optional": true }
+  ]
+}

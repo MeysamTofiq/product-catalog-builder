@@ -1,0 +1,22 @@
+<div class="page" id="toc">
+{% include "_decor.html" %}
+  <div class="toc-head">
+    {% if toc_logo %}<img src="{{ toc_logo }}" style="max-height:calc(var(--logo-height) * 0.7);object-fit:contain;">{% endif %}
+    <div class="toc-title">انتخاب خودرو</div>
+    <div class="toc-sub">برای پرش به قطعات خودروی مورد نظر، روی کارت بزنید</div>
+  </div>
+  <div class="toc-grid" style="grid-template-columns:repeat({{ values.get('nav.car_cols', 3) }},1fr);">
+    {% for c in cars %}
+    <a class="toc-card" href="#{{ c.anchor }}">
+      {% if c.logo %}<img src="{{ c.logo }}">{% endif %}
+      <div class="name">{{ c.name }}</div>
+      <div class="count">{{ fa_digits(c.count) }} کالا</div>
+      <div class="go">مشاهده قطعات ›</div>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="footer">
+    <div>{{ catalog.contact.phone }}{% if catalog.contact.address %} | {{ catalog.contact.address }}{% endif %}</div>
+    <div></div>
+  </div>
+</div>

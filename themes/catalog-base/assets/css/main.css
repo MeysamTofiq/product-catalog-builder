@@ -1,0 +1,177 @@
+/* ============================================================
+   catalog — بسته‌ی پایه (catalog-base) — CSS اصلی
+   همه‌ی مقادیر از CSS variables (تزریق‌شده از schema/values تم) می‌آیند.
+   توکن‌های مشترک: --space-1..6، --radius-s/m/l، --shadow-1/2/3، --fs-xs..xl
+   ============================================================ */
+
+:root {
+  /* مقیاس فاصله (شبکه‌ی ۴px) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  /* گردی */
+  --radius-s: 2mm; --radius-m: 3mm; --radius-l: 5mm;
+  /* سایه */
+  --shadow-1: 0 0.5mm 1.5mm rgba(33,42,58,.10);
+  --shadow-2: 0 1mm 3mm rgba(33,42,58,.16);
+  --shadow-3: 0 2mm 6mm rgba(33,42,58,.24);
+  /* تایپوگرافی */
+  --fs-xs: 7pt; --fs-s: 8pt; --fs-m: 9.5pt; --fs-l: 12pt; --fs-xl: 16pt;
+  --ir-row-h: 20mm; /* پیش‌فرض؛ موتور روی هر صفحه بازنویسی می‌کند */
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-stack);color:var(--colors-text);
+  background:#9aa5b1;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+/* @page از موتور با مقدار خام تزریق می‌شود (var() در @page کار نمی‌کند) */
+.page{width:var(--page-width);height:var(--page-height);
+  page-break-after:always;break-after:page;
+  background:var(--colors-page-bg);overflow:hidden;position:relative;
+  display:flex;flex-direction:column;
+  padding:var(--layout-margin-top) var(--layout-margin-right)
+          var(--layout-margin-bottom) var(--layout-margin-left);}
+.page:last-child{page-break-after:auto;break-after:auto;}
+
+/* ------------------------------------------------ نوار ناوبری صفحات محصول */
+.nav{height:var(--layout-nav-height);display:flex;align-items:center;gap:3mm;flex:0 0 auto;}
+.btn-toc{background:var(--nav-toc-button-bg);color:var(--nav-toc-button-text);
+  text-decoration:none;font-size:var(--fs-s);padding:1mm 3.5mm;
+  border-radius:var(--nav-toc-button-radius);white-space:nowrap;}
+.crumb{flex:1;color:var(--colors-text-muted);font-size:var(--fs-xs);text-align:center;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.nav-links{display:flex;gap:3mm;}
+.nav-links a{color:var(--nav-link-color);text-decoration:none;font-size:var(--fs-s);white-space:nowrap;}
+
+/* ------------------------------------------------------------- شبکه کارت */
+.grid{flex:1;display:grid;min-height:0;
+  grid-template-columns:repeat(var(--layout-cols-per-page),1fr);
+  grid-template-rows:repeat(var(--layout-rows-per-page),1fr);
+  gap:var(--layout-card-gap-y) var(--layout-card-gap-x);}
+.group-head{grid-column:1 / -1;align-self:start;
+  color:var(--colors-secondary);font-weight:800;font-size:var(--fs-m);
+  padding:0.6mm 0 0.4mm;border-bottom:0.5mm solid var(--colors-primary);
+  display:flex;justify-content:space-between;}
+.group-head.standalone{margin:0 0 1mm;flex:0 0 auto;}
+.group-head .count{color:var(--colors-text-muted);font-weight:normal;font-size:var(--fs-xs);}
+
+/* ----------------------------------------------------------- کارت محصول */
+.card{background:var(--card-bg);border:var(--card-border);
+  border-radius:var(--card-corner-radius);box-shadow:var(--card-shadow);
+  padding:var(--card-padding);min-height:0;min-width:0;
+  display:flex;flex-direction:column;gap:1mm;overflow:hidden;}
+.card .img{height:var(--card-image-height);flex:0 0 auto;background:var(--card-image-bg);
+  border:var(--card-image-border) solid var(--card-image-border-color);
+  border-radius:calc(var(--card-corner-radius) * .6);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.card .img img{width:100%;height:100%;object-fit:var(--card-image-fit);}
+.mid{display:flex;align-items:center;gap:1.5mm;flex:0 0 auto;}
+.chip{background:var(--colors-code-chip-bg);color:var(--colors-code-chip-text);
+  font-size:var(--font-size-code);font-weight:700;padding:0.4mm 2mm;
+  border-radius:1.5mm;direction:ltr;font-family:Consolas,monospace;letter-spacing:.2px;}
+.badge{background:var(--colors-new-price-bg);color:var(--colors-new-price-text);
+  font-size:6.5pt;font-weight:700;padding:0.4mm 1.6mm;border-radius:1.5mm;
+  border:0.25mm solid var(--colors-new-price-text);white-space:nowrap;}
+.desc{font-size:var(--font-size-text);line-height:1.7;color:var(--colors-text);
+  display:-webkit-box;-webkit-line-clamp:var(--card-desc-max-lines);
+  -webkit-box-orient:vertical;overflow:hidden;min-height:0;}
+.cars{font-size:7pt;color:var(--colors-text-muted);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;flex:0 0 auto;}
+.price{font-size:var(--font-size-price);font-weight:800;color:var(--colors-price);
+  margin-top:auto;flex:0 0 auto;}
+.price.call{color:var(--colors-text-muted);font-size:var(--fs-s);font-weight:700;}
+
+/* ---------------------------------------------------------------- فوتر */
+.footer{height:var(--layout-footer-height);flex:0 0 auto;display:flex;align-items:flex-end;
+  justify-content:space-between;color:var(--footer-text-color);font-size:7pt;
+  padding-top:1mm;border-top:0.25mm solid var(--colors-line);}
+
+/* ------------------------------------------------------ صفحات دکوره‌دار */
+.page.dark{background:var(--colors-secondary);color:#fff;}
+.decorated{position:absolute;inset:0;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.cloud{position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 35%, var(--decor-cloud-color), transparent 72%);
+  opacity:.9;} /* بدون filter:blur — رستر سنگین در PDF می‌سازد؛ گرادیان شعاعی خودش لبه نرم دارد */
+.cloud-1{top:8mm;right:-15mm;width:70mm;height:40mm;opacity:.5;}
+.cloud-2{bottom:20mm;left:-10mm;width:90mm;height:50mm;opacity:.6;}
+.cloud-3{top:40mm;left:20mm;width:45mm;height:28mm;opacity:.35;}
+.cloud-4{top:6mm;left:-20mm;width:80mm;height:45mm;opacity:.5;}
+.corner{position:absolute;width:34mm;height:34mm;pointer-events:none;
+  background:var(--decor-corner-color);opacity:.9;}
+.corner.tl{top:0;right:0;clip-path:polygon(0 0,100% 0,100% 30%,32% 30%,32% 100%,0 100%);}
+.corner.br{bottom:0;left:0;clip-path:polygon(100% 100%,0 100%,0 70%,68% 70%,68% 0,100% 0);}
+.accent-line{position:absolute;top:0;right:0;left:0;height:var(--header-line-width);
+  background:linear-gradient(90deg,var(--colors-accent),var(--colors-light),var(--colors-accent));}
+.cover-inner{position:relative;z-index:2;text-align:center;max-width:80%;}
+.cover-logo{max-height:var(--logo-height);max-width:70mm;object-fit:contain;}
+.cover-title{font-size:var(--font-size-title);font-weight:900;margin-top:4mm;
+  color:var(--colors-secondary);}
+.cover-sub{font-size:10pt;color:var(--colors-primary);margin-top:2mm;font-weight:600;}
+.cover-date{margin-top:8mm;font-size:var(--fs-m);color:var(--colors-text-muted);}
+.cover-brand{margin-top:1.5mm;font-size:var(--fs-m);font-weight:800;
+  color:var(--colors-light);letter-spacing:2px;direction:ltr;}
+.page.dark .cover-title{color:#fff;}
+.page.dark .cover-brand{color:var(--colors-accent);}
+
+/* ------------------------------------------------------- صفحه شروع بخش ساده */
+.intro-inner{position:relative;z-index:2;width:88%;text-align:center;}
+.intro-title{font-size:calc(var(--font-size-title) * 1.05);font-weight:900;}
+.intro-sub{margin-top:2mm;font-size:var(--fs-m);color:#cfd8e3;}
+.intro-chips{margin-top:8mm;display:flex;flex-wrap:wrap;gap:2mm;
+  justify-content:center;max-width:100%;}
+.intro-chips a{color:#fff;text-decoration:none;font-size:var(--fs-s);
+  background:rgba(255,255,255,.12);border:0.3mm solid var(--colors-accent);
+  padding:1.2mm 3.5mm;border-radius:var(--radius-l);}
+.intro-count{margin-top:3mm;font-size:var(--fs-s);color:var(--colors-accent);}
+
+/* ------------------------------------- کارت‌های «انتخاب خودرو/دسته» */
+.toc-head{flex:0 0 auto;text-align:center;margin-bottom:4mm;}
+.toc-title{font-size:calc(var(--font-size-title) * 0.85);font-weight:900;
+  color:var(--colors-secondary);}
+.toc-sub{font-size:var(--fs-s);color:var(--colors-text-muted);margin-top:1mm;}
+.toc-grid{flex:1;display:grid;min-height:0;gap:var(--layout-card-gap-y) var(--layout-card-gap-x);
+  align-content:start;grid-auto-rows:max-content;}
+.toc-card{background:var(--nav-card-bg);border:var(--nav-card-border-width) solid var(--nav-card-border-color);
+  border-radius:var(--nav-card-radius);text-decoration:none;color:var(--nav-card-text);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2mm;padding:3mm;min-height:0;min-width:0;overflow:hidden;}
+.toc-card img{max-height:calc(var(--logo-height) * 1.6);max-width:70%;object-fit:contain;}
+.toc-card .name{font-weight:800;font-size:10.5pt;text-align:center;}
+.toc-card .count{font-size:var(--fs-s);color:var(--colors-text-muted);}
+.toc-card .go{font-size:7.5pt;color:var(--nav-link-color);}
+
+/* ==================== صفحه ورودی بخش — سبک برند ==================== */
+.si-wrap{position:absolute;inset:0;}
+.si-svg{position:absolute;inset:0;width:100%;height:100%;}
+.si-sky-img{position:absolute;inset:0;width:100%;height:100%;}
+.si-col{position:absolute;width:var(--secintro-column-width);text-align:center;}
+.si-col.logo{top:calc(var(--secintro-logo-top) * var(--page-height));right:var(--layout-margin-right);}
+.si-col.text{top:calc(var(--secintro-title-top) * var(--page-height));right:var(--layout-margin-right);text-align:right;}
+.si-logo{height:var(--logo-height);width:auto;object-fit:contain;}
+.si-fallback{font-size:20pt;font-weight:800;letter-spacing:3px;direction:ltr;color:#0B0B0B;}
+.si-fallback .s{color:var(--colors-primary);}
+.si-label{color:var(--secintro-label-color);font-size:var(--fs-m);font-weight:700;}
+.si-title{font-size:var(--secintro-title-size);font-weight:900;line-height:1.4;
+  color:var(--secintro-title-color);word-wrap:break-word;overflow-wrap:anywhere;}
+.si-meta{color:var(--secintro-subtitle-color);font-size:10pt;margin-top:2mm;}
+.si-chips{display:flex;flex-wrap:wrap;gap:2mm;margin-top:6mm;}
+.si-chips a{background:var(--secintro-chip-bg);color:var(--secintro-chip-text);
+  border:0.3mm solid var(--secintro-chip-border-color);
+  border-radius:var(--secintro-chip-radius);text-decoration:none;
+  font-size:var(--fs-s);padding:1.2mm 3.5mm;white-space:nowrap;}
+.si-slogan{position:absolute;right:var(--layout-margin-right);
+  width:var(--secintro-column-width);direction:ltr;text-align:center;
+  font-size:8.5pt;font-weight:700;line-height:1.7;color:var(--secintro-title-color);}
+.si-back{position:absolute;right:var(--layout-margin-right);
+  background:var(--secintro-back-bg);color:var(--secintro-back-text);
+  text-decoration:none;font-size:var(--fs-s);font-weight:700;
+  padding:1.2mm 4mm;border-radius:var(--radius-l);}
+
+/* ==================== استایل‌گاید ==================== */
+.sg-section{margin:0 0 6mm;}
+.sg-title{color:var(--colors-secondary);font-weight:800;font-size:var(--fs-l);
+  border-bottom:0.5mm solid var(--colors-primary);padding-bottom:1mm;margin-bottom:3mm;}
+.sg-swatch{display:inline-block;width:22mm;height:12mm;border-radius:var(--radius-s);
+  margin:0 0 2mm 3mm;vertical-align:top;}
+.sg-swatch-label{font-size:7pt;color:var(--colors-text-muted);direction:ltr;text-align:center;}
+.sg-demo-grid{display:flex;flex-wrap:wrap;gap:3mm;align-items:flex-start;}
+.sg-note{font-size:7.5pt;color:var(--colors-text-muted);}

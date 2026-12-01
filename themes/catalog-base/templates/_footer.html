@@ -1,0 +1,7 @@
+{% if values.get('footer.enabled', true) and values.get('layout.footer_height', 12) > 0 %}
+<div class="footer">
+  <div>{% if catalog.contact.phone %}{{ catalog.contact.phone }}{% if catalog.contact.address %} | {{ catalog.contact.address }}{% endif %}{% endif %}</div>
+  <div style="direction:ltr;">catalog</div>
+  <div>{% if values.get('footer.show_page_num', true) %}صفحه {{ fa_digits(page.number) }}{% endif %}</div>
+</div>
+{% endif %}

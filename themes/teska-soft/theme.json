@@ -1,0 +1,12 @@
+{
+  "id": "catalog-soft",
+  "fa_name": "برند شما — کارت نرم",
+  "version": "1.0.0",
+  "engine_api": 1,
+  "extends": "catalog-base",
+  "description": "قالب کارت نرم: کارت‌های بدون حاشیه با سایه‌ی دوطرفه (نئومورفیک ملایم)، کادر تصویر فرورفته و تراز وسط.",
+  "author": "catalog",
+  "default_overrides": {
+    "layout.template": "soft_cards"
+  }
+}

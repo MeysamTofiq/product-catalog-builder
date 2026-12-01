@@ -1,0 +1,15 @@
+{# ماکروهای مشترک قالب‌ها (متغیرهای فریم-محلی به include منتقل نمی‌شوند؛ macro امن است) #}
+{% macro ir_row(item, zi, values, fa_digits) %}
+{% set show_car = values.get('card.show_car', true) %}
+<div class="ir-row{% if zi % 2 and values.get('bars.zebra_enabled', true) %} zebra{% endif %}">
+  <div class="ir-img"><img src="{{ item.image }}"></div>
+  <div class="ir-desc">{{ item.name if values.get('card.show_desc', true) }}
+    {% if show_car and item.cars %}<div class="ir-cars">{{ item.cars | join('، ') }}</div>{% endif %}
+  </div>
+  <div class="ir-code"><span>{{ item.code }}</span></div>
+  <div class="ir-price{% if not item.price_raw %} call{% endif %}">
+    {% if item.price_changed %}<span class="badge">{{ values.get('texts.new_price_badge', 'قیمت جدید') }}</span> {% endif %}
+    {% if item.price_raw %}{{ item.price }}{% else %}{{ values.get('texts.contact_call', 'تماس بگیرید') }}{% endif %}
+  </div>
+</div>
+{% endmacro %}

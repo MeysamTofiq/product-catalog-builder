@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>catalog – دمو دو قالب جدید کاتالوگ</title>
+<style>
+/* متغیرهای تم: نام‌ها همان کلیدهای theme.xlsx هستند */
+:root{
+  --color-primary:#1AA5BE; --color-secondary:#212A3A; --color-accent:#22F0E0; --color-light:#4DB6D2;
+  --color-text:#212A3A; --color-text-muted:#6B7686; --color-line:#D5DCE5; --color-price:#212A3A;
+  --color-page-bg:#FFFFFF; --color-soft-bg:#EEF2F7;
+  --shadow-light:#FFFFFF; --shadow-dark:#C4CCD9; --shadow-blur:14px; --shadow-offset:6px;
+  --card-radius:14px; --table-head-bg:#1AA5BE; --table-head-text:#FFFFFF; --table-zebra:#F3F7FA;
+  --font-family:'Vazirmatn','Tahoma',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#cfd6df;font-family:var(--font-family);color:var(--color-text);padding:24px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.page{width:794px;height:1123px;background:var(--color-page-bg);position:relative;overflow:hidden;padding:0 36px}
+.label{font-size:13px;color:var(--color-text-muted);width:794px}
+/* هدر مشترک */
+.top{height:64px;margin:0 -36px;background:var(--color-secondary);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-weight:700}
+.top .logo{letter-spacing:4px;font-size:22px;direction:ltr}.top .logo b{color:var(--color-primary)}
+.crumb{display:flex;gap:8px;font-size:13px;font-weight:400}
+.btn{background:var(--color-primary);color:#fff;border-radius:999px;padding:4px 14px;font-size:12px}
+.foot{position:absolute;bottom:0;right:0;left:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:12px;color:var(--color-text-muted);border-top:1px solid var(--color-line)}
+/* قالب الف: ردیف صنعتی */
+.block{margin-top:22px}
+.bar{background:#0f141d;color:#fff;display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 10px 0 14px;font-weight:700;border-radius:2px}
+.bar i{display:inline-block;width:18px;height:18px;background:var(--color-primary);margin-left:10px;vertical-align:middle;border-radius:3px}
+.bar span{font-size:13px;direction:ltr;color:var(--color-accent)}
+.row{display:flex;gap:18px;padding:12px 0 8px}
+.img{width:150px;height:118px;border-radius:10px;background:radial-gradient(circle at 35% 30%,#fff,#dfe6ee 60%,#b8c3d1);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--color-text-muted);flex:none}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--table-head-bg);color:var(--table-head-text);font-weight:500;padding:5px 8px;text-align:right}
+td{padding:5px 8px;border-bottom:1px solid var(--color-line)}
+tr:nth-child(even) td{background:var(--table-zebra)}
+td.p{font-weight:700;color:var(--color-price)} td.c{direction:ltr;text-align:right;color:var(--color-primary);font-weight:700}
+.hatch{height:8px;background:repeating-linear-gradient(135deg,var(--color-light) 0 2px,#fff 2px 5px);margin-top:4px}
+/* قالب ب: کارت نرم */
+.soft{background:var(--color-soft-bg)}
+.rail{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 4px}
+.chip{background:var(--color-soft-bg);border-radius:999px;padding:5px 14px;font-size:12px;box-shadow:3px 3px 7px var(--shadow-dark),-3px -3px 7px var(--shadow-light)}
+.chip.on{background:var(--color-primary);color:#fff;box-shadow:inset 2px 2px 5px rgba(0,0,0,.25)}
+.active{font-size:12px;color:var(--color-text-muted);padding:10px 0;display:flex;gap:8px;align-items:center}
+.active .chip{box-shadow:none;border:1px solid var(--color-line);background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--color-soft-bg);border-radius:var(--card-radius);padding:12px;box-shadow:var(--shadow-offset) var(--shadow-offset) var(--shadow-blur) var(--shadow-dark),calc(var(--shadow-offset)*-1) calc(var(--shadow-offset)*-1) var(--shadow-blur) var(--shadow-light)}
+.well{height:118px;border-radius:10px;background:var(--color-soft-bg);box-shadow:inset 4px 4px 9px var(--shadow-dark),inset -4px -4px 9px var(--shadow-light);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--color-text-muted)}
+.card .code{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;color:var(--color-primary);direction:ltr}
+.card .d{font-size:12.5px;line-height:1.7;height:42px;overflow:hidden;margin-top:2px}
+.card .pr{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700;color:var(--color-price)}
+.pill{background:var(--color-primary);color:#fff;font-size:10px;border-radius:999px;padding:2px 9px;font-weight:500}
+/* ===== جزئیات قالب الف: همه‌ی این متغیرها در theme.xlsx قابل ویرایش‌اند ===== */
+:root{
+  --bar-h:34px;            /* ارتفاع نوار؛ برش ۴۵ درجه = همین مقدار */
+  --bar-bg:#0f141d; --bar-gloss:rgba(255,255,255,.10); --bar-shade:rgba(0,0,0,.28);
+  --bar-pattern-light:rgba(255,255,255,.07); --bar-pattern-dark:rgba(0,0,0,.30); --pattern-step:6px;
+  --tag-from:#1AA5BE; --tag-to:#22F0E0; --tag-text:#0f141d;
+  --th-h:28px; --th-from:#1AA5BE; --th-to:#4DB6D2;
+  --img-frame-bg:radial-gradient(circle at 35% 30%,#fff,#edf1f6); --img-shadow:drop-shadow(0 6px 5px rgba(33,42,58,.28)); --img-pad:12px;
+}
+.top,.bar{background:linear-gradient(180deg,var(--bar-gloss),transparent 45%,var(--bar-shade)),repeating-linear-gradient(45deg,var(--bar-pattern-light) 0 1px,var(--bar-pattern-dark) 1px 3px,transparent 3px var(--pattern-step)),var(--bar-bg)}
+.top{background-color:var(--color-secondary)}
+.bar{height:var(--bar-h);padding:0 12px 0 0;border-radius:0;clip-path:polygon(var(--bar-h) 0,100% 0,100% 100%,0 100%)}
+.bar span{align-self:stretch;display:flex;align-items:center;color:var(--tag-text);padding:0 26px 0 calc(var(--bar-h) + 8px);background:linear-gradient(100deg,var(--tag-from),var(--tag-to));clip-path:polygon(var(--bar-h) 0,100% 0,calc(100% - var(--bar-h)) 100%,0 100%);margin-left:0}
+.bar span::before{content:"";position:absolute}
+th{height:var(--th-h);background:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 1px,transparent 1px var(--pattern-step)),linear-gradient(90deg,var(--th-to),var(--th-from))}
+th:last-child{clip-path:polygon(var(--th-h) 0,100% 0,100% 100%,0 100%)}
+.hatch{background:repeating-linear-gradient(135deg,var(--tag-from) 0 2px,#fff 2px 5px)}
+/* تصویر PNG بدون پس‌زمینه با ابعاد متفاوت: همیشه کامل، وسط و متناسب داخل کادر */
+.img,.well{font-size:0;padding:var(--img-pad)}
+.img{background:var(--img-frame-bg)}
+.img::before,.well::before{content:"";width:100%;height:100%;filter:var(--img-shadow);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Crect x='6' y='22' width='108' height='16' rx='8' fill='%23aab4c2'/%3E%3Crect x='14' y='38' width='14' height='14' fill='%238d99ab'/%3E%3Crect x='92' y='38' width='14' height='14' fill='%238d99ab'/%3E%3C/svg%3E") center/contain no-repeat}
+.block+.block .img::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Crect x='10' y='4' width='40' height='82' rx='9' fill='%23aab4c2'/%3E%3Crect x='20' y='24' width='20' height='34' rx='5' fill='%238d99ab'/%3E%3C/svg%3E")}
+</style>
+<style>
+/* ===== صفحه‌ی ورودی بخش‌ها (الهام از جلد برند) ===== */
+:root{--stripe:#e8ebef;--stripe-w:2px;--stripe-gap:7px;--sky-outline:#fff;--div-line:#000;--div-bar-from:#0498bb;--div-bar-to:#1AA5BE}
+.divider{padding:0;background:repeating-linear-gradient(180deg,var(--stripe) 0 var(--stripe-w),#fff var(--stripe-w) var(--stripe-gap))}
+.divider svg{position:absolute;inset:0}
+.divider .logo2{position:absolute;right:48px;top:96px;width:300px;text-align:center;direction:ltr}
+.divider .logo2 b{display:block;font-size:50px;letter-spacing:7px;font-weight:800;color:#0b0b0b}
+.divider .logo2 b i{color:var(--color-primary);font-style:normal}
+.divider .logo2 small{letter-spacing:5px;font-size:12px}
+.divider .t{position:absolute;right:48px;top:400px;width:300px;text-align:right}
+.divider .t small{color:var(--color-primary);font-size:13px}
+.divider .t h1{font-size:46px;line-height:1.3;margin:6px 0 4px}
+.divider .t p{font-size:14px;color:var(--color-text-muted)}
+.divider .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.divider .chips span{border:1.5px solid var(--color-primary);border-radius:999px;padding:4px 14px;font-size:12px;background:#fff}
+.divider .tag{position:absolute;right:48px;top:900px;width:300px;text-align:center;font-weight:700;font-size:13px;direction:ltr;line-height:1.6}
+</style>
+</head>
+<body>
+<p class="label">قالب الف: «ردیف صنعتی» (الهام از کاتالوگ Bingham): هر بلوک یک نوار عنوان تیره، تصویر کنار جدول مشخصات</p>
+<section class="page">
+  <div class="top"><div class="logo">TE<b>S</b>KA</div><div class="crumb"><span class="btn">فهرست</span><span>پراید ‹ دستگیره درب</span></div></div>
+  <div class="block">
+    <div class="bar"><div><i></i>دستگیره بیرونی درب جلو</div><span>TK-10231</span></div>
+    <div class="row"><div class="img">تصویر کالا</div>
+      <table><tr><th>شرح</th><th>کد کالا</th><th>خودرو</th><th>قیمت (تومان)</th></tr>
+      <tr><td>دستگیره بیرونی راست</td><td class="c">TK-10231</td><td>پراید ۱۳۱</td><td class="p">۴۸۵٬۰۰۰</td></tr>
+      <tr><td>دستگیره بیرونی چپ</td><td class="c">TK-10232</td><td>پراید ۱۳۱</td><td class="p">۴۸۵٬۰۰۰</td></tr>
+      <tr><td>دستگیره بیرونی راست</td><td class="c">TK-10240</td><td>پراید ۱۱۱</td><td class="p">۵۱۰٬۰۰۰</td></tr></table></div>
+    <div class="hatch"></div>
+  </div>
+  <div class="block">
+    <div class="bar"><div><i></i>کلید شیشه‌بالابر</div><span>TK-20418</span></div>
+    <div class="row"><div class="img">تصویر کالا</div>
+      <table><tr><th>شرح</th><th>کد کالا</th><th>خودرو</th><th>قیمت (تومان)</th></tr>
+      <tr><td>کلید تکی درب راننده</td><td class="c">TK-20418</td><td>پراید ۱۳۱</td><td class="p">۲۹۰٬۰۰۰</td></tr>
+      <tr><td>کلید دوتایی درب راننده</td><td class="c">TK-20419</td><td>پراید ۱۳۱</td><td class="p">۳۷۰٬۰۰۰</td></tr></table></div>
+    <div class="hatch"></div>
+  </div>
+  <div class="foot"><span>تلفن: ۰۱۱-۳۵۱۰۴۰۰۰</span><span>صفحه ۴۰</span></div>
+</section>
+
+<p class="label">قالب ب: «کارت نرم» (الهام از فروشگاه فیلتردار): چیپ‌های ناوبری، کارت با سایه‌ی برجسته و کادر تصویر فرورفته</p>
+<section class="page soft">
+  <div class="top"><div class="logo">TE<b>S</b>KA</div><div class="crumb"><span class="btn">فهرست</span><span>پراید ‹ دستگیره درب</span></div></div>
+  <div class="active">فیلترهای فعال: <span class="chip">خودرو: پراید ✕</span><span class="chip">دسته: دستگیره درب ✕</span><span class="btn">پاک کردن همه</span></div>
+  <div class="rail"><span class="chip on">همه خودروها (۱۲۴)</span><span class="chip">پراید (۴۲)</span><span class="chip">سمند (۳۱)</span><span class="chip">پژو ۲۰۶ (۲۷)</span><span class="chip">تیبا (۲۴)</span></div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><div class="well">تصویر کالا</div><span class="code">TK-10231</span><div class="d">دستگیره بیرونی درب جلو راست پراید ۱۳۱</div><div class="pr"><span>۴۸۵٬۰۰۰ تومان</span><span class="pill">قیمت جدید</span></div></div>
+    <div class="card"><div class="well">تصویر کالا</div><span class="code">TK-10232</span><div class="d">دستگیره بیرونی درب جلو چپ پراید ۱۳۱</div><div class="pr"><span>۴۸۵٬۰۰۰ تومان</span></div></div>
+    <div class="card"><div class="well">تصویر کالا</div><span class="code">TK-10240</span><div class="d">دستگیره بیرونی درب جلو راست پراید ۱۱۱</div><div class="pr"><span>۵۱۰٬۰۰۰ تومان</span></div></div>
+    <div class="card"><div class="well">تصویر کالا</div><span class="code">TK-10255</span><div class="d">دستگیره داخلی درب عقب پراید ۱۳۱</div><div class="pr"><span>۲۶۰٬۰۰۰ تومان</span></div></div>
+    <div class="card"><div class="well">تصویر کالا</div><span class="code">TK-10256</span><div class="d">دستگیره داخلی درب جلو پراید ۱۳۱</div><div class="pr"><span>۲۶۰٬۰۰۰ تومان</span></div></div>
+    <div class="card"><div class="well">تصویر کالا</div><span class="code">TK-10301</span><div class="d">دستگیره صندوق عقب پراید ۱۳۱</div><div class="pr"><span>تماس بگیرید</span></div></div>
+  </div>
+  <div class="foot" style="background:var(--color-soft-bg)"><span>تلفن: ۰۱۱-۳۵۱۰۴۰۰۰</span><span>صفحه ۴۱</span></div>
+</section>
+<p class="label">صفحه‌ی ورودی بخش‌ها (بین فهرست‌ها): الهام از جلد برند. در برنامه به‌جای ابرهای نمونه، sky.jpg و به‌جای متن لوگو، catalog.png می‌نشیند</p>
+<section class="page divider">
+<svg viewBox="0 0 794 1123" width="794" height="1123">
+<defs><clipPath id="tri"><polygon points="0,150 460,640 0,1123"/></clipPath>
+<linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b2ec"/><stop offset=".6" stop-color="#8fd6f5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="tb" x1="0" x2="1"><stop offset="0" stop-color="var(--div-bar-from)"/><stop offset="1" stop-color="var(--div-bar-to)"/></linearGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="18"/></filter></defs>
+<g clip-path="url(#tri)"><rect width="794" height="1123" fill="url(#sk)"/>
+<g filter="url(#bl)" fill="#fff" opacity=".85"><ellipse cx="150" cy="330" rx="170" ry="50"/><ellipse cx="300" cy="560" rx="200" ry="60"/><ellipse cx="120" cy="820" rx="190" ry="55"/></g>
+<!-- <image href="sky.jpg" width="794" height="1123" preserveAspectRatio="xMidYMid slice"/> --></g>
+<polygon points="0,176 436,640 0,1100" fill="none" stroke="var(--sky-outline)" stroke-width="2"/>
+<rect x="316" y="1022" width="478" height="8" fill="var(--div-line)"/>
+<polygon points="290,1038 794,1038 794,1123 204,1123" fill="url(#tb)"/>
+</svg>
+<div class="logo2"><b>TE<i>S</i>KA</b><small>TOUCH THE BLUE SKY</small></div>
+<div class="t"><small>بخش الف: بر اساس خودرو</small><h1>پراید</h1><p>قطعات پراید — ۵۰ کالا — صفحه ۴۰ تا ۵۵</p>
+<div class="chips"><span>برقی و الکترومکانیکی (۱۸)</span><span>تریم داخلی (۱۲)</span><span>تزئینی (۲۰)</span></div></div>
+<div class="tag">Manufacturer, distributor &amp; importer<br>of auto spare parts</div>
+</section>
+</body>
+</html>

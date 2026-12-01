@@ -1,0 +1,22 @@
+<div class="page{% if values.get('layout.template', 'grid_cards') == 'soft_cards' %} tpl-soft{% endif %}" id="{{ page.id }}">
+{% include "_nav.html" %}
+{% set first_head = page.cells[0].type == 'head' if page.cells else false %}
+{% if first_head %}
+<div class="group-head standalone"><span>{{ page.cells[0].title }}</span><span class="count">{{ fa_digits(page.cells[0].count) }} قلم</span></div>
+{% endif %}
+<div class="grid">
+  {% for cell in page.cells %}
+    {% if loop.first and first_head %}
+      {# سرگروه ابتدای صفحه بیرون از شبکه رندر شده است #}
+    {% elif cell.type == 'head' %}
+      <div class="group-head"><span>{{ cell.title }}</span><span class="count">{{ fa_digits(cell.count) }} قلم</span></div>
+    {% elif cell.type == 'card' %}
+      {% set item = cell.item %}
+      {% include "_card.html" %}
+    {% else %}
+      <div></div>
+    {% endif %}
+  {% endfor %}
+</div>
+{% include "_footer.html" %}
+</div>

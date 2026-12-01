@@ -1,0 +1,12 @@
+{
+  "id": "catalog-industrial",
+  "fa_name": "برند شما — صنعتی (جدولی)",
+  "version": "1.0.0",
+  "engine_api": 1,
+  "extends": "catalog-base",
+  "description": "قالب ردیف صنعتی: نوار عنوان با برش ۴۵ درجه و هاشور، سرجدول گرادیانی، برچسب کد متوازی‌الاضلاع، ردیف‌های زبرا و نوار هاشور پایین بلوک.",
+  "author": "catalog",
+  "default_overrides": {
+    "layout.template": "industrial_rows"
+  }
+}

@@ -1,0 +1,17 @@
+<div class="page" id="cover">
+{% include "_decor.html" %}
+  {% if cover.bg %}<img src="{{ cover.bg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25;">{% endif %}
+  <div class="accent-line"></div>
+  <div class="decorated">
+    <div class="cover-inner">
+      {% if cover.logo %}
+        <img class="cover-logo" src="{{ cover.logo }}">
+      {% else %}
+        <div class="cover-brand">catalog</div>
+      {% endif %}
+      <div class="cover-title">{{ catalog.title }}</div>
+      <div class="cover-sub">{{ catalog.subtitle }}</div>
+      <div class="cover-date">به‌روزرسانی قیمت‌ها: {{ catalog.date }}</div>
+    </div>
+  </div>
+</div>

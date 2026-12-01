@@ -1,0 +1,19 @@
+{
+  "items": [
+    { "code": "TS-1001", "name": "دستگیره درب جلو چپ رنگ بدنه", "cars": ["پراید", "تیبا"], "categories": ["تریم داخلی"], "price": 485000, "price_changed": true, "ratio": "landscape" },
+    { "code": "TS-1002", "name": "چراغ جلو راست مدل فین", "cars": ["پراید"], "categories": ["برقی و الکترومکانیکی"], "price": 1250000, "price_changed": false, "ratio": "landscape" },
+    { "code": "TS-1003", "name": "آینه بغل برقی چپ با سیم‌کشی کامل", "cars": ["تیبا", "سایپا ۱۵۱"], "categories": ["برقی و الکترومکانیکی"], "price": null, "price_changed": false, "ratio": "portrait" },
+    { "code": "TS-1004", "name": "لولا درب عقب", "cars": ["پراید"], "categories": ["تزئینی"], "price": 96000, "price_changed": false, "ratio": "square" },
+    { "code": "TS-1005", "name": "سوییچ استارت دکمه‌ای", "cars": ["سایپا ۱۵۱"], "categories": ["برقی و الکترومکانیکی"], "price": 2340000, "price_changed": true, "ratio": "landscape" },
+    { "code": "TS-1006", "name": "گریل جلو کروم", "cars": ["تیبا"], "categories": ["تزئینی"], "price": 780000, "price_changed": false, "ratio": "landscape" },
+    { "code": "TS-1007", "name": "کپسول درب صندوق", "cars": ["پراید", "تیبا"], "categories": ["تریم داخلی"], "price": 115000, "price_changed": false, "ratio": "portrait" },
+    { "code": "TS-1008", "name": "سیم دنده ترمز دستی", "cars": ["سایپا ۱۵۱"], "categories": ["تریم داخلی"], "price": null, "price_changed": false, "ratio": "square" },
+    { "code": "TS-1009", "name": "دستگیره سقف راست", "cars": ["پراید", "تیبا", "سایپا ۱۵۱"], "categories": ["تریم داخلی"], "price": 68000, "price_changed": false, "ratio": "landscape" },
+    { "code": "TS-1010", "name": "چراغ خطر عقب چپ", "cars": ["تیبا"], "categories": ["برقی و الکترومکانیکی"], "price": 520000, "price_changed": false, "ratio": "portrait" },
+    { "code": "TS-1011", "name": "روکش فرمان چرم", "cars": ["پراید", "تیبا", "سایپا ۱۵۱"], "categories": ["تریم داخلی"], "price": 340000, "price_changed": true, "ratio": "landscape" },
+    { "code": "TS-1012", "name": "نوار دوزیر تزئینی درب", "cars": ["پراید"], "categories": ["تزئینی"], "price": 45000, "price_changed": false, "ratio": "square" }
+  ],
+  "cars": ["پراید", "تیبا", "سایپا ۱۵۱"],
+  "categories": ["تریم داخلی", "برقی و الکترومکانیکی", "تزئینی"],
+  "image_ratios": ["افقی", "عمودی", "مربع"]
+}

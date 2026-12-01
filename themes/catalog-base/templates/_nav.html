@@ -1,0 +1,10 @@
+{% if values.get('layout.nav_height', 11) > 0 %}
+<div class="nav">
+  <a class="btn-toc" href="#toc">فهرست</a>
+  <div class="crumb">{{ page.breadcrumb }}</div>
+  <div class="nav-links">
+    {% if page.prev %}<a href="#{{ page.prev.anchor }}">› بخش قبلی</a>{% endif %}
+    {% if page.next %}<a href="#{{ page.next.anchor }}">بخش بعدی ‹</a>{% endif %}
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,84 @@
+{% if blocks_industrial %}{% from "_macros.html" import ir_row %}{% endif %}
+<div class="page" id="styleguide">
+{% include "_decor.html" %}
+  <div class="toc-head">
+    <div class="toc-title">استایل‌گاید تم</div>
+    <div class="toc-sub">نمایش همه‌ی اتم‌ها و مولکول‌های قالب با داده‌ی نمونه</div>
+  </div>
+  <div style="flex:1;overflow:hidden;min-height:0;">
+
+    <div class="sg-section">
+      <div class="sg-title">پالت رنگ</div>
+      <div>
+        {% for c in palette %}
+        <div style="display:inline-block;margin-left:3mm;vertical-align:top;">
+          <div class="sg-swatch" style="background:{{ c.value }};"></div>
+          <div class="sg-swatch-label">{{ c.value }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="sg-section">
+      <div class="sg-title">تایپوگرافی ({{ font }})</div>
+      <div class="cover-title" style="font-size:var(--fs-xl);display:inline;">عنوان درشت</div>
+      <span class="sg-note"> — --fs-xl</span><br>
+      <div style="font-size:var(--fs-l);font-weight:800;">سرعنوان — --fs-l</div>
+      <div style="font-size:var(--fs-m);">متن معمولی — --fs-m · خطوط ۱٫۷ · نیم‌فاصله‌ی درست</div>
+      <div style="font-size:var(--fs-s);color:var(--colors-text-muted);">متن کم‌رنگ — --fs-s</div>
+      <div style="font-size:var(--fs-xs);">کوچک — --fs-xs</div>
+    </div>
+
+    <div class="sg-section">
+      <div class="sg-title">برچسب‌ها و نشان‌ها</div>
+      <div class="sg-demo-grid">
+        <span class="chip">TS-1001</span>
+        <span class="badge">{{ values.get('texts.new_price_badge', 'قیمت جدید') }}</span>
+        <a class="btn-toc" href="#" onclick="return false;">دکمه فهرست</a>
+        <span class="price" style="display:inline;">{{ sg_price_example }}</span>
+        <span class="price call" style="display:inline;">{{ values.get('texts.contact_call', 'تماس بگیرید') }}</span>
+      </div>
+    </div>
+
+    <div class="sg-section">
+      <div class="sg-title">کارت محصول ({{ values.get('layout.template', 'grid_cards') }})</div>
+      <div class="sg-demo-grid">
+        {% for item in items[:3] %}
+        <div style="width:52mm;">{% include "_card.html" %}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if blocks_industrial %}
+    <div class="sg-section">
+      <div class="sg-title">بلوک جدولی (نمونه‌ی ۳ سطر)</div>
+      <div style="border:0.3mm solid var(--colors-line);border-radius:var(--radius-s);padding:1mm;">
+        <div class="ir-thead">
+          <span>{{ values.get('bars.thead_img_label', 'تصویر') }}</span>
+          <span>{{ values.get('bars.thead_desc_label', 'شرح کالا') }}</span>
+          <span>{{ values.get('bars.thead_code_label', 'کد کالا') }}</span>
+          <span>{{ values.get('bars.thead_price_label', 'قیمت') }}</span>
+        </div>
+        <div class="ir-rows">
+          {% for item in items[:3] %}{{ ir_row(item, loop.index0, values, fa_digits) }}{% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="sg-section">
+      <div class="sg-title">فاصله و گردی و سایه</div>
+      <div class="sg-demo-grid">
+        {% for t in ['1','2','3','4','5','6'] %}
+        <div style="width:calc(var(--space-{{ t }}) * 2);height:6mm;background:var(--colors-primary);border-radius:var(--radius-s);"></div>
+        {% endfor %}
+        <div style="width:20mm;height:10mm;background:var(--card-bg);border:var(--card-border);border-radius:var(--radius-s);box-shadow:var(--shadow-1);"></div>
+        <div style="width:20mm;height:10mm;background:var(--card-bg);border:var(--card-border);border-radius:var(--radius-m);box-shadow:var(--shadow-2);"></div>
+        <div style="width:20mm;height:10mm;background:var(--card-bg);border:var(--card-border);border-radius:var(--radius-l);box-shadow:var(--shadow-3);"></div>
+      </div>
+      <div class="sg-note" style="margin-top:2mm;">مقیاس فاصله ۴–۳۲px روی شبکه‌ی ۴px · گردی s/m/l · سایه ۱/۲/۳</div>
+    </div>
+
+  </div>
+  {% include "_footer.html" %}
+</div>

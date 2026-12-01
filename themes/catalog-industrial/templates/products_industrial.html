@@ -1,0 +1,23 @@
+<div class="page tpl-industrial" id="{{ page.id }}" style="--ir-row-h:{{ ir_row_h }};">
+{% from "_macros.html" import ir_row %}
+{% include "_nav.html" %}
+{% set hatch_on = values.get('bars.bottom_hatch_enabled', true) %}
+{% for b in page.blocks %}
+  {% if b.title %}
+    <div class="ir-titlebar"><span>{{ b.title }}</span><span class="count">{% if b.count %}{{ fa_digits(b.count) }} قلم{% endif %}</span></div>
+    <div class="ir-thead">
+      <span>{{ values.get('bars.thead_img_label', 'تصویر') }}</span>
+      <span>{{ values.get('bars.thead_desc_label', 'شرح کالا') }}</span>
+      <span>{{ values.get('bars.thead_code_label', 'کد کالا') }}</span>
+      <span>{{ values.get('bars.thead_price_label', 'قیمت') }}</span>
+    </div>
+  {% endif %}
+  <div class="ir-rows">
+    {% for item in b['items'] %}
+      {{ ir_row(item, loop.index0, values, fa_digits) }}
+    {% endfor %}
+  </div>
+{% endfor %}
+{% if hatch_on %}<div class="ir-hatch"></div>{% endif %}
+{% include "_footer.html" %}
+</div>

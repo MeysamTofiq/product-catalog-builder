@@ -1,0 +1,15 @@
+/* ============================================================
+   catalog — قالب کارت نرم (catalog-soft) — override.css
+   کارت بدون حاشیه با سایه‌ی دوطرفه (نئومورفیک ملایم)، کادر تصویر فرورفته.
+   ============================================================ */
+
+.page.tpl-soft .card{background:var(--card-soft-bg);border:none;
+  border-radius:calc(var(--card-corner-radius) * 1.6);
+  box-shadow:var(--card-soft-offset) var(--card-soft-offset) var(--card-soft-blur) var(--colors-line),
+             calc(var(--card-soft-offset) * -1) calc(var(--card-soft-offset) * -1) var(--card-soft-blur) #FFFFFF;}
+.page.tpl-soft .card .img{background:transparent;border:none;
+  border-radius:var(--card-corner-radius);}
+.page.tpl-soft .card .mid{justify-content:center;}
+.page.tpl-soft .card .desc{text-align:center;}
+.page.tpl-soft .card .cars{text-align:center;}
+.page.tpl-soft .card .price{text-align:center;}

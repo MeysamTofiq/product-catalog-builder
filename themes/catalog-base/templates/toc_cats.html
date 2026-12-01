@@ -1,0 +1,28 @@
+<div class="page" id="toc-cats">
+{% include "_decor.html" %}
+  <div class="toc-head">
+    {% if toc_logo %}<img src="{{ toc_logo }}" style="max-height:calc(var(--logo-height) * 0.7);object-fit:contain;">{% endif %}
+    <div class="toc-title">انتخاب دسته‌بندی</div>
+    <div class="toc-sub">قطعات بر اساس دسته‌بندی و نوع قطعه</div>
+  </div>
+  <div class="toc-grid" style="grid-template-columns:repeat({{ values.get('nav.cat_cols', 4) }},1fr);">
+    {% for c in cats %}
+    <a class="toc-card" href="#{{ c.anchor }}">
+      <div class="name">{{ c.name }}</div>
+      <div class="count">{{ fa_digits(c.count) }} کالا</div>
+    </a>
+    {% endfor %}
+  </div>
+  {% if part_types %}
+  <div class="toc-title" style="font-size:11pt;margin-top:5mm;">نوع قطعه</div>
+  <div class="toc-grid" style="grid-template-columns:repeat({{ values.get('nav.cat_cols', 4) }},1fr);flex:0 1 auto;max-height:60mm;">
+    {% for pt in part_types %}
+    <a class="toc-card" href="#{{ pt.anchor }}"><div class="name">{{ pt.name }}</div></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="footer">
+    <div>{{ catalog.contact.phone }}{% if catalog.contact.address %} | {{ catalog.contact.address }}{% endif %}</div>
+    <div></div>
+  </div>
+</div>

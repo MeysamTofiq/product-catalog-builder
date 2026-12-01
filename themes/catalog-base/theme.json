@@ -1,0 +1,16 @@
+{
+  "id": "catalog-base",
+  "fa_name": "برند شما — پایه (کارت شبکه‌ای)",
+  "version": "1.0.0",
+  "engine_api": 1,
+  "extends": null,
+  "description": "بسته‌ی پایه‌ی تم catalog: کارت شبکه‌ای ۴×۴، جلد برند، صفحات انتخاب خودرو/دسته و صفحه ورودی بخش با مثلث آسمان. سایر تم‌های برند شما از همین بسته ارث می‌برند.",
+  "author": "catalog",
+  "templates": {
+    "cover": "cover",
+    "toc_cars": "toc_cars",
+    "toc_cats": "toc_cats",
+    "products": "products_grid",
+    "styleguide": "styleguide"
+  }
+}
