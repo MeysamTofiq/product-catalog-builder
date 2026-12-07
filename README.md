@@ -1,5 +1,14 @@
 # کاتالوگ‌ساز محصولات (Product Catalog Builder)
 
+## تصاویر محیط برنامه | Screenshots
+
+دو تب واقعی «ساخت کاتالوگ» و «ساخت تم» در اجرای جداگانه با تنظیمات پیش‌فرض؛ فایل‌ها و قیمت‌های واقعی بارگذاری نشده‌اند.
+
+Actual Catalog Builder and Theme Builder tabs, running separately with default settings and no real product or price data.
+
+![تب ساخت کاتالوگ — Catalog Builder tab](docs/screenshots/main.png)
+![تب ساخت تم — Theme Builder tab](docs/screenshots/catalog.png)
+
 ## معرفی (فارسی)
 
 آرزوی هر شرکت: **کاتالوگ عکس‌دار شیک با قیمت‌های به‌روز** — حتی در تورم لحظه‌ای! این برنامه دسکتاپ (PySide6) اکسل کالاهای شما را به یک **کاتالوگ PDF طراحی‌شده** تبدیل می‌کند؛ با عکس واقعی هر کالا، دسته‌بندی و قیمت جدید که کنارش قیمت قبلی هم علامت می‌خورد.
