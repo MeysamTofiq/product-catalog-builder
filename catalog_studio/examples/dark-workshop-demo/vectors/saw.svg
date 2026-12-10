@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240"><defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#66747e"/><stop offset=".32" stop-color="#f2f4f4"/><stop offset=".5" stop-color="#a7b1b7"/><stop offset=".72" stop-color="#e1e6e8"/><stop offset="1" stop-color="#6e7d87"/></linearGradient>
+<linearGradient id="yellow" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#fff09b"/><stop offset=".26" stop-color="#fbc62c"/><stop offset=".7" stop-color="#d99705"/><stop offset="1" stop-color="#916b16"/></linearGradient>
+<linearGradient id="rubber" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#15212b"/><stop offset=".4" stop-color="#53616b"/><stop offset="1" stop-color="#10171c"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7d552e"/><stop offset=".4" stop-color="#e4c08b"/><stop offset="1" stop-color="#ae7c43"/></linearGradient>
+</defs><g transform="rotate(-29 160 120)">
+<path d="M38 115L207 88L210 146L40 149L43 142L49 145L53 137L59 142L63 134L69 139L73 132L79 137L83 130L89 135L93 128L99 133L103 126L109 131L113 124L119 129L123 122L129 127L133 120L139 125L143 118L149 123L153 116L159 121L163 114L169 119L173 112L179 117L183 110L189 115L193 108L199 113L203 106" fill="url(#steel)" stroke="#677680" stroke-width="1.5"/>
+<path d="M207 77H269L275 137L257 152H211L200 135Z" fill="url(#yellow)" stroke="#765d23" stroke-width="4"/><path d="M221 93H253L259 125L248 134H222Z" fill="#2e3942"/><circle cx="211" cy="103" r="3" fill="#72818c"/></g></svg>

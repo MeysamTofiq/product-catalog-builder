@@ -1,5 +1,13 @@
 # کاتالوگ‌ساز محصولات (Product Catalog Builder)
 
+## نسخهٔ جدید و مستقل | Updated application
+
+نسخهٔ جدید **Catalog Studio 0.1.0** همراه با سورس، راهنمای استفاده و تصویر محیط برنامه در پوشهٔ [`catalog_studio/`](catalog_studio/README.md) قرار دارد. نسخهٔ قبلی ریشهٔ مخزن برای حفظ سازگاری حذف نشده است.
+
+The updated, independent **Catalog Studio 0.1.0** app, source, bilingual feature guide, and screenshot are in [`catalog_studio/`](catalog_studio/README.md). The earlier root-level edition is preserved for compatibility.
+
+![محیط ویرایش تم در Catalog Studio | Catalog Studio theme editor](catalog_studio/docs/screenshots/appearance.png)
+
 ## تصاویر محیط برنامه | Screenshots
 
 دو تب واقعی «ساخت کاتالوگ» و «ساخت تم» در اجرای جداگانه با تنظیمات پیش‌فرض؛ فایل‌ها و قیمت‌های واقعی بارگذاری نشده‌اند.

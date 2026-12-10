@@ -1,0 +1,712 @@
+{
+  "id": "rows",
+  "name": "ردیفی",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "ردیف‌های افقی با نوار تیره‌ی عنوان، تصویر در چپ و اطلاعات در راست؛ چیدمان تمام‌عرض با دکمه‌ی تک‌ستونی.",
+  "preview": "preview.png",
+  "controls": [
+    {
+      "id": "accent",
+      "name": "رنگ اصلی/تأکید",
+      "type": "color",
+      "default": "#12839B",
+      "group": "رنگ‌ها",
+      "help": "رنگ اصلی/تأکید",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "page_bg",
+      "name": "پس‌زمینه صفحه",
+      "type": "color",
+      "default": "#F6F7F9",
+      "group": "رنگ‌ها",
+      "help": "پس‌زمینه صفحه",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back",
+        "static"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_bg",
+      "name": "زمینه سرگروه",
+      "type": "color",
+      "default": "#12839B",
+      "group": "رنگ‌ها",
+      "help": "زمینه سرگروه",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_text",
+      "name": "متن سرگروه",
+      "type": "color",
+      "default": "#FFFFFF",
+      "group": "رنگ‌ها",
+      "help": "متن سرگروه",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_bg",
+      "name": "زمینه کارت",
+      "type": "color",
+      "default": "#FFFFFF",
+      "group": "رنگ‌ها",
+      "help": "زمینه کارت",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_text",
+      "name": "متن کالا",
+      "type": "color",
+      "default": "#25303B",
+      "group": "رنگ‌ها",
+      "help": "متن کالا",
+      "affects": [
+        "cover",
+        "index",
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_sub",
+      "name": "قیمت/زیرمتن",
+      "type": "color",
+      "default": "#6B7686",
+      "group": "متن",
+      "help": "قیمت/زیرمتن",
+      "affects": [
+        "cover",
+        "products",
+        "back"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "toc_text",
+      "name": "متن فهرست",
+      "type": "color",
+      "default": "#25303B",
+      "group": "رنگ‌ها",
+      "help": "متن فهرست",
+      "affects": [
+        "index"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "footer_text",
+      "name": "متن پابرگ",
+      "type": "color",
+      "default": "#8A94A4",
+      "group": "رنگ‌ها",
+      "help": "متن پابرگ",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_radius",
+      "name": "گردی گوشه کارت",
+      "type": "number",
+      "default": 2.5,
+      "group": "کارت",
+      "help": "گردی گوشه کارت",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_border_w",
+      "name": "ضخامت قاب کارت",
+      "type": "number",
+      "default": 0.3,
+      "group": "کارت",
+      "help": "ضخامت قاب کارت",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_border_color",
+      "name": "رنگ قاب کارت",
+      "type": "color",
+      "default": "#DDE3EA",
+      "group": "کارت",
+      "help": "رنگ قاب کارت",
+      "affects": [
+        "index",
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "img_pad",
+      "name": "فاصله تصویر از قاب",
+      "type": "number",
+      "default": 1.5,
+      "group": "کارت",
+      "help": "فاصله تصویر از قاب",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "name_size",
+      "name": "اندازه نام کالا",
+      "type": "number",
+      "default": 2.8,
+      "group": "متن",
+      "help": "اندازه نام کالا",
+      "affects": [
+        "index",
+        "products"
+      ],
+      "min": 1.5,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "name_bold",
+      "name": "نام کالا پررنگ",
+      "type": "bool",
+      "default": true,
+      "group": "متن",
+      "help": "نام کالا پررنگ",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "price_size",
+      "name": "اندازه قیمت",
+      "type": "number",
+      "default": 2.6,
+      "group": "متن",
+      "help": "اندازه قیمت",
+      "affects": [
+        "products"
+      ],
+      "min": 1.5,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_size",
+      "name": "اندازه متن سرگروه",
+      "type": "number",
+      "default": 4.2,
+      "group": "متن",
+      "help": "اندازه متن سرگروه",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back"
+      ],
+      "min": 2,
+      "max": 9,
+      "step": 0.2,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "footer_size",
+      "name": "اندازه پابرگ",
+      "type": "number",
+      "default": 2.2,
+      "group": "متن",
+      "help": "اندازه پابرگ",
+      "affects": [
+        "products",
+        "back"
+      ],
+      "min": 1.5,
+      "max": 4,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "deco_line_w",
+      "name": "ضخامت خط تزئینی",
+      "type": "number",
+      "default": 0.4,
+      "group": "تزئین و سربرگ",
+      "help": "ضخامت خط تزئینی",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_align",
+      "name": "چینش سرگروه",
+      "type": "choice",
+      "default": "وسط",
+      "group": "تزئین و سربرگ",
+      "help": "چینش سرگروه",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": [
+        "وسط",
+        "راست",
+        "کاشی"
+      ]
+    },
+    {
+      "id": "font_family",
+      "name": "فونت نوشته‌ها",
+      "type": "choice",
+      "default": "IRANSans",
+      "group": "متن",
+      "help": "فونت محلی برای نوشته‌های چاپی",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": [
+        "IRANSans",
+        "Tahoma",
+        "Segoe UI"
+      ]
+    }
+  ],
+  "values": {
+    "accent": "#12839B",
+    "page_bg": "#FFFFFF",
+    "header_bg": "#22262B",
+    "header_text": "#FFFFFF",
+    "card_bg": "#FFFFFF",
+    "card_text": "#22262B",
+    "card_sub": "#6B7686",
+    "toc_text": "#25303B",
+    "footer_text": "#8A94A4",
+    "card_radius": 0.0,
+    "card_border_w": 0.3,
+    "card_border_color": "#FFFFFF",
+    "img_pad": 1.5,
+    "name_size": 2.8,
+    "name_bold": true,
+    "price_size": 2.6,
+    "header_size": 4.2,
+    "footer_size": 2.2,
+    "deco_line_w": 1.2,
+    "header_align": "وسط",
+    "font_family": "IRANSans",
+    "part-image-x": 1.5,
+    "part-image-y": 12.0,
+    "part-image-w": 35.07,
+    "part-image-h": 35.0,
+    "part-name-x": 1.5,
+    "part-name-y": 1.5,
+    "part-name-w": 76.66,
+    "part-name-h": 9.0,
+    "part-name-font-size": 2.8,
+    "part-name-line-height": 3.3,
+    "part-name-align": "راست",
+    "part-name-pad-top": 1,
+    "part-name-pad-bottom": 0,
+    "part-code-x": 37.61,
+    "part-code-y": 18.0,
+    "part-code-w": 40.55,
+    "part-code-h": 7.0,
+    "part-code-font-size": 2,
+    "part-code-line-height": 2.5,
+    "part-code-align": "راست",
+    "part-code-pad-top": 1,
+    "part-code-pad-bottom": 0,
+    "part-price-x": 37.61,
+    "part-price-y": 29.0,
+    "part-price-w": 40.55,
+    "part-price-h": 12.0,
+    "part-price-font-size": 2.6,
+    "part-price-line-height": 3.6,
+    "part-price-align": "راست",
+    "part-price-pad-top": 1,
+    "part-price-pad-bottom": 0,
+    "part-header-x": 0,
+    "part-header-y": 0,
+    "part-header-w": 186,
+    "part-header-h": 9,
+    "part-header-font-size": 4.2,
+    "part-header-line-height": 6,
+    "part-header-align": "وسط",
+    "part-header-pad-top": 1,
+    "part-header-pad-bottom": 0,
+    "part-footer-x": 12,
+    "part-footer-y": 282,
+    "part-footer-w": 88,
+    "part-footer-h": 7,
+    "part-footer-font-size": 2.2,
+    "part-footer-line-height": 3.5,
+    "part-footer-align": "چپ",
+    "part-footer-pad-top": 0,
+    "part-footer-pad-bottom": 0,
+    "part-page-number-x": 110,
+    "part-page-number-y": 282,
+    "part-page-number-w": 88,
+    "part-page-number-h": 7,
+    "part-page-number-font-size": 2.2,
+    "part-page-number-line-height": 3.5,
+    "part-page-number-align": "راست",
+    "part-page-number-pad-top": 0,
+    "part-page-number-pad-bottom": 0,
+    "part-cover-title-x": 12,
+    "part-cover-title-y": 163,
+    "part-cover-title-w": 186,
+    "part-cover-title-h": 24,
+    "part-cover-title-font-size": 9.24,
+    "part-cover-title-line-height": 11,
+    "part-cover-title-align": "وسط",
+    "part-cover-title-pad-top": 0,
+    "part-cover-title-pad-bottom": 0,
+    "part-cover-sub-x": 12,
+    "part-cover-sub-y": 190,
+    "part-cover-sub-w": 186,
+    "part-cover-sub-h": 14,
+    "part-cover-sub-font-size": 4.2,
+    "part-cover-sub-line-height": 5.5,
+    "part-cover-sub-align": "وسط",
+    "part-cover-sub-pad-top": 0,
+    "part-cover-sub-pad-bottom": 0,
+    "part-cover-logo-x": 55,
+    "part-cover-logo-y": 75,
+    "part-cover-logo-w": 100,
+    "part-cover-logo-h": 60
+  },
+  "parts": [
+    {
+      "id": "image",
+      "name": "تصویر کالا",
+      "type": "image",
+      "page": "cards",
+      "defaults": {
+        "x": 1.5,
+        "y": 12,
+        "w": 18,
+        "h": 35
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true,
+        "min": {
+          "w": 2,
+          "h": 2
+        },
+        "max": {
+          "w": 500,
+          "h": 500
+        }
+      }
+    },
+    {
+      "id": "name",
+      "name": "نام کالا",
+      "type": "text",
+      "page": "cards",
+      "lines": 2,
+      "defaults": {
+        "x": 1.5,
+        "y": 1.5,
+        "w": 40.5,
+        "h": 9,
+        "font-size": 2.8,
+        "line-height": 3.3,
+        "align": "راست",
+        "pad-top": 1,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "code",
+      "name": "کد کالا",
+      "type": "text",
+      "page": "cards",
+      "lines": 1,
+      "defaults": {
+        "x": 22,
+        "y": 18,
+        "w": 20,
+        "h": 7,
+        "font-size": 2,
+        "line-height": 2.5,
+        "align": "راست",
+        "pad-top": 1,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "price",
+      "name": "قیمت کالا",
+      "type": "text",
+      "page": "cards",
+      "lines": 2,
+      "defaults": {
+        "x": 22,
+        "y": 29,
+        "w": 20,
+        "h": 12,
+        "font-size": 2.6,
+        "line-height": 3.6,
+        "align": "راست",
+        "pad-top": 1,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "header",
+      "name": "عنوان سرگروه",
+      "type": "text",
+      "page": "section",
+      "lines": 1,
+      "defaults": {
+        "x": 0,
+        "y": 0,
+        "w": 186,
+        "h": 9,
+        "font-size": 4.2,
+        "line-height": 6,
+        "align": "وسط",
+        "pad-top": 1,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "footer",
+      "name": "متن پابرگ",
+      "type": "text",
+      "page": "products",
+      "lines": 1,
+      "defaults": {
+        "x": 12,
+        "y": 282,
+        "w": 88,
+        "h": 7,
+        "font-size": 2.2,
+        "line-height": 3.5,
+        "align": "چپ",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "page-number",
+      "name": "شماره صفحه",
+      "type": "text",
+      "page": "products",
+      "lines": 1,
+      "defaults": {
+        "x": 110,
+        "y": 282,
+        "w": 88,
+        "h": 7,
+        "font-size": 2.2,
+        "line-height": 3.5,
+        "align": "راست",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "cover-title",
+      "name": "عنوان جلد",
+      "type": "text",
+      "page": "cover",
+      "lines": 2,
+      "defaults": {
+        "x": 12,
+        "y": 163,
+        "w": 186,
+        "h": 24,
+        "font-size": 9.24,
+        "line-height": 11,
+        "align": "وسط",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "cover-sub",
+      "name": "زیرعنوان جلد",
+      "type": "text",
+      "page": "cover",
+      "lines": 2,
+      "defaults": {
+        "x": 12,
+        "y": 190,
+        "w": 186,
+        "h": 14,
+        "font-size": 4.2,
+        "line-height": 5.5,
+        "align": "وسط",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "cover-logo",
+      "name": "لوگوی جلد",
+      "type": "image",
+      "page": "cover",
+      "defaults": {
+        "x": 55,
+        "y": 75,
+        "w": 100,
+        "h": 60
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    }
+  ],
+  "meta": {
+    "footer": "نام مجموعه"
+  },
+  "layout_geometry": {
+    "card_h": 52.0,
+    "gap_x": 3.0,
+    "gap_y": 3.0,
+    "margin_left": 12.0,
+    "margin_right": 12.0,
+    "margin_top": 12.0,
+    "margin_bottom": 12.0,
+    "cols": 1,
+    "page_w": 210.0,
+    "page_h": 297.0,
+    "header_h": 9.0
+  },
+  "locked_parts": []
+}

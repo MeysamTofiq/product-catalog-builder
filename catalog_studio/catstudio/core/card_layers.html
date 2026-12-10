@@ -1,0 +1,3 @@
+<article class="card" data-part-container="cards" data-code="{{ item.code }}" style="left:{{ card.x }}mm;top:{{ card.y }}mm;width:{{ card.w }}mm;height:{{ card.h }}mm;border-radius:{{ card.inner_radius }}mm;isolation:isolate;overflow:hidden;--scope-w:var(--card-w);--scope-h:var(--card-h)">
+{{ render_layers('card', {'item':item, 'page':page}) }}
+</article>

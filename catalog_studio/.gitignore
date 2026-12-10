@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+crash.log
+settings.json
+brand.json
+overrides.json
+tests/shots/
+output*/
+*.pdf
+*.xlsx
+!tests/fixtures/*.xlsx
+!examples/dark-workshop-demo/sample-tools.xlsx
+!examples/dark-workshop-demo/sample-tools-16.xlsx

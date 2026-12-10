@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240"><defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#66747e"/><stop offset=".32" stop-color="#f2f4f4"/><stop offset=".5" stop-color="#a7b1b7"/><stop offset=".72" stop-color="#e1e6e8"/><stop offset="1" stop-color="#6e7d87"/></linearGradient>
+<linearGradient id="yellow" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#fff09b"/><stop offset=".26" stop-color="#fbc62c"/><stop offset=".7" stop-color="#d99705"/><stop offset="1" stop-color="#916b16"/></linearGradient>
+<linearGradient id="rubber" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#15212b"/><stop offset=".4" stop-color="#53616b"/><stop offset="1" stop-color="#10171c"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7d552e"/><stop offset=".4" stop-color="#e4c08b"/><stop offset="1" stop-color="#ae7c43"/></linearGradient>
+</defs><g transform="rotate(34 160 120)">
+<path d="M151 22Q160 15 169 22L173 90L189 119H131L147 90Z" fill="url(#yellow)" stroke="#8d6921" stroke-width="2"/><ellipse cx="160" cy="31" rx="4" ry="5" fill="#39454d"/>
+<rect x="130" y="113" width="60" height="34" rx="3" fill="url(#steel)" stroke="#79868d" stroke-width="2"/><path d="M131 146H189L195 203Q158 216 125 203Z" fill="url(#wood)"/>
+<path d="M135 150L132 202M142 150L139 205M149 150L147 207M156 150V208M164 150L165 208M172 150L174 206M181 150L185 203" stroke="#714c2b" stroke-opacity=".65" stroke-width="1.5"/><path d="M135 120H185" stroke="#f1f5f7" stroke-opacity=".6" stroke-width="2"/></g></svg>

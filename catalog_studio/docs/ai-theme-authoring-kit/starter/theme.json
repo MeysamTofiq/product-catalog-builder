@@ -1,0 +1,30 @@
+{
+  "$schema": "urn:catalog-studio:theme:v2",
+  "id": "reference-theme",
+  "name": "Reference Theme",
+  "version": "1.0.0",
+  "api": 2,
+  "controls": [
+    {"id":"page_bg","name":"Page background","type":"color","default":"#202B34","group":"Colors","help":"Background of printed pages","affects":["products","cover","back","index","static"]},
+    {"id":"card_bg","name":"Card base","type":"color","default":"#303940","group":"Colors","help":"Background underneath the vector card","affects":["products"]},
+    {"id":"card_text","name":"Text color","type":"color","default":"#F2F4F5","group":"Colors","help":"Default text color","affects":["products","cover","index"]},
+    {"id":"card_sub","name":"Secondary text","type":"color","default":"#C3CCD1","group":"Colors","help":"Default code and price color","affects":["products"]},
+    {"id":"card_border_w","name":"Extra border","type":"number","default":0,"min":0,"max":2,"step":0.1,"unit":"mm","group":"Card","help":"The SVG already draws the border","affects":["products"]}
+  ],
+  "design": {
+    "version": 1,
+    "layouts": {
+      "card": {
+        "reference_size_mm": {"w":44.25,"h":52},
+        "clip":"bounds",
+        "layers": [
+          {"id":"card-surface","name":"Vector card","type":"svg","role":"decoration","asset":"assets/svg/card.svg","defaults":{"x":0,"y":0,"w":44.25,"h":52}},
+          {"id":"product-image","name":"Product photo","type":"binding","role":"content","binding":"item.image","defaults":{"x":4,"y":3,"w":36.25,"h":32}},
+          {"id":"product-name","name":"Product name","type":"binding","role":"content","binding":"item.name","lines":2,"defaults":{"x":3,"y":36,"w":38.25,"h":9,"font-size":2.8,"line-height":4,"align":"center","pad-top":0,"pad-bottom":0,"keep_ratio":false}},
+          {"id":"product-code","name":"Product code","type":"binding","role":"content","binding":"item.code","lines":1,"defaults":{"x":3,"y":46,"w":16,"h":4,"font-size":2,"line-height":3,"align":"left","pad-top":0,"pad-bottom":0,"keep_ratio":false,"color":"#B9C4CB"}},
+          {"id":"product-price","name":"Optional price","type":"binding","role":"content","binding":"item.price","lines":1,"defaults":{"x":20,"y":46,"w":21.25,"h":4,"font-size":2,"line-height":3,"align":"right","pad-top":0,"pad-bottom":0,"keep_ratio":false,"visible":false}}
+        ]
+      }
+    }
+  }
+}

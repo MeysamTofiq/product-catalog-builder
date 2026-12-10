@@ -1,0 +1,1479 @@
+{
+  "id": "layered-blue",
+  "name": "کارت آبی",
+  "version": "1.0.0",
+  "api": 2,
+  "description": "نمونه‌ی قابل ویرایش: کارت، سرگروه، سربرگ/پابرگ، جلد و پشت جلد.",
+  "preview": "preview.png",
+  "controls": [
+    {
+      "id": "accent",
+      "name": "رنگ اصلی/تأکید",
+      "type": "color",
+      "default": "#12839B",
+      "group": "رنگ‌ها",
+      "help": "رنگ اصلی/تأکید",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "page_bg",
+      "name": "پس‌زمینه صفحه",
+      "type": "color",
+      "default": "#F6F7F9",
+      "group": "رنگ‌ها",
+      "help": "پس‌زمینه صفحه",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back",
+        "static"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_bg",
+      "name": "زمینه سرگروه",
+      "type": "color",
+      "default": "#12839B",
+      "group": "رنگ‌ها",
+      "help": "زمینه سرگروه",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_text",
+      "name": "متن سرگروه",
+      "type": "color",
+      "default": "#FFFFFF",
+      "group": "رنگ‌ها",
+      "help": "متن سرگروه",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_bg",
+      "name": "زمینه کارت",
+      "type": "color",
+      "default": "#FFFFFF",
+      "group": "رنگ‌ها",
+      "help": "زمینه کارت",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_text",
+      "name": "متن کالا",
+      "type": "color",
+      "default": "#25303B",
+      "group": "رنگ‌ها",
+      "help": "متن کالا",
+      "affects": [
+        "cover",
+        "index",
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_sub",
+      "name": "قیمت/زیرمتن",
+      "type": "color",
+      "default": "#6B7686",
+      "group": "متن",
+      "help": "قیمت/زیرمتن",
+      "affects": [
+        "cover",
+        "products",
+        "back"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "toc_text",
+      "name": "متن فهرست",
+      "type": "color",
+      "default": "#25303B",
+      "group": "رنگ‌ها",
+      "help": "متن فهرست",
+      "affects": [
+        "index"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "footer_text",
+      "name": "متن پابرگ",
+      "type": "color",
+      "default": "#8A94A4",
+      "group": "رنگ‌ها",
+      "help": "متن پابرگ",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_radius",
+      "name": "گردی گوشه کارت",
+      "type": "number",
+      "default": 2.5,
+      "group": "کارت",
+      "help": "گردی گوشه کارت",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_border_w",
+      "name": "ضخامت قاب کارت",
+      "type": "number",
+      "default": 0.3,
+      "group": "کارت",
+      "help": "ضخامت قاب کارت",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_border_color",
+      "name": "رنگ قاب کارت",
+      "type": "color",
+      "default": "#DDE3EA",
+      "group": "کارت",
+      "help": "رنگ قاب کارت",
+      "affects": [
+        "index",
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "img_pad",
+      "name": "فاصله تصویر از قاب",
+      "type": "number",
+      "default": 1.5,
+      "group": "کارت",
+      "help": "فاصله تصویر از قاب",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "name_size",
+      "name": "اندازه نام کالا",
+      "type": "number",
+      "default": 2.8,
+      "group": "متن",
+      "help": "اندازه نام کالا",
+      "affects": [
+        "index",
+        "products"
+      ],
+      "min": 1.5,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "name_bold",
+      "name": "نام کالا پررنگ",
+      "type": "bool",
+      "default": true,
+      "group": "متن",
+      "help": "نام کالا پررنگ",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "price_size",
+      "name": "اندازه قیمت",
+      "type": "number",
+      "default": 2.6,
+      "group": "متن",
+      "help": "اندازه قیمت",
+      "affects": [
+        "products"
+      ],
+      "min": 1.5,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_size",
+      "name": "اندازه متن سرگروه",
+      "type": "number",
+      "default": 4.2,
+      "group": "متن",
+      "help": "اندازه متن سرگروه",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back"
+      ],
+      "min": 2,
+      "max": 9,
+      "step": 0.2,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "footer_size",
+      "name": "اندازه پابرگ",
+      "type": "number",
+      "default": 2.2,
+      "group": "متن",
+      "help": "اندازه پابرگ",
+      "affects": [
+        "products",
+        "back"
+      ],
+      "min": 1.5,
+      "max": 4,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "deco_line_w",
+      "name": "ضخامت خط تزئینی",
+      "type": "number",
+      "default": 0.4,
+      "group": "تزئین و سربرگ",
+      "help": "ضخامت خط تزئینی",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_align",
+      "name": "چینش سرگروه",
+      "type": "choice",
+      "default": "وسط",
+      "group": "تزئین و سربرگ",
+      "help": "چینش سرگروه",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": [
+        "وسط",
+        "راست",
+        "کاشی"
+      ]
+    },
+    {
+      "id": "font_family",
+      "name": "فونت نوشته‌ها",
+      "type": "choice",
+      "default": "IRANSans",
+      "group": "متن",
+      "help": "فونت محلی برای نوشته‌های چاپی",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": [
+        "IRANSans",
+        "Tahoma",
+        "Segoe UI"
+      ]
+    }
+  ],
+  "values": {
+    "layer-blue-card-bg-x": 0,
+    "layer-blue-card-bg-y": 0,
+    "layer-blue-card-bg-w": 44.25,
+    "layer-blue-card-bg-h": 52,
+    "layer-blue-card-bg-rotation": 0,
+    "layer-blue-card-bg-opacity": 1,
+    "layer-blue-card-bg-visible": true,
+    "layer-blue-card-bg-locked": false,
+    "layer-blue-card-bg-keep_ratio": true,
+    "layer-blue-card-bg-allow_overlap": false,
+    "layer-blue-card-bg-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-card-bg-fit": "contain",
+    "layer-blue-card-item-image-x": 3,
+    "layer-blue-card-item-image-y": 3,
+    "layer-blue-card-item-image-w": 38.25,
+    "layer-blue-card-item-image-h": 29,
+    "layer-blue-card-item-image-rotation": 0,
+    "layer-blue-card-item-image-opacity": 1,
+    "layer-blue-card-item-image-visible": true,
+    "layer-blue-card-item-image-locked": false,
+    "layer-blue-card-item-image-keep_ratio": true,
+    "layer-blue-card-item-image-allow_overlap": false,
+    "layer-blue-card-item-image-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-card-item-image-fit": "contain",
+    "layer-blue-card-item-name-x": 3,
+    "layer-blue-card-item-name-y": 33,
+    "layer-blue-card-item-name-w": 38.25,
+    "layer-blue-card-item-name-h": 8,
+    "layer-blue-card-item-name-font-size": 2.7,
+    "layer-blue-card-item-name-line-height": 3.5100000000000002,
+    "layer-blue-card-item-name-align": "right",
+    "layer-blue-card-item-name-pad-top": 0,
+    "layer-blue-card-item-name-pad-bottom": 0,
+    "layer-blue-card-item-name-rotation": 0,
+    "layer-blue-card-item-name-opacity": 1,
+    "layer-blue-card-item-name-visible": true,
+    "layer-blue-card-item-name-locked": false,
+    "layer-blue-card-item-name-keep_ratio": false,
+    "layer-blue-card-item-name-allow_overlap": false,
+    "layer-blue-card-item-name-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-card-item-name-fit": "contain",
+    "layer-blue-card-item-code-x": 3,
+    "layer-blue-card-item-code-y": 41,
+    "layer-blue-card-item-code-w": 38.25,
+    "layer-blue-card-item-code-h": 4,
+    "layer-blue-card-item-code-font-size": 2,
+    "layer-blue-card-item-code-line-height": 2.6,
+    "layer-blue-card-item-code-align": "right",
+    "layer-blue-card-item-code-pad-top": 0,
+    "layer-blue-card-item-code-pad-bottom": 0,
+    "layer-blue-card-item-code-rotation": 0,
+    "layer-blue-card-item-code-opacity": 1,
+    "layer-blue-card-item-code-visible": true,
+    "layer-blue-card-item-code-locked": false,
+    "layer-blue-card-item-code-keep_ratio": false,
+    "layer-blue-card-item-code-allow_overlap": false,
+    "layer-blue-card-item-code-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-card-item-code-fit": "contain",
+    "layer-blue-card-item-price-x": 3,
+    "layer-blue-card-item-price-y": 46,
+    "layer-blue-card-item-price-w": 38.25,
+    "layer-blue-card-item-price-h": 5,
+    "layer-blue-card-item-price-font-size": 3,
+    "layer-blue-card-item-price-line-height": 3.9000000000000004,
+    "layer-blue-card-item-price-align": "right",
+    "layer-blue-card-item-price-pad-top": 0,
+    "layer-blue-card-item-price-pad-bottom": 0,
+    "layer-blue-card-item-price-rotation": 0,
+    "layer-blue-card-item-price-opacity": 1,
+    "layer-blue-card-item-price-visible": true,
+    "layer-blue-card-item-price-locked": false,
+    "layer-blue-card-item-price-keep_ratio": false,
+    "layer-blue-card-item-price-allow_overlap": false,
+    "layer-blue-card-item-price-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-card-item-price-fit": "contain",
+    "layer-blue-section-header-bg-x": 0,
+    "layer-blue-section-header-bg-y": 0,
+    "layer-blue-section-header-bg-w": 186,
+    "layer-blue-section-header-bg-h": 9,
+    "layer-blue-section-header-bg-rotation": 0,
+    "layer-blue-section-header-bg-opacity": 1,
+    "layer-blue-section-header-bg-visible": true,
+    "layer-blue-section-header-bg-locked": false,
+    "layer-blue-section-header-bg-keep_ratio": true,
+    "layer-blue-section-header-bg-allow_overlap": false,
+    "layer-blue-section-header-bg-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-section-header-bg-fit": "contain",
+    "layer-blue-section-header-group-title-x": 4,
+    "layer-blue-section-header-group-title-y": 1,
+    "layer-blue-section-header-group-title-w": 178,
+    "layer-blue-section-header-group-title-h": 7,
+    "layer-blue-section-header-group-title-font-size": 4,
+    "layer-blue-section-header-group-title-line-height": 5.2,
+    "layer-blue-section-header-group-title-align": "right",
+    "layer-blue-section-header-group-title-pad-top": 0,
+    "layer-blue-section-header-group-title-pad-bottom": 0,
+    "layer-blue-section-header-group-title-rotation": 0,
+    "layer-blue-section-header-group-title-opacity": 1,
+    "layer-blue-section-header-group-title-visible": true,
+    "layer-blue-section-header-group-title-locked": false,
+    "layer-blue-section-header-group-title-keep_ratio": false,
+    "layer-blue-section-header-group-title-allow_overlap": false,
+    "layer-blue-section-header-group-title-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-section-header-group-title-fit": "contain",
+    "layer-blue-page-header-bg-x": 0,
+    "layer-blue-page-header-bg-y": 0,
+    "layer-blue-page-header-bg-w": 186,
+    "layer-blue-page-header-bg-h": 10,
+    "layer-blue-page-header-bg-rotation": 0,
+    "layer-blue-page-header-bg-opacity": 1,
+    "layer-blue-page-header-bg-visible": true,
+    "layer-blue-page-header-bg-locked": false,
+    "layer-blue-page-header-bg-keep_ratio": true,
+    "layer-blue-page-header-bg-allow_overlap": false,
+    "layer-blue-page-header-bg-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-page-header-bg-fit": "contain",
+    "layer-blue-page-header-brand-cover-title-x": 4,
+    "layer-blue-page-header-brand-cover-title-y": 2,
+    "layer-blue-page-header-brand-cover-title-w": 178,
+    "layer-blue-page-header-brand-cover-title-h": 6,
+    "layer-blue-page-header-brand-cover-title-font-size": 3,
+    "layer-blue-page-header-brand-cover-title-line-height": 3.9000000000000004,
+    "layer-blue-page-header-brand-cover-title-align": "right",
+    "layer-blue-page-header-brand-cover-title-pad-top": 0,
+    "layer-blue-page-header-brand-cover-title-pad-bottom": 0,
+    "layer-blue-page-header-brand-cover-title-rotation": 0,
+    "layer-blue-page-header-brand-cover-title-opacity": 1,
+    "layer-blue-page-header-brand-cover-title-visible": true,
+    "layer-blue-page-header-brand-cover-title-locked": false,
+    "layer-blue-page-header-brand-cover-title-keep_ratio": false,
+    "layer-blue-page-header-brand-cover-title-allow_overlap": false,
+    "layer-blue-page-header-brand-cover-title-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-page-header-brand-cover-title-fit": "contain",
+    "layer-blue-page-footer-bg-x": 0,
+    "layer-blue-page-footer-bg-y": 0,
+    "layer-blue-page-footer-bg-w": 186,
+    "layer-blue-page-footer-bg-h": 10,
+    "layer-blue-page-footer-bg-rotation": 0,
+    "layer-blue-page-footer-bg-opacity": 1,
+    "layer-blue-page-footer-bg-visible": true,
+    "layer-blue-page-footer-bg-locked": false,
+    "layer-blue-page-footer-bg-keep_ratio": true,
+    "layer-blue-page-footer-bg-allow_overlap": false,
+    "layer-blue-page-footer-bg-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-page-footer-bg-fit": "contain",
+    "layer-blue-page-footer-brand-footer-x": 4,
+    "layer-blue-page-footer-brand-footer-y": 2,
+    "layer-blue-page-footer-brand-footer-w": 130,
+    "layer-blue-page-footer-brand-footer-h": 6,
+    "layer-blue-page-footer-brand-footer-font-size": 2.5,
+    "layer-blue-page-footer-brand-footer-line-height": 3.25,
+    "layer-blue-page-footer-brand-footer-align": "right",
+    "layer-blue-page-footer-brand-footer-pad-top": 0,
+    "layer-blue-page-footer-brand-footer-pad-bottom": 0,
+    "layer-blue-page-footer-brand-footer-rotation": 0,
+    "layer-blue-page-footer-brand-footer-opacity": 1,
+    "layer-blue-page-footer-brand-footer-visible": true,
+    "layer-blue-page-footer-brand-footer-locked": false,
+    "layer-blue-page-footer-brand-footer-keep_ratio": false,
+    "layer-blue-page-footer-brand-footer-allow_overlap": false,
+    "layer-blue-page-footer-brand-footer-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-page-footer-brand-footer-fit": "contain",
+    "layer-blue-page-footer-page-number-x": 160,
+    "layer-blue-page-footer-page-number-y": 2,
+    "layer-blue-page-footer-page-number-w": 22,
+    "layer-blue-page-footer-page-number-h": 6,
+    "layer-blue-page-footer-page-number-font-size": 2.5,
+    "layer-blue-page-footer-page-number-line-height": 3.25,
+    "layer-blue-page-footer-page-number-align": "right",
+    "layer-blue-page-footer-page-number-pad-top": 0,
+    "layer-blue-page-footer-page-number-pad-bottom": 0,
+    "layer-blue-page-footer-page-number-rotation": 0,
+    "layer-blue-page-footer-page-number-opacity": 1,
+    "layer-blue-page-footer-page-number-visible": true,
+    "layer-blue-page-footer-page-number-locked": false,
+    "layer-blue-page-footer-page-number-keep_ratio": false,
+    "layer-blue-page-footer-page-number-allow_overlap": false,
+    "layer-blue-page-footer-page-number-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-page-footer-page-number-fit": "contain",
+    "layer-blue-cover-bg-x": 0,
+    "layer-blue-cover-bg-y": 0,
+    "layer-blue-cover-bg-w": 210,
+    "layer-blue-cover-bg-h": 297,
+    "layer-blue-cover-bg-rotation": 0,
+    "layer-blue-cover-bg-opacity": 1,
+    "layer-blue-cover-bg-visible": true,
+    "layer-blue-cover-bg-locked": false,
+    "layer-blue-cover-bg-keep_ratio": true,
+    "layer-blue-cover-bg-allow_overlap": false,
+    "layer-blue-cover-bg-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-cover-bg-fit": "contain",
+    "layer-blue-cover-brand-cover-title-x": 20,
+    "layer-blue-cover-brand-cover-title-y": 95,
+    "layer-blue-cover-brand-cover-title-w": 170,
+    "layer-blue-cover-brand-cover-title-h": 28,
+    "layer-blue-cover-brand-cover-title-font-size": 10,
+    "layer-blue-cover-brand-cover-title-line-height": 13.0,
+    "layer-blue-cover-brand-cover-title-align": "right",
+    "layer-blue-cover-brand-cover-title-pad-top": 0,
+    "layer-blue-cover-brand-cover-title-pad-bottom": 0,
+    "layer-blue-cover-brand-cover-title-rotation": 0,
+    "layer-blue-cover-brand-cover-title-opacity": 1,
+    "layer-blue-cover-brand-cover-title-visible": true,
+    "layer-blue-cover-brand-cover-title-locked": false,
+    "layer-blue-cover-brand-cover-title-keep_ratio": false,
+    "layer-blue-cover-brand-cover-title-allow_overlap": false,
+    "layer-blue-cover-brand-cover-title-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-cover-brand-cover-title-fit": "contain",
+    "layer-blue-cover-brand-cover-sub-x": 20,
+    "layer-blue-cover-brand-cover-sub-y": 132,
+    "layer-blue-cover-brand-cover-sub-w": 170,
+    "layer-blue-cover-brand-cover-sub-h": 20,
+    "layer-blue-cover-brand-cover-sub-font-size": 4,
+    "layer-blue-cover-brand-cover-sub-line-height": 5.2,
+    "layer-blue-cover-brand-cover-sub-align": "right",
+    "layer-blue-cover-brand-cover-sub-pad-top": 0,
+    "layer-blue-cover-brand-cover-sub-pad-bottom": 0,
+    "layer-blue-cover-brand-cover-sub-rotation": 0,
+    "layer-blue-cover-brand-cover-sub-opacity": 1,
+    "layer-blue-cover-brand-cover-sub-visible": true,
+    "layer-blue-cover-brand-cover-sub-locked": false,
+    "layer-blue-cover-brand-cover-sub-keep_ratio": false,
+    "layer-blue-cover-brand-cover-sub-allow_overlap": false,
+    "layer-blue-cover-brand-cover-sub-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-cover-brand-cover-sub-fit": "contain",
+    "layer-blue-back-bg-x": 0,
+    "layer-blue-back-bg-y": 0,
+    "layer-blue-back-bg-w": 210,
+    "layer-blue-back-bg-h": 297,
+    "layer-blue-back-bg-rotation": 0,
+    "layer-blue-back-bg-opacity": 1,
+    "layer-blue-back-bg-visible": true,
+    "layer-blue-back-bg-locked": false,
+    "layer-blue-back-bg-keep_ratio": true,
+    "layer-blue-back-bg-allow_overlap": false,
+    "layer-blue-back-bg-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-back-bg-fit": "contain",
+    "layer-blue-back-brand-cover-title-x": 20,
+    "layer-blue-back-brand-cover-title-y": 95,
+    "layer-blue-back-brand-cover-title-w": 170,
+    "layer-blue-back-brand-cover-title-h": 28,
+    "layer-blue-back-brand-cover-title-font-size": 10,
+    "layer-blue-back-brand-cover-title-line-height": 13.0,
+    "layer-blue-back-brand-cover-title-align": "right",
+    "layer-blue-back-brand-cover-title-pad-top": 0,
+    "layer-blue-back-brand-cover-title-pad-bottom": 0,
+    "layer-blue-back-brand-cover-title-rotation": 0,
+    "layer-blue-back-brand-cover-title-opacity": 1,
+    "layer-blue-back-brand-cover-title-visible": true,
+    "layer-blue-back-brand-cover-title-locked": false,
+    "layer-blue-back-brand-cover-title-keep_ratio": false,
+    "layer-blue-back-brand-cover-title-allow_overlap": false,
+    "layer-blue-back-brand-cover-title-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-back-brand-cover-title-fit": "contain",
+    "layer-blue-back-brand-footer-x": 20,
+    "layer-blue-back-brand-footer-y": 132,
+    "layer-blue-back-brand-footer-w": 170,
+    "layer-blue-back-brand-footer-h": 20,
+    "layer-blue-back-brand-footer-font-size": 4,
+    "layer-blue-back-brand-footer-line-height": 5.2,
+    "layer-blue-back-brand-footer-align": "right",
+    "layer-blue-back-brand-footer-pad-top": 0,
+    "layer-blue-back-brand-footer-pad-bottom": 0,
+    "layer-blue-back-brand-footer-rotation": 0,
+    "layer-blue-back-brand-footer-opacity": 1,
+    "layer-blue-back-brand-footer-visible": true,
+    "layer-blue-back-brand-footer-locked": false,
+    "layer-blue-back-brand-footer-keep_ratio": false,
+    "layer-blue-back-brand-footer-allow_overlap": false,
+    "layer-blue-back-brand-footer-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-blue-back-brand-footer-fit": "contain",
+    "accent": "#225FA5",
+    "page_bg": "#F6F7F9",
+    "header_bg": "#225FA5",
+    "header_text": "#FFFFFF",
+    "card_bg": "#FFFFFF",
+    "card_text": "#25303B",
+    "card_sub": "#6B7686",
+    "toc_text": "#25303B",
+    "footer_text": "#8A94A4",
+    "card_radius": 2.5,
+    "card_border_w": 0,
+    "card_border_color": "#DDE3EA",
+    "img_pad": 1.5,
+    "name_size": 2.8,
+    "name_bold": true,
+    "price_size": 2.6,
+    "header_size": 4.2,
+    "footer_size": 2.2,
+    "deco_line_w": 0.4,
+    "header_align": "وسط",
+    "font_family": "IRANSans",
+    "part-header-x": 0,
+    "part-header-y": 0,
+    "part-header-w": 186,
+    "part-header-h": 9,
+    "part-header-font-size": 4.2,
+    "part-header-line-height": 6,
+    "part-header-align": "وسط",
+    "part-header-pad-top": 1,
+    "part-header-pad-bottom": 0,
+    "part-footer-x": 12,
+    "part-footer-y": 282,
+    "part-footer-w": 88,
+    "part-footer-h": 7,
+    "part-footer-font-size": 2.2,
+    "part-footer-line-height": 3.5,
+    "part-footer-align": "چپ",
+    "part-footer-pad-top": 0,
+    "part-footer-pad-bottom": 0,
+    "part-page-number-x": 110,
+    "part-page-number-y": 282,
+    "part-page-number-w": 88,
+    "part-page-number-h": 7,
+    "part-page-number-font-size": 2.2,
+    "part-page-number-line-height": 3.5,
+    "part-page-number-align": "راست",
+    "part-page-number-pad-top": 0,
+    "part-page-number-pad-bottom": 0,
+    "part-cover-title-x": 12,
+    "part-cover-title-y": 163,
+    "part-cover-title-w": 186,
+    "part-cover-title-h": 24,
+    "part-cover-title-font-size": 9.24,
+    "part-cover-title-line-height": 11,
+    "part-cover-title-align": "وسط",
+    "part-cover-title-pad-top": 0,
+    "part-cover-title-pad-bottom": 0,
+    "part-cover-sub-x": 12,
+    "part-cover-sub-y": 190,
+    "part-cover-sub-w": 186,
+    "part-cover-sub-h": 14,
+    "part-cover-sub-font-size": 4.2,
+    "part-cover-sub-line-height": 5.5,
+    "part-cover-sub-align": "وسط",
+    "part-cover-sub-pad-top": 0,
+    "part-cover-sub-pad-bottom": 0,
+    "part-cover-logo-x": 55,
+    "part-cover-logo-y": 75,
+    "part-cover-logo-w": 100,
+    "part-cover-logo-h": 60
+  },
+  "meta": {
+    "footer": "Catalog Studio",
+    "name": "Catalog Studio",
+    "cover_title": "مجموعه محصولات",
+    "cover_sub": "اطلاعات واقعی از داده‌ی پروژه"
+  },
+  "parts": [
+    {
+      "id": "header",
+      "name": "عنوان سرگروه",
+      "type": "text",
+      "page": "section",
+      "lines": 1,
+      "defaults": {
+        "x": 0,
+        "y": 0,
+        "w": 186,
+        "h": 9,
+        "font-size": 4.2,
+        "line-height": 6,
+        "align": "وسط",
+        "pad-top": 1,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "footer",
+      "name": "متن پابرگ",
+      "type": "text",
+      "page": "products",
+      "lines": 1,
+      "defaults": {
+        "x": 12,
+        "y": 282,
+        "w": 88,
+        "h": 7,
+        "font-size": 2.2,
+        "line-height": 3.5,
+        "align": "چپ",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "page-number",
+      "name": "شماره صفحه",
+      "type": "text",
+      "page": "products",
+      "lines": 1,
+      "defaults": {
+        "x": 110,
+        "y": 282,
+        "w": 88,
+        "h": 7,
+        "font-size": 2.2,
+        "line-height": 3.5,
+        "align": "راست",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "cover-title",
+      "name": "عنوان جلد",
+      "type": "text",
+      "page": "cover",
+      "lines": 2,
+      "defaults": {
+        "x": 12,
+        "y": 163,
+        "w": 186,
+        "h": 24,
+        "font-size": 9.24,
+        "line-height": 11,
+        "align": "وسط",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "cover-sub",
+      "name": "زیرعنوان جلد",
+      "type": "text",
+      "page": "cover",
+      "lines": 2,
+      "defaults": {
+        "x": 12,
+        "y": 190,
+        "w": 186,
+        "h": 14,
+        "font-size": 4.2,
+        "line-height": 5.5,
+        "align": "وسط",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "cover-logo",
+      "name": "لوگوی جلد",
+      "type": "image",
+      "page": "cover",
+      "defaults": {
+        "x": 55,
+        "y": 75,
+        "w": 100,
+        "h": 60
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    }
+  ],
+  "layout_geometry": {},
+  "locked_parts": [],
+  "design": {
+    "version": 1,
+    "layouts": {
+      "card": {
+        "reference_size_mm": {
+          "w": 44.25,
+          "h": 52
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-card-bg",
+            "name": "زمینه card",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/card.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 44.25,
+              "h": 52,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-card-item-image",
+            "name": "item.image",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 3,
+              "y": 3,
+              "w": 38.25,
+              "h": 29,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "color": "#25303B",
+              "font-size": 3,
+              "line-height": 3.9000000000000004
+            },
+            "lines": 2,
+            "binding": "item.image"
+          },
+          {
+            "id": "blue-card-item-name",
+            "name": "item.name",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 3,
+              "y": 33,
+              "w": 38.25,
+              "h": 8,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 2.7,
+              "line-height": 3.5100000000000002,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "item.name"
+          },
+          {
+            "id": "blue-card-item-code",
+            "name": "item.code",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 3,
+              "y": 41,
+              "w": 38.25,
+              "h": 4,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 2,
+              "line-height": 2.6,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "item.code"
+          },
+          {
+            "id": "blue-card-item-price",
+            "name": "item.price",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 3,
+              "y": 46,
+              "w": 38.25,
+              "h": 5,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 3,
+              "line-height": 3.9000000000000004,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "item.price"
+          }
+        ]
+      },
+      "section_header": {
+        "reference_size_mm": {
+          "w": 186,
+          "h": 9
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-section-header-bg",
+            "name": "زمینه section_header",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/section_header.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 186,
+              "h": 9,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-section-header-group-title",
+            "name": "group.title",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 4,
+              "y": 1,
+              "w": 178,
+              "h": 7,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 4,
+              "line-height": 5.2,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "group.title"
+          }
+        ]
+      },
+      "page_header": {
+        "reference_size_mm": {
+          "w": 186,
+          "h": 10
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-page-header-bg",
+            "name": "زمینه page_header",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/page_header.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 186,
+              "h": 10,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-page-header-brand-cover-title",
+            "name": "brand.cover_title",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 4,
+              "y": 2,
+              "w": 178,
+              "h": 6,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 3,
+              "line-height": 3.9000000000000004,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "brand.cover_title"
+          }
+        ]
+      },
+      "page_footer": {
+        "reference_size_mm": {
+          "w": 186,
+          "h": 10
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-page-footer-bg",
+            "name": "زمینه page_footer",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/page_footer.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 186,
+              "h": 10,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-page-footer-brand-footer",
+            "name": "brand.footer",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 4,
+              "y": 2,
+              "w": 130,
+              "h": 6,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 2.5,
+              "line-height": 3.25,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "brand.footer"
+          },
+          {
+            "id": "blue-page-footer-page-number",
+            "name": "page.number",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 160,
+              "y": 2,
+              "w": 22,
+              "h": 6,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 2.5,
+              "line-height": 3.25,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "page.number"
+          }
+        ]
+      },
+      "cover": {
+        "reference_size_mm": {
+          "w": 210,
+          "h": 297
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-cover-bg",
+            "name": "زمینه cover",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/cover.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-cover-brand-cover-title",
+            "name": "brand.cover_title",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 20,
+              "y": 95,
+              "w": 170,
+              "h": 28,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 10,
+              "line-height": 13.0,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "brand.cover_title"
+          },
+          {
+            "id": "blue-cover-brand-cover-sub",
+            "name": "brand.cover_sub",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 20,
+              "y": 132,
+              "w": 170,
+              "h": 20,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 4,
+              "line-height": 5.2,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "brand.cover_sub"
+          }
+        ]
+      },
+      "back": {
+        "reference_size_mm": {
+          "w": 210,
+          "h": 297
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-back-bg",
+            "name": "زمینه back",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/back.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-back-brand-cover-title",
+            "name": "brand.cover_title",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 20,
+              "y": 95,
+              "w": 170,
+              "h": 28,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 10,
+              "line-height": 13.0,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "brand.cover_title"
+          },
+          {
+            "id": "blue-back-brand-footer",
+            "name": "brand.footer",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 20,
+              "y": 132,
+              "w": 170,
+              "h": 20,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 4,
+              "line-height": 5.2,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "brand.footer"
+          }
+        ]
+      }
+    }
+  }
+}

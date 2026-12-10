@@ -1,0 +1,8 @@
+{% for layer in layers %}
+{% if layer.type == 'svg' %}{{ svg_content(layer) }}
+{% elif layer.kind == 'image' %}
+{% if layer.content %}<img data-part="layer-{{ layer.id }}" data-content-kind="image" data-overlap="{{ layer.overlap }}" data-binding="{{ layer.binding or '' }}" src="{{ layer.content }}" alt="{{ layer.name }}">{% else %}<div data-part="layer-{{ layer.id }}" data-content-kind="image" data-overlap="{{ layer.overlap }}" data-binding="{{ layer.binding or '' }}"></div>{% endif %}
+{% else %}
+<div data-part="layer-{{ layer.id }}" data-content-kind="text" data-overlap="{{ layer.overlap }}" data-binding="{{ layer.binding or '' }}" style="{% if layer.binding == 'item.name' %}font-weight:var(--name_bold){% elif layer.binding in ('item.code','item.price') %}color:var(--card_sub){% endif %}">{{ layer.content }}</div>
+{% endif %}
+{% endfor %}

@@ -1,0 +1,28 @@
+﻿.card {
+  border: var(--card_border_w) solid var(--card_border_color);
+  border-radius: var(--card_radius);
+  background: var(--card_bg);
+}
+.card [data-part="name"] {
+  background: var(--header_bg);
+  color: var(--header_text);
+  border-left: 1.5mm solid var(--accent);
+  padding-left: 2mm;
+  padding-right: 2mm;
+}
+.card [data-part="code"] {
+  border-top: var(--deco_line_w) solid var(--accent);
+  border-bottom: .15mm solid var(--card_sub);
+}
+.card [data-part="price"] {
+  border-bottom: .15mm solid var(--card_sub);
+}
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--deco_line_w);
+  background: var(--accent);
+}

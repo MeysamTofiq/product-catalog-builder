@@ -1,0 +1,923 @@
+{
+  "id": "svg-card-demo",
+  "name": "نمونه‌ی کارت با SVG",
+  "version": "1.0.0",
+  "api": 2,
+  "description": "تم چاپ کاتالوگ با کارت‌های مستقل و گوشه‌گرد.",
+  "preview": "preview.png",
+  "controls": [
+    {
+      "id": "accent",
+      "name": "رنگ اصلی/تأکید",
+      "type": "color",
+      "default": "#12839B",
+      "group": "رنگ‌ها",
+      "help": "رنگ اصلی/تأکید",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "page_bg",
+      "name": "پس‌زمینه صفحه",
+      "type": "color",
+      "default": "#F6F7F9",
+      "group": "رنگ‌ها",
+      "help": "پس‌زمینه صفحه",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back",
+        "static"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_bg",
+      "name": "زمینه سرگروه",
+      "type": "color",
+      "default": "#12839B",
+      "group": "رنگ‌ها",
+      "help": "زمینه سرگروه",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_text",
+      "name": "متن سرگروه",
+      "type": "color",
+      "default": "#FFFFFF",
+      "group": "رنگ‌ها",
+      "help": "متن سرگروه",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_bg",
+      "name": "زمینه کارت",
+      "type": "color",
+      "default": "#FFFFFF",
+      "group": "رنگ‌ها",
+      "help": "زمینه کارت",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_text",
+      "name": "متن کالا",
+      "type": "color",
+      "default": "#25303B",
+      "group": "رنگ‌ها",
+      "help": "متن کالا",
+      "affects": [
+        "cover",
+        "index",
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_sub",
+      "name": "قیمت/زیرمتن",
+      "type": "color",
+      "default": "#6B7686",
+      "group": "متن",
+      "help": "قیمت/زیرمتن",
+      "affects": [
+        "cover",
+        "products",
+        "back"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "toc_text",
+      "name": "متن فهرست",
+      "type": "color",
+      "default": "#25303B",
+      "group": "رنگ‌ها",
+      "help": "متن فهرست",
+      "affects": [
+        "index"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "footer_text",
+      "name": "متن پابرگ",
+      "type": "color",
+      "default": "#8A94A4",
+      "group": "رنگ‌ها",
+      "help": "متن پابرگ",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_radius",
+      "name": "گردی گوشه کارت",
+      "type": "number",
+      "default": 2.5,
+      "group": "کارت",
+      "help": "گردی گوشه کارت",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_border_w",
+      "name": "ضخامت قاب کارت",
+      "type": "number",
+      "default": 0.3,
+      "group": "کارت",
+      "help": "ضخامت قاب کارت",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "card_border_color",
+      "name": "رنگ قاب کارت",
+      "type": "color",
+      "default": "#DDE3EA",
+      "group": "کارت",
+      "help": "رنگ قاب کارت",
+      "affects": [
+        "index",
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "img_pad",
+      "name": "فاصله تصویر از قاب",
+      "type": "number",
+      "default": 1.5,
+      "group": "کارت",
+      "help": "فاصله تصویر از قاب",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "name_size",
+      "name": "اندازه نام کالا",
+      "type": "number",
+      "default": 2.8,
+      "group": "متن",
+      "help": "اندازه نام کالا",
+      "affects": [
+        "index",
+        "products"
+      ],
+      "min": 1.5,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "name_bold",
+      "name": "نام کالا پررنگ",
+      "type": "bool",
+      "default": true,
+      "group": "متن",
+      "help": "نام کالا پررنگ",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "price_size",
+      "name": "اندازه قیمت",
+      "type": "number",
+      "default": 2.6,
+      "group": "متن",
+      "help": "اندازه قیمت",
+      "affects": [
+        "products"
+      ],
+      "min": 1.5,
+      "max": 6,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_size",
+      "name": "اندازه متن سرگروه",
+      "type": "number",
+      "default": 4.2,
+      "group": "متن",
+      "help": "اندازه متن سرگروه",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back"
+      ],
+      "min": 2,
+      "max": 9,
+      "step": 0.2,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "footer_size",
+      "name": "اندازه پابرگ",
+      "type": "number",
+      "default": 2.2,
+      "group": "متن",
+      "help": "اندازه پابرگ",
+      "affects": [
+        "products",
+        "back"
+      ],
+      "min": 1.5,
+      "max": 4,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "deco_line_w",
+      "name": "ضخامت خط تزئینی",
+      "type": "number",
+      "default": 0.4,
+      "group": "تزئین و سربرگ",
+      "help": "ضخامت خط تزئینی",
+      "affects": [
+        "products"
+      ],
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "options": []
+    },
+    {
+      "id": "header_align",
+      "name": "چینش سرگروه",
+      "type": "choice",
+      "default": "وسط",
+      "group": "تزئین و سربرگ",
+      "help": "چینش سرگروه",
+      "affects": [
+        "products"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": [
+        "وسط",
+        "راست",
+        "کاشی"
+      ]
+    },
+    {
+      "id": "font_family",
+      "name": "فونت نوشته‌ها",
+      "type": "choice",
+      "default": "IRANSans",
+      "group": "متن",
+      "help": "فونت محلی برای نوشته‌های چاپی",
+      "affects": [
+        "cover",
+        "index",
+        "products",
+        "back"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "mm",
+      "options": [
+        "IRANSans",
+        "Tahoma",
+        "Segoe UI"
+      ]
+    }
+  ],
+  "values": {
+    "layer-copy-42553a85c179-x": 2.0,
+    "layer-copy-42553a85c179-y": 7.0,
+    "layer-copy-42553a85c179-w": 37.0,
+    "layer-copy-42553a85c179-h": 26.643857934180517,
+    "layer-copy-42553a85c179-rotation": 0.0,
+    "layer-copy-42553a85c179-opacity": 0.5,
+    "layer-copy-42553a85c179-visible": true,
+    "layer-copy-42553a85c179-locked": false,
+    "layer-copy-42553a85c179-keep_ratio": true,
+    "layer-copy-42553a85c179-allow_overlap": false,
+    "layer-copy-42553a85c179-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-copy-42553a85c179-fit": "contain",
+    "layer-image-x": 2.47,
+    "layer-image-y": 0.8199999999999998,
+    "layer-image-w": 37.94,
+    "layer-image-h": 27.7,
+    "layer-image-rotation": 0,
+    "layer-image-opacity": 1,
+    "layer-image-visible": true,
+    "layer-image-locked": false,
+    "layer-image-keep_ratio": true,
+    "layer-image-allow_overlap": false,
+    "layer-image-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-image-fit": "contain",
+    "layer-name-x": 1.5,
+    "layer-name-y": 31.0,
+    "layer-name-w": 40.5,
+    "layer-name-h": 7,
+    "layer-name-font-size": 3.6,
+    "layer-name-line-height": 4.680000000000001,
+    "layer-name-align": "center",
+    "layer-name-pad-top": 0,
+    "layer-name-pad-bottom": 0,
+    "layer-name-rotation": 0,
+    "layer-name-opacity": 1,
+    "layer-name-visible": true,
+    "layer-name-locked": false,
+    "layer-name-keep_ratio": false,
+    "layer-name-allow_overlap": false,
+    "layer-name-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-name-fit": "contain",
+    "layer-code-x": 1.5,
+    "layer-code-y": 39.5,
+    "layer-code-w": 40.5,
+    "layer-code-h": 4,
+    "layer-code-font-size": 3.0,
+    "layer-code-line-height": 2.0,
+    "layer-code-align": "center",
+    "layer-code-pad-top": 1.0,
+    "layer-code-pad-bottom": 0,
+    "layer-code-rotation": 0,
+    "layer-code-opacity": 1,
+    "layer-code-visible": true,
+    "layer-code-locked": false,
+    "layer-code-keep_ratio": false,
+    "layer-code-allow_overlap": false,
+    "layer-code-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-code-fit": "contain",
+    "layer-price-x": 1.5,
+    "layer-price-y": 45,
+    "layer-price-w": 40.5,
+    "layer-price-h": 5,
+    "layer-price-font-size": 4.4,
+    "layer-price-line-height": 5.720000000000001,
+    "layer-price-align": "center",
+    "layer-price-pad-top": 0,
+    "layer-price-pad-bottom": 0,
+    "layer-price-rotation": 0,
+    "layer-price-opacity": 1,
+    "layer-price-visible": true,
+    "layer-price-locked": false,
+    "layer-price-keep_ratio": false,
+    "layer-price-allow_overlap": false,
+    "layer-price-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-price-fit": "contain",
+    "layer-svg-bbdde21ce0d4-x": 2.0,
+    "layer-svg-bbdde21ce0d4-y": 2.0,
+    "layer-svg-bbdde21ce0d4-w": 15.0,
+    "layer-svg-bbdde21ce0d4-h": 10.801564027370478,
+    "layer-svg-bbdde21ce0d4-rotation": 0.0,
+    "layer-svg-bbdde21ce0d4-opacity": 1,
+    "layer-svg-bbdde21ce0d4-visible": true,
+    "layer-svg-bbdde21ce0d4-locked": false,
+    "layer-svg-bbdde21ce0d4-keep_ratio": true,
+    "layer-svg-bbdde21ce0d4-allow_overlap": true,
+    "layer-svg-bbdde21ce0d4-anchor": {
+      "x": "left",
+      "y": "top"
+    },
+    "layer-svg-bbdde21ce0d4-fit": "contain",
+    "accent": "#12839B",
+    "page_bg": "#F6F7F9",
+    "header_bg": "#12839B",
+    "header_text": "#FFFFFF",
+    "card_bg": "#FFFFFF",
+    "card_text": "#25303B",
+    "card_sub": "#6B7686",
+    "toc_text": "#25303B",
+    "footer_text": "#8A94A4",
+    "card_radius": 2.5,
+    "card_border_w": 0.3,
+    "card_border_color": "#DDE3EA",
+    "img_pad": 1.5,
+    "name_size": 3.6,
+    "name_bold": true,
+    "price_size": 4.4,
+    "header_size": 4.2,
+    "footer_size": 2.2,
+    "deco_line_w": 0.4,
+    "header_align": "وسط",
+    "font_family": "IRANSans",
+    "part-header-x": 0,
+    "part-header-y": 0,
+    "part-header-w": 186,
+    "part-header-h": 9,
+    "part-header-font-size": 4.2,
+    "part-header-line-height": 6,
+    "part-header-align": "وسط",
+    "part-header-pad-top": 1,
+    "part-header-pad-bottom": 0,
+    "part-footer-x": 12,
+    "part-footer-y": 282,
+    "part-footer-w": 88,
+    "part-footer-h": 7,
+    "part-footer-font-size": 2.2,
+    "part-footer-line-height": 3.5,
+    "part-footer-align": "چپ",
+    "part-footer-pad-top": 0,
+    "part-footer-pad-bottom": 0,
+    "part-page-number-x": 110,
+    "part-page-number-y": 282,
+    "part-page-number-w": 88,
+    "part-page-number-h": 7,
+    "part-page-number-font-size": 2.2,
+    "part-page-number-line-height": 3.5,
+    "part-page-number-align": "راست",
+    "part-page-number-pad-top": 0,
+    "part-page-number-pad-bottom": 0,
+    "part-cover-title-x": 12,
+    "part-cover-title-y": 163,
+    "part-cover-title-w": 186,
+    "part-cover-title-h": 24,
+    "part-cover-title-font-size": 9.24,
+    "part-cover-title-line-height": 11,
+    "part-cover-title-align": "وسط",
+    "part-cover-title-pad-top": 0,
+    "part-cover-title-pad-bottom": 0,
+    "part-cover-sub-x": 12,
+    "part-cover-sub-y": 190,
+    "part-cover-sub-w": 186,
+    "part-cover-sub-h": 14,
+    "part-cover-sub-font-size": 4.2,
+    "part-cover-sub-line-height": 5.5,
+    "part-cover-sub-align": "وسط",
+    "part-cover-sub-pad-top": 0,
+    "part-cover-sub-pad-bottom": 0,
+    "part-cover-logo-x": 55,
+    "part-cover-logo-y": 75,
+    "part-cover-logo-w": 100,
+    "part-cover-logo-h": 60,
+    "layout-card-order": [
+      "copy-42553a85c179",
+      "image",
+      "name",
+      "code",
+      "price",
+      "svg-bbdde21ce0d4"
+    ],
+    "layer-copy-42553a85c179-asset": "assets/svg/905f87dc9b49da5d455e4a626b11564be70da56f19dc7e1005e342355bfd621e.svg"
+  },
+  "meta": {
+    "footer": "نام مجموعه"
+  },
+  "parts": [
+    {
+      "id": "header",
+      "name": "عنوان سرگروه",
+      "type": "text",
+      "page": "section",
+      "lines": 1,
+      "defaults": {
+        "x": 0,
+        "y": 0,
+        "w": 186,
+        "h": 9,
+        "font-size": 4.2,
+        "line-height": 6,
+        "align": "وسط",
+        "pad-top": 1,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "footer",
+      "name": "متن پابرگ",
+      "type": "text",
+      "page": "products",
+      "lines": 1,
+      "defaults": {
+        "x": 12,
+        "y": 282,
+        "w": 88,
+        "h": 7,
+        "font-size": 2.2,
+        "line-height": 3.5,
+        "align": "چپ",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "page-number",
+      "name": "شماره صفحه",
+      "type": "text",
+      "page": "products",
+      "lines": 1,
+      "defaults": {
+        "x": 110,
+        "y": 282,
+        "w": 88,
+        "h": 7,
+        "font-size": 2.2,
+        "line-height": 3.5,
+        "align": "راست",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "cover-title",
+      "name": "عنوان جلد",
+      "type": "text",
+      "page": "cover",
+      "lines": 2,
+      "defaults": {
+        "x": 12,
+        "y": 163,
+        "w": 186,
+        "h": 24,
+        "font-size": 9.24,
+        "line-height": 11,
+        "align": "وسط",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "cover-sub",
+      "name": "زیرعنوان جلد",
+      "type": "text",
+      "page": "cover",
+      "lines": 2,
+      "defaults": {
+        "x": 12,
+        "y": 190,
+        "w": 186,
+        "h": 14,
+        "font-size": 4.2,
+        "line-height": 5.5,
+        "align": "وسط",
+        "pad-top": 0,
+        "pad-bottom": 0
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    },
+    {
+      "id": "cover-logo",
+      "name": "لوگوی جلد",
+      "type": "image",
+      "page": "cover",
+      "defaults": {
+        "x": 55,
+        "y": 75,
+        "w": 100,
+        "h": 60
+      },
+      "constraints": {
+        "locked_axis": "",
+        "resizable": true
+      }
+    }
+  ],
+  "layout_geometry": {
+    "card_h": 52.0,
+    "gap_x": 3.0,
+    "gap_y": 3.0,
+    "margin_left": 12.0,
+    "margin_right": 12.0,
+    "margin_top": 12.0,
+    "margin_bottom": 12.0,
+    "cols": 4,
+    "page_w": 210.0,
+    "page_h": 297.0,
+    "header_h": 9.0,
+    "page_header_h": 0.0,
+    "page_footer_h": 0.0
+  },
+  "locked_parts": [],
+  "design": {
+    "version": 1,
+    "layouts": {
+      "card": {
+        "reference_size_mm": {
+          "w": 44.25,
+          "h": 52.0
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "image",
+            "name": "تصویر کالا",
+            "type": "binding",
+            "role": "content",
+            "binding": "item.image",
+            "fit": "contain",
+            "defaults": {
+              "x": 2.47,
+              "y": 0.8199999999999998,
+              "w": 37.94,
+              "h": 27.7,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            },
+            "lines": 2,
+            "constraints": {
+              "locked_axis": "",
+              "resizable": true,
+              "min": {
+                "w": 2,
+                "h": 2
+              },
+              "max": {
+                "w": 500,
+                "h": 500
+              }
+            }
+          },
+          {
+            "id": "name",
+            "name": "نام کالا",
+            "type": "binding",
+            "role": "content",
+            "binding": "item.name",
+            "fit": "contain",
+            "defaults": {
+              "x": 1.5,
+              "y": 31.0,
+              "w": 40.5,
+              "h": 7,
+              "font-size": 3.6,
+              "line-height": 4.680000000000001,
+              "align": "center",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            },
+            "lines": 2,
+            "constraints": {
+              "locked_axis": "",
+              "resizable": true
+            }
+          },
+          {
+            "id": "code",
+            "name": "کد کالا",
+            "type": "binding",
+            "role": "content",
+            "binding": "item.code",
+            "fit": "contain",
+            "defaults": {
+              "x": 1.5,
+              "y": 39.5,
+              "w": 40.5,
+              "h": 4,
+              "font-size": 3.0,
+              "line-height": 2.0,
+              "align": "center",
+              "pad-top": 1.0,
+              "pad-bottom": 0,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            },
+            "lines": 1,
+            "constraints": {
+              "locked_axis": "",
+              "resizable": true
+            }
+          },
+          {
+            "id": "price",
+            "name": "قیمت کالا",
+            "type": "binding",
+            "role": "content",
+            "binding": "item.price",
+            "fit": "contain",
+            "defaults": {
+              "x": 1.5,
+              "y": 45,
+              "w": 40.5,
+              "h": 5,
+              "font-size": 4.4,
+              "line-height": 5.720000000000001,
+              "align": "center",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            },
+            "lines": 1,
+            "constraints": {
+              "locked_axis": "",
+              "resizable": true
+            }
+          },
+          {
+            "id": "svg-bbdde21ce0d4",
+            "name": "خط و مثلث قرمز",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/795d7c44dd45a8f0be7cfc3bc6c58a9e1a193f0b397705430052244c78e35c39.svg",
+            "fit": "contain",
+            "anchor": {
+              "x": "left",
+              "y": "top"
+            },
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 25.0,
+              "h": 18.0,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "copy-42553a85c179",
+            "name": "خط و مثلث قرمز — کپی",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/795d7c44dd45a8f0be7cfc3bc6c58a9e1a193f0b397705430052244c78e35c39.svg",
+            "fit": "contain",
+            "anchor": {
+              "x": "left",
+              "y": "top"
+            },
+            "defaults": {
+              "x": 7.4,
+              "y": 12.48,
+              "w": 30.69,
+              "h": 22.1,
+              "rotation": 25.0,
+              "opacity": 0.65,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            },
+            "allow_overlap": false
+          }
+        ]
+      }
+    }
+  }
+}

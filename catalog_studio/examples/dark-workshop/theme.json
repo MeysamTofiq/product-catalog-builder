@@ -1,0 +1,568 @@
+{
+  "$schema": "urn:catalog-studio:theme:v2",
+  "id": "dark-workshop",
+  "name": "کارگاه تیره | Dark Workshop",
+  "version": "1.0.0",
+  "api": 2,
+  "description": "الهام‌گرفته از مرجع ابزارها: کارت فلزی خاکستری، قاب روشن، زمینه تیره، نشان آچار و تأکید زرد. ابعاد پیشنهادی کارت ۴۴٫۲۵×۴۰ میلی‌متر؛ انتخاب تم هندسه پروژه را عوض نمی‌کند.",
+  "controls": [
+    {
+      "id": "page_bg",
+      "name": "زمینه صفحه",
+      "type": "color",
+      "default": "#202B34",
+      "group": "رنگ‌ها",
+      "help": "رنگ زمینه صفحات کاتالوگ",
+      "affects": [
+        "products",
+        "index",
+        "static"
+      ]
+    },
+    {
+      "id": "card_bg",
+      "name": "زمینه زیر کارت",
+      "type": "color",
+      "default": "#303940",
+      "group": "رنگ‌ها",
+      "help": "زمینه زیر گرافیک برداری کارت",
+      "affects": [
+        "products"
+      ]
+    },
+    {
+      "id": "card_text",
+      "name": "رنگ نام کالا",
+      "type": "color",
+      "default": "#F2F4F5",
+      "group": "رنگ‌ها",
+      "help": "رنگ نام کالا و متن‌های بدون رنگ اختصاصی",
+      "affects": [
+        "products",
+        "index"
+      ]
+    },
+    {
+      "id": "card_sub",
+      "name": "رنگ قیمت",
+      "type": "color",
+      "default": "#F8C338",
+      "group": "رنگ‌ها",
+      "help": "رنگ قیمت پس از روشن‌کردن لایه قیمت",
+      "affects": [
+        "products"
+      ]
+    },
+    {
+      "id": "toc_text",
+      "name": "متن فهرست",
+      "type": "color",
+      "default": "#E2E7EA",
+      "group": "رنگ‌ها",
+      "help": "خوانایی متن فهرست روی زمینه تیره",
+      "affects": [
+        "index"
+      ]
+    },
+    {
+      "id": "footer_text",
+      "name": "متن پابرگ",
+      "type": "color",
+      "default": "#BBC5CB",
+      "group": "رنگ‌ها",
+      "help": "رنگ پابرگ استاندارد صفحه",
+      "affects": [
+        "products"
+      ]
+    },
+    {
+      "id": "accent",
+      "name": "تأکید فهرست",
+      "type": "color",
+      "default": "#F8C338",
+      "group": "رنگ‌ها",
+      "help": "رنگ جزئیات تأکیدی فهرست استاندارد",
+      "affects": [
+        "index"
+      ]
+    },
+    {
+      "id": "font_family",
+      "name": "فونت نوشته‌ها",
+      "type": "choice",
+      "default": "IRANSans",
+      "options": [
+        "IRANSans",
+        "Tahoma",
+        "Segoe UI"
+      ],
+      "group": "نوشته‌ها",
+      "help": "فونت نام‌ها و نوشته‌های متصل به داده",
+      "affects": [
+        "products",
+        "cover",
+        "back",
+        "index"
+      ]
+    },
+    {
+      "id": "name_bold",
+      "name": "نام کالا پررنگ",
+      "type": "bool",
+      "default": true,
+      "group": "نوشته‌ها",
+      "help": "وزن نوشته نام کالا",
+      "affects": [
+        "products"
+      ]
+    },
+    {
+      "id": "card_radius",
+      "name": "برش گرد کارت",
+      "type": "number",
+      "default": 2.5,
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "mm",
+      "group": "کارت",
+      "help": "گردی کادر برش بیرونی کارت",
+      "affects": [
+        "products"
+      ]
+    },
+    {
+      "id": "card_border_w",
+      "name": "قاب اضافه کارت",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "mm",
+      "group": "کارت",
+      "help": "ضخامت قاب استاندارد؛ قاب روشن مرجع داخل SVG است",
+      "affects": [
+        "products"
+      ]
+    }
+  ],
+  "meta": {
+    "name": "کارگاه ابزار",
+    "cover_title": "مجموعه ابزارآلات",
+    "cover_sub": "انتخاب حرفه‌ای برای کارهای دقیق",
+    "footer": "کارگاه ابزار"
+  },
+  "design": {
+    "version": 1,
+    "layouts": {
+      "card": {
+        "reference_size_mm": {
+          "w": 44.25,
+          "h": 40
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "workshop-card-surface",
+            "name": "کارت فلزی / قاب و نور",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/card.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 44.25,
+              "h": 40
+            }
+          },
+          {
+            "id": "workshop-card-mark",
+            "name": "نشان آچار",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/wrench-mark.svg",
+            "defaults": {
+              "x": 3,
+              "y": 3,
+              "w": 4.5,
+              "h": 4.5,
+              "opacity": 0.8
+            }
+          },
+          {
+            "id": "workshop-item-image",
+            "name": "تصویر کالا",
+            "type": "binding",
+            "role": "content",
+            "binding": "item.image",
+            "defaults": {
+              "x": 8,
+              "y": 2.3,
+              "w": 31.25,
+              "h": 23.2,
+              "anchor": {
+                "x": "center",
+                "y": "top"
+              }
+            }
+          },
+          {
+            "id": "workshop-item-name",
+            "name": "نام کالا",
+            "type": "binding",
+            "role": "content",
+            "binding": "item.name",
+            "lines": 1,
+            "defaults": {
+              "x": 2.5,
+              "y": 26.1,
+              "w": 39.25,
+              "h": 5,
+              "font-size": 3.05,
+              "line-height": 4.7,
+              "align": "center",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "anchor": {
+                "x": "center",
+                "y": "bottom"
+              },
+              "keep_ratio": false
+            }
+          },
+          {
+            "id": "workshop-item-subtitle",
+            "name": "زیرنام / ترجمه",
+            "type": "binding",
+            "role": "content",
+            "binding": "item.extra.extra1",
+            "lines": 1,
+            "defaults": {
+              "x": 2.5,
+              "y": 31.3,
+              "w": 39.25,
+              "h": 3.8,
+              "font-size": 2.45,
+              "line-height": 3.5,
+              "align": "center",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#C3CCD1",
+              "anchor": {
+                "x": "center",
+                "y": "bottom"
+              },
+              "keep_ratio": false
+            }
+          },
+          {
+            "id": "workshop-item-code",
+            "name": "کد کالا",
+            "type": "binding",
+            "role": "content",
+            "binding": "item.code",
+            "lines": 1,
+            "defaults": {
+              "x": 3,
+              "y": 35.8,
+              "w": 17,
+              "h": 3,
+              "font-size": 1.9,
+              "line-height": 2.8,
+              "align": "left",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#AAB5BD",
+              "anchor": {
+                "x": "left",
+                "y": "bottom"
+              },
+              "keep_ratio": false
+            }
+          },
+          {
+            "id": "workshop-item-price",
+            "name": "قیمت / اختیاری",
+            "type": "binding",
+            "role": "content",
+            "binding": "item.price",
+            "lines": 1,
+            "defaults": {
+              "x": 20.5,
+              "y": 35.8,
+              "w": 20.75,
+              "h": 3,
+              "font-size": 1.9,
+              "line-height": 2.8,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "visible": false,
+              "anchor": {
+                "x": "right",
+                "y": "bottom"
+              },
+              "keep_ratio": false
+            }
+          }
+        ]
+      },
+      "section_header": {
+        "reference_size_mm": {
+          "w": 186,
+          "h": 9
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "workshop-section-bar",
+            "name": "نوار گروه",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/section-header.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 186,
+              "h": 9
+            }
+          },
+          {
+            "id": "workshop-section-title",
+            "name": "عنوان گروه",
+            "type": "binding",
+            "role": "content",
+            "binding": "group.title",
+            "lines": 1,
+            "defaults": {
+              "x": 6,
+              "y": 1.4,
+              "w": 170,
+              "h": 6.2,
+              "font-size": 3.7,
+              "line-height": 5.6,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#EFF2F4",
+              "anchor": {
+                "x": "right",
+                "y": "top"
+              },
+              "keep_ratio": false
+            }
+          }
+        ]
+      },
+      "page_footer": {
+        "reference_size_mm": {
+          "w": 186,
+          "h": 6
+        },
+        "clip": "bounds",
+        "page_types": [
+          "products"
+        ],
+        "layers": [
+          {
+            "id": "workshop-footer-brand",
+            "name": "نام برند در پابرگ",
+            "type": "binding",
+            "role": "content",
+            "binding": "brand.footer",
+            "lines": 1,
+            "defaults": {
+              "x": 0,
+              "y": 1,
+              "w": 155,
+              "h": 4,
+              "font-size": 2.1,
+              "line-height": 3.2,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#AAB7C0",
+              "keep_ratio": false
+            }
+          },
+          {
+            "id": "workshop-footer-page",
+            "name": "شماره صفحه",
+            "type": "binding",
+            "role": "content",
+            "binding": "page.number",
+            "lines": 1,
+            "defaults": {
+              "x": 163,
+              "y": 1,
+              "w": 23,
+              "h": 4,
+              "font-size": 2.1,
+              "line-height": 3.2,
+              "align": "left",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#AAB7C0",
+              "anchor": {
+                "x": "right",
+                "y": "top"
+              },
+              "keep_ratio": false
+            }
+          }
+        ]
+      },
+      "cover": {
+        "reference_size_mm": {
+          "w": 210,
+          "h": 297
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "workshop-cover-bg",
+            "name": "جلد فلزی",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/cover.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297
+            }
+          },
+          {
+            "id": "workshop-cover-brand",
+            "name": "نام برند",
+            "type": "binding",
+            "role": "content",
+            "binding": "brand.name",
+            "lines": 1,
+            "defaults": {
+              "x": 26,
+              "y": 50,
+              "w": 158,
+              "h": 12,
+              "font-size": 4,
+              "line-height": 6,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#C5CED4",
+              "keep_ratio": false
+            }
+          },
+          {
+            "id": "workshop-cover-title",
+            "name": "عنوان جلد",
+            "type": "binding",
+            "role": "content",
+            "binding": "brand.cover_title",
+            "lines": 2,
+            "defaults": {
+              "x": 26,
+              "y": 88,
+              "w": 158,
+              "h": 34,
+              "font-size": 10,
+              "line-height": 15,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#F5F6F7",
+              "keep_ratio": false
+            }
+          },
+          {
+            "id": "workshop-cover-subtitle",
+            "name": "زیرعنوان جلد",
+            "type": "binding",
+            "role": "content",
+            "binding": "brand.cover_sub",
+            "lines": 2,
+            "defaults": {
+              "x": 26,
+              "y": 132,
+              "w": 158,
+              "h": 22,
+              "font-size": 4,
+              "line-height": 6,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#C0CBD2",
+              "keep_ratio": false
+            }
+          }
+        ]
+      },
+      "back": {
+        "reference_size_mm": {
+          "w": 210,
+          "h": 297
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "workshop-back-bg",
+            "name": "زمینه پشت جلد",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/cover.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297
+            }
+          },
+          {
+            "id": "workshop-back-brand",
+            "name": "برند پشت جلد",
+            "type": "binding",
+            "role": "content",
+            "binding": "brand.name",
+            "lines": 1,
+            "defaults": {
+              "x": 26,
+              "y": 100,
+              "w": 158,
+              "h": 18,
+              "font-size": 7,
+              "line-height": 11,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#F2F4F5",
+              "keep_ratio": false
+            }
+          },
+          {
+            "id": "workshop-back-footer",
+            "name": "اطلاعات تماس",
+            "type": "binding",
+            "role": "content",
+            "binding": "brand.footer",
+            "lines": 3,
+            "defaults": {
+              "x": 26,
+              "y": 130,
+              "w": 158,
+              "h": 25,
+              "font-size": 3.5,
+              "line-height": 5.5,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#C0CBD2",
+              "keep_ratio": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  "preview": "preview.png"
+}

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:catalog-studio:theme:v2",
+  "title": "Catalog Studio declarative theme API 2 / design 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "version", "api", "controls", "design"],
+  "properties": {
+    "$schema": {"type": "string", "maxLength": 240},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$", "maxLength": 100},
+    "name": {"type": "string", "minLength": 1, "maxLength": 160},
+    "description": {"type": "string", "maxLength": 4000},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "api": {"const": 2},
+    "preview": {"const": "preview.png"},
+    "controls": {"type": "array", "maxItems": 25, "items": {"$ref": "#/$defs/control"}},
+    "values": {"$ref": "#/$defs/values"},
+    "brand": {"$ref": "#/$defs/meta"},
+    "meta": {"$ref": "#/$defs/meta"},
+    "parts": {"type": "array", "maxItems": 0},
+    "locked_parts": {"type": "array", "maxItems": 0},
+    "layout_geometry": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"cols": {"type": "integer", "minimum": 1, "maximum": 100}, "fill_mode": {"enum": ["top", "spread"]}},
+      "patternProperties": {"^(card_h|gap_x|gap_y|header_h|page_w|page_h|margin_top|margin_bottom|margin_left|margin_right|page_header_h|page_footer_h)$": {"type": "number", "minimum": 0, "maximum": 1000}}
+    },
+    "design": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "layouts"],
+      "properties": {
+        "version": {"const": 1},
+        "layouts": {
+          "type": "object", "minProperties": 1, "additionalProperties": false,
+          "properties": {
+            "card": {"$ref": "#/$defs/layout"},
+            "section_header": {"$ref": "#/$defs/layout"},
+            "page_header": {"$ref": "#/$defs/layout"},
+            "page_footer": {"$ref": "#/$defs/layout"},
+            "cover": {"$ref": "#/$defs/layout"},
+            "back": {"$ref": "#/$defs/layout"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "size": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
+    "dimension": {"type": "number", "minimum": 0.5, "maximum": 1000},
+    "position": {"type": "number", "minimum": -1000, "maximum": 1000},
+    "asset": {"type": "string", "pattern": "^assets/(svg|images)/[A-Za-z0-9_./-]+$", "maxLength": 240},
+    "anchor": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y"],
+      "properties": {"x": {"enum": ["left", "center", "right"]}, "y": {"enum": ["top", "center", "bottom"]}}
+    },
+    "targets": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["products", "cover", "back", "index", "static"]}},
+    "binding": {"enum": ["item.name", "item.code", "item.price", "item.image", "item.extra.extra1", "item.extra.extra2", "item.extra.extra3", "group.title", "group.image", "group.path", "page.number", "page.total", "brand.name", "brand.cover_title", "brand.cover_sub", "brand.footer", "brand.logo"]},
+    "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+    "defaults": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": {"$ref": "#/$defs/position"}, "y": {"$ref": "#/$defs/position"},
+        "w": {"$ref": "#/$defs/dimension"}, "h": {"$ref": "#/$defs/dimension"},
+        "rotation": {"type": "number", "minimum": -360, "maximum": 360},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+        "visible": {"type": "boolean"}, "locked": {"type": "boolean"},
+        "keep_ratio": {"type": "boolean"}, "allow_overlap": {"type": "boolean"},
+        "anchor": {"$ref": "#/$defs/anchor"}, "fit": {"enum": ["contain", "cover"]},
+        "font-size": {"$ref": "#/$defs/dimension"}, "line-height": {"$ref": "#/$defs/dimension"},
+        "pad-top": {"type": "number", "minimum": 0, "maximum": 1000},
+        "pad-bottom": {"type": "number", "minimum": 0, "maximum": 1000},
+        "align": {"enum": ["left", "center", "right"]}, "color": {"$ref": "#/$defs/color"}
+      }
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "patternProperties": {"^(x|y|w|h|rotation|opacity|font-size|line-height|pad-top|pad-bottom)$": {"type": "number", "minimum": -1000, "maximum": 1000}}
+    },
+    "layer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "type", "defaults"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 100},
+        "name": {"type": "string", "minLength": 1, "maxLength": 160},
+        "type": {"enum": ["svg", "binding", "text", "image"]},
+        "role": {"enum": ["decoration", "content"]},
+        "asset": {"$ref": "#/$defs/asset"}, "binding": {"$ref": "#/$defs/binding"},
+        "text": {"type": "string", "maxLength": 10000},
+        "anchor": {"$ref": "#/$defs/anchor"}, "fit": {"enum": ["contain", "cover"]},
+        "allow_overlap": {"type": "boolean"}, "lines": {"type": "integer", "minimum": 1, "maximum": 100},
+        "defaults": {"$ref": "#/$defs/defaults"},
+        "constraints": {
+          "type": "object", "additionalProperties": false,
+          "properties": {"locked_axis": {"enum": ["", "x", "y", "both"]}, "resizable": {"type": "boolean"}, "min": {"$ref": "#/$defs/limits"}, "max": {"$ref": "#/$defs/limits"}}
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"enum": ["svg", "image"]}}}, "then": {"required": ["asset"]}},
+        {"if": {"properties": {"type": {"const": "binding"}}}, "then": {"required": ["binding"]}},
+        {"if": {"properties": {"type": {"const": "text"}}}, "then": {"required": ["text"]}},
+        {"if": {"anyOf": [{"properties": {"type": {"const": "text"}}}, {"required": ["binding"], "properties": {"type": {"const": "binding"}, "binding": {"not": {"enum": ["item.image", "group.image", "brand.logo"]}}}}]}, "then": {"properties": {"defaults": {"required": ["font-size", "line-height", "align", "pad-top", "pad-bottom"]}}}}
+      ]
+    },
+    "layout": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reference_size_mm", "layers"],
+      "properties": {
+        "reference_size_mm": {"type": "object", "required": ["w", "h"], "additionalProperties": false, "properties": {"w": {"$ref": "#/$defs/size"}, "h": {"$ref": "#/$defs/size"}}},
+        "clip": {"const": "bounds"}, "page_types": {"$ref": "#/$defs/targets"},
+        "layers": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/layer"}}
+      }
+    },
+    "meta": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "maxLength": 10000},
+        "cover_title": {"type": "string", "maxLength": 10000},
+        "cover_sub": {"type": "string", "maxLength": 10000},
+        "footer": {"type": "string", "maxLength": 10000},
+        "logo": {"anyOf": [{"const": ""}, {"$ref": "#/$defs/asset"}]}
+      }
+    },
+    "control": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "type", "default", "group", "help", "affects"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$", "maxLength": 100},
+        "name": {"type": "string", "minLength": 1, "maxLength": 160},
+        "type": {"enum": ["color", "number", "integer", "bool", "choice", "text", "font", "image"]},
+        "default": {"type": ["string", "number", "boolean"]},
+        "group": {"type": "string", "maxLength": 160}, "help": {"type": "string", "maxLength": 2000},
+        "affects": {"$ref": "#/$defs/targets"},
+        "min": {"type": "number"}, "max": {"type": "number"}, "step": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"const": "mm"}, "options": {"type": "array", "items": {"type": "string"}, "maxItems": 10}
+      }
+    },
+    "values": {
+      "type": "object", "additionalProperties": false,
+      "patternProperties": {
+        "^layer-[a-z][a-z0-9-]*-(x|y)$": {"$ref": "#/$defs/position"},
+        "^layer-[a-z][a-z0-9-]*-(w|h|font-size|line-height)$": {"$ref": "#/$defs/dimension"},
+        "^layer-[a-z][a-z0-9-]*-(pad-top|pad-bottom)$": {"type": "number", "minimum": 0, "maximum": 1000},
+        "^layer-[a-z][a-z0-9-]*-rotation$": {"type": "number", "minimum": -360, "maximum": 360},
+        "^layer-[a-z][a-z0-9-]*-opacity$": {"type": "number", "minimum": 0, "maximum": 1},
+        "^layer-[a-z][a-z0-9-]*-(visible|locked|keep_ratio|allow_overlap)$": {"type": "boolean"},
+        "^layer-[a-z][a-z0-9-]*-anchor$": {"$ref": "#/$defs/anchor"},
+        "^layer-[a-z][a-z0-9-]*-fit$": {"enum": ["contain", "cover"]},
+        "^layer-[a-z][a-z0-9-]*-align$": {"enum": ["left", "center", "right"]},
+        "^layer-[a-z][a-z0-9-]*-color$": {"$ref": "#/$defs/color"},
+        "^layer-[a-z][a-z0-9-]*-lines$": {"type": "integer", "minimum": 1, "maximum": 100},
+        "^layer-[a-z][a-z0-9-]*-asset$": {"$ref": "#/$defs/asset"},
+        "^layer-[a-z][a-z0-9-]*-binding$": {"$ref": "#/$defs/binding"},
+        "^layer-[a-z][a-z0-9-]*-name$": {"type": "string", "minLength": 1, "maxLength": 160},
+        "^layer-[a-z][a-z0-9-]*-text$": {"type": "string", "maxLength": 10000},
+        "^layout-(card|section_header|page_header|page_footer|cover|back)-order$": {"type": "array", "uniqueItems": true, "maxItems": 100, "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}},
+        "^layout-(page_header|page_footer)-page_types$": {"$ref": "#/$defs/targets"},
+        "^(accent|page_bg|header_bg|header_text|card_bg|card_text|card_sub|toc_text|footer_text|card_border_color)$": {"$ref": "#/$defs/color"},
+        "^(card_radius|card_border_w|img_pad|name_size|price_size|header_size|footer_size|deco_line_w)$": {"type": "number", "minimum": 0, "maximum": 1000},
+        "^name_bold$": {"type": "boolean"},
+        "^font_family$": {"enum": ["IRANSans", "Tahoma", "Segoe UI"]},
+        "^header_align$": {"enum": ["وسط", "راست", "کاشی"]}
+        ,"^[a-z][a-z0-9_-]*$": {"type": ["string", "number", "boolean"]}
+      }
+    }
+  }
+}

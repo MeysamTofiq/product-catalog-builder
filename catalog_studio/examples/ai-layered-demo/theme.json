@@ -1,0 +1,591 @@
+{
+  "id": "ai-layered-demo",
+  "name": "????? ????? ??? ??????",
+  "version": "1.0.0",
+  "api": 2,
+  "description": "نمونه‌ی قابل ویرایش: کارت، سرگروه، سربرگ/پابرگ، جلد و پشت جلد.",
+  "controls": [],
+  "values": {},
+  "meta": {
+    "footer": "Catalog Studio",
+    "name": "Catalog Studio",
+    "cover_title": "مجموعه محصولات",
+    "cover_sub": "اطلاعات واقعی از داده‌ی پروژه"
+  },
+  "parts": [],
+  "layout_geometry": {},
+  "locked_parts": [],
+  "design": {
+    "version": 1,
+    "layouts": {
+      "card": {
+        "reference_size_mm": {
+          "w": 44.25,
+          "h": 52
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-card-bg",
+            "name": "زمینه card",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/card.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 44.25,
+              "h": 52,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-card-item-image",
+            "name": "item.image",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 3,
+              "y": 3,
+              "w": 38.25,
+              "h": 29,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "color": "#25303B",
+              "font-size": 3,
+              "line-height": 3.9000000000000004
+            },
+            "lines": 2,
+            "binding": "item.image"
+          },
+          {
+            "id": "blue-card-item-name",
+            "name": "item.name",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 3,
+              "y": 33,
+              "w": 38.25,
+              "h": 8,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 2.7,
+              "line-height": 3.5100000000000002,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "item.name"
+          },
+          {
+            "id": "blue-card-item-code",
+            "name": "item.code",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 3,
+              "y": 41,
+              "w": 38.25,
+              "h": 4,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 2,
+              "line-height": 2.6,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "item.code"
+          },
+          {
+            "id": "blue-card-item-price",
+            "name": "item.price",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 3,
+              "y": 46,
+              "w": 38.25,
+              "h": 5,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 3,
+              "line-height": 3.9000000000000004,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "item.price"
+          }
+        ]
+      },
+      "section_header": {
+        "reference_size_mm": {
+          "w": 186,
+          "h": 9
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-section-header-bg",
+            "name": "زمینه section_header",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/section_header.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 186,
+              "h": 9,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-section-header-group-title",
+            "name": "group.title",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 4,
+              "y": 1,
+              "w": 178,
+              "h": 7,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 4,
+              "line-height": 5.2,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "group.title"
+          }
+        ]
+      },
+      "page_header": {
+        "reference_size_mm": {
+          "w": 186,
+          "h": 10
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-page-header-bg",
+            "name": "زمینه page_header",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/page_header.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 186,
+              "h": 10,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-page-header-brand-cover-title",
+            "name": "brand.cover_title",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 4,
+              "y": 2,
+              "w": 178,
+              "h": 6,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 3,
+              "line-height": 3.9000000000000004,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "brand.cover_title"
+          }
+        ]
+      },
+      "page_footer": {
+        "reference_size_mm": {
+          "w": 186,
+          "h": 10
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-page-footer-bg",
+            "name": "زمینه page_footer",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/page_footer.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 186,
+              "h": 10,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-page-footer-brand-footer",
+            "name": "brand.footer",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 4,
+              "y": 2,
+              "w": 130,
+              "h": 6,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 2.5,
+              "line-height": 3.25,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "brand.footer"
+          },
+          {
+            "id": "blue-page-footer-page-number",
+            "name": "page.number",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 160,
+              "y": 2,
+              "w": 22,
+              "h": 6,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 2.5,
+              "line-height": 3.25,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 1,
+            "binding": "page.number"
+          }
+        ]
+      },
+      "cover": {
+        "reference_size_mm": {
+          "w": 210,
+          "h": 297
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-cover-bg",
+            "name": "زمینه cover",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/cover.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-cover-brand-cover-title",
+            "name": "brand.cover_title",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 20,
+              "y": 95,
+              "w": 170,
+              "h": 28,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 10,
+              "line-height": 13.0,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "brand.cover_title"
+          },
+          {
+            "id": "blue-cover-brand-cover-sub",
+            "name": "brand.cover_sub",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 20,
+              "y": 132,
+              "w": 170,
+              "h": 20,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 4,
+              "line-height": 5.2,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "brand.cover_sub"
+          }
+        ]
+      },
+      "back": {
+        "reference_size_mm": {
+          "w": 210,
+          "h": 297
+        },
+        "clip": "bounds",
+        "layers": [
+          {
+            "id": "blue-back-bg",
+            "name": "زمینه back",
+            "type": "svg",
+            "role": "decoration",
+            "asset": "assets/svg/back.svg",
+            "defaults": {
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": true,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain"
+            }
+          },
+          {
+            "id": "blue-back-brand-cover-title",
+            "name": "brand.cover_title",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 20,
+              "y": 95,
+              "w": 170,
+              "h": 28,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 10,
+              "line-height": 13.0,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "brand.cover_title"
+          },
+          {
+            "id": "blue-back-brand-footer",
+            "name": "brand.footer",
+            "type": "binding",
+            "role": "content",
+            "defaults": {
+              "x": 20,
+              "y": 132,
+              "w": 170,
+              "h": 20,
+              "rotation": 0,
+              "opacity": 1,
+              "visible": true,
+              "locked": false,
+              "keep_ratio": false,
+              "allow_overlap": false,
+              "anchor": {
+                "x": "left",
+                "y": "top"
+              },
+              "fit": "contain",
+              "font-size": 4,
+              "line-height": 5.2,
+              "align": "right",
+              "pad-top": 0,
+              "pad-bottom": 0,
+              "color": "#FFFFFF"
+            },
+            "lines": 2,
+            "binding": "brand.footer"
+          }
+        ]
+      }
+    }
+  },
+  "preview": "preview.png"
+}

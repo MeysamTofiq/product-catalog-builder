@@ -1,0 +1,6 @@
+<article class="card" data-code="{{ item.code }}" style="left:{{ card.x }}mm;top:{{ card.y }}mm;width:{{ card.w }}mm;height:{{ card.h }}mm;border-radius:{{ card.inner_radius }}mm">
+{% if item.image %}<img data-part="image" src="{{ item.image }}" alt="{{ item.code }}">{% else %}<div data-part="image" style="background:rgba(0,0,0,.03)"></div>{% endif %}
+<div data-part="name" style="font-weight:var(--name_bold)">{{ item.name }}</div>
+<div data-part="code" style="color:var(--card_sub)">{{ item.code }}</div>
+<div data-part="price" style="color:var(--card_sub)">{{ item.price }}</div>
+</article>

@@ -1,0 +1,7 @@
+{% for block in page.blocks %}
+{% include 'partials/header.html' %}
+{% for card in block.cards %}{% set item = card.item %}{% include 'partials/card.html' %}{% endfor %}
+{% endfor %}
+<div data-part="footer" style="color:var(--footer_text)">{{ page.foot }}</div>
+<div data-part="page-number" style="color:var(--footer_text)">{{ page.page_label }}</div>
+{% if page.rule %}<div style="position:absolute;left:var(--margin-left);top:{{ page.rule_y }}mm;width:var(--content-w);height:var(--deco_line_w);background:var(--accent)"></div>{% endif %}

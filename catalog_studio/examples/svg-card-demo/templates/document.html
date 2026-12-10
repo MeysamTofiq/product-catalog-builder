@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="{{ dir }}">
+<head>
+<meta charset="utf-8"><title>{{ title }}</title>
+<style>
+@page { size: {{ page_w }}mm {{ page_h }}mm; margin: 0; }
+:root { {{ engine_css }} {{ theme_css }} }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; font-family:var(--font_family); font-weight:500; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.page { position:relative; width:var(--page-w); height:var(--page-h); overflow:hidden; break-after:page; background:var(--page_bg); color:var(--card_text); }
+.page:last-child { break-after:auto; }
+.product-block { position:absolute; left:var(--margin-left); right:var(--margin-right); }
+.product-grid { display:grid; grid-template-columns:repeat(var(--cols), var(--card-w)); column-gap:var(--gap-x); row-gap:var(--gap-y); }
+.card { position:absolute; width:var(--card-w); height:var(--card-h); overflow:hidden; border:var(--card_border_w) solid var(--card_border_color); border-radius:var(--card_radius); background:var(--card_bg); color:var(--card_text); }
+.card-image { position:absolute; left:var(--img_pad); top:var(--img_pad); width:var(--image-w); height:var(--image-h); object-fit:contain; object-position:center; }
+.card-image-placeholder { position:absolute; left:var(--img_pad); top:var(--img_pad); width:var(--image-w); height:var(--image-h); background:rgba(0,0,0,.03); }
+.card-name { position:absolute; left:var(--img_pad); right:var(--img_pad); bottom:var(--price-area); height:var(--name-area); display:flex; justify-content:center; align-items:center; text-align:center; font-size:var(--name_size); font-weight:var(--name_bold); line-height:1.2; }
+.card-price { position:absolute; left:var(--img_pad); right:var(--img_pad); bottom:0; height:var(--price-area); display:flex; justify-content:center; align-items:center; text-align:center; color:var(--card_sub); font-size:var(--price_size); }
+.theme-header { position:absolute; left:0; right:0; display:flex; align-items:center; padding:0 4mm; background:var(--header_bg); color:var(--header_text); font-size:var(--header_size); font-weight:bold; }
+.theme-footer { position:absolute; color:var(--footer_text); font-size:var(--footer_size); }
+.static-image { width:var(--page-w); height:var(--page-h); object-fit:contain; }
+a { color:inherit; text-decoration:none; }
+{{ parts_css }}
+</style>
+</head>
+<body>
+{% for page in pages %}
+<section class="page" id="{{ page.id }}" data-kind="{{ page.kind }}" data-page="{{ page.number }}">
+{% include page.kind + '.html' %}
+</section>
+{% endfor %}
+</body></html>
